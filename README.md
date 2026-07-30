@@ -1,0 +1,100 @@
+# MARS-Flow
+
+MARS-Flow is a lightweight post-deployment correction model for station-level
+traffic-flow forecasting. It keeps a pretrained forecasting backbone frozen and
+learns a bounded residual from recent flow history, temporal context,
+training-period backbone reliability, and optional origin-destination context.
+
+This repository contains source code and configuration only. Datasets,
+checkpoints, experiment outputs, paper files, and infrastructure scripts are not
+included.
+
+## Repository structure
+
+```text
+.
+├── configs/
+│   └── mars_flow.yaml
+├── mars_flow/
+│   ├── backbone.py
+│   ├── data.py
+│   ├── features.py
+│   ├── metrics.py
+│   ├── model.py
+│   ├── trainer.py
+│   └── utils.py
+├── scripts/
+│   ├── evaluate.py
+│   ├── prepare_data.py
+│   ├── train_backbone.py
+│   └── train_mars_flow.py
+├── train.py
+└── evaluate.py
+```
+
+## Requirements
+
+- Python 3.10+
+- PyTorch 2.1+
+
+Install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Data preparation
+
+Download the Shanghai MetroFlow data from the
+[official repository](https://github.com/Ariza-Sun/MetroFlow) or its linked data
+archive. The entry/exit flow CSV must contain:
+
+```text
+date,timeslot,station,inFlow,outFlow
+```
+
+Convert it to the array format used by the training code:
+
+```bash
+python -m scripts.prepare_data \
+  --input /path/to/metroData_InOutFlow.csv \
+  --output data/metroflow.npz
+```
+
+For origin-destination context, place `metroData_ODFlow.csv` at the path
+specified by `data.od_path` in `configs/mars_flow.yaml`. Training remains valid
+without that optional file; the corresponding features are then zero.
+
+## Training
+
+The repository includes a small GRU backbone so that the complete code path can
+be run without copying third-party model repositories:
+
+```bash
+python -m scripts.train_backbone --config configs/mars_flow.yaml
+python train.py --config configs/mars_flow.yaml
+```
+
+The public configuration uses the final MARS-Flow settings:
+
+- 12 history steps and 3 forecast steps
+- hidden dimension 128
+- residual bound 7.5
+- 3 residual-pretraining epochs and 20 main-training epochs
+- learning rate 0.001 and weight decay 0.0001
+
+The core model accepts any frozen PyTorch backbone whose output is either a
+tensor or a mapping containing a `prediction` tensor with shape
+`[batch, horizon, station, feature]`. The reference GRU can therefore be
+replaced by AGCRN or another deployed forecaster without changing MARS-Flow.
+
+## Evaluation
+
+```bash
+python evaluate.py --config configs/mars_flow.yaml
+```
+
+Evaluation reconstructs the frozen backbone and MARS-Flow from the saved
+checkpoint, then reports station-flow metrics on the chronological test split.
+The split logic purges overlapping forecast targets at train/validation/test
+boundaries.
