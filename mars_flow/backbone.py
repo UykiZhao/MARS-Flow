@@ -55,7 +55,11 @@ class StationGRU(nn.Module):
             config.horizon_steps * config.input_dim,
         )
 
-    def forward(self, history: torch.Tensor) -> dict[str, torch.Tensor]:
+    def forward(
+        self,
+        history: torch.Tensor,
+        origins: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
         if history.ndim != 4:
             raise ValueError("history must have shape [batch, time, station, feature]")
         batch, steps, stations, features = history.shape

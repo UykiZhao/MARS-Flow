@@ -104,12 +104,25 @@ class FlowWindowDataset(Dataset[tuple[torch.Tensor, ...]]):
         history_steps: int,
         horizon_steps: int,
         context_features: np.ndarray | None = None,
+        return_index: bool = False,
+        target_values: np.ndarray | None = None,
     ) -> None:
         if values.ndim != 3:
             raise ValueError("values must have shape [time, station, feature]")
         self.values = values.astype(np.float32)
         self.history_steps = int(history_steps)
         self.horizon_steps = int(horizon_steps)
+        self.return_index = bool(return_index)
+        self.target_values = (
+            self.values
+            if target_values is None
+            else np.asarray(target_values, dtype=np.float32)
+        )
+        if self.target_values.shape != self.values.shape:
+            raise ValueError(
+                "target_values must match the history values shape, got "
+                f"{self.target_values.shape} vs {self.values.shape}"
+            )
         self.length = max(
             0,
             len(values) - self.history_steps - self.horizon_steps + 1,
@@ -139,10 +152,17 @@ class FlowWindowDataset(Dataset[tuple[torch.Tensor, ...]]):
         history_end = start + self.history_steps
         target_end = history_end + self.horizon_steps
         history = torch.from_numpy(self.values[start:history_end])
-        target = torch.from_numpy(self.values[history_end:target_end])
+        target = torch.from_numpy(self.target_values[history_end:target_end])
+        batch: tuple[torch.Tensor, ...]
         if self.context_features is None:
-            return history, target
-        return history, target, torch.from_numpy(self.context_features[start])
+            batch = (history, target)
+        else:
+            batch = (history, target, torch.from_numpy(self.context_features[start]))
+        if self.return_index:
+            if len(batch) == 2:
+                batch = (*batch, torch.zeros(0))
+            batch = (*batch, torch.tensor(start, dtype=torch.long))
+        return batch
 
 
 def chronological_splits(
@@ -205,12 +225,16 @@ def make_loaders(
     validation_ratio: float,
     num_workers: int = 0,
     context_features: np.ndarray | None = None,
+    return_index: bool = False,
+    target_values: np.ndarray | None = None,
 ) -> tuple[DataLoader, DataLoader, DataLoader, tuple[slice, slice, slice]]:
     dataset = FlowWindowDataset(
         values,
         history_steps=history_steps,
         horizon_steps=horizon_steps,
         context_features=context_features,
+        return_index=return_index,
+        target_values=target_values,
     )
     split_slices = chronological_splits(
         len(dataset),

@@ -1,0 +1,41 @@
+# Hangzhou (HZMetro) reproduction config.
+# Identical hyperparameters to configs/mars_flow.yaml; only dataset paths and
+# output paths differ. od_path intentionally points to a file that does not
+# exist: the paper disables every OD-derived input for Hangzhou (unreliable
+# OD reconstruction from shared userIDs), and train_mars_flow.py treats a
+# missing OD file as "all OD features zero".
+seed: 1
+device: auto
+
+data:
+  prepared_path: data/hz_metroflow.npz
+  od_path: data/hz_metroData_ODFlow.csv
+  train_ratio: 0.7
+  validation_ratio: 0.1
+  batch_size: 32
+  num_workers: 0
+
+backbone:
+  checkpoint: checkpoints/hangzhou_station_gru.pt
+  hidden_dim: 64
+  layers: 2
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 20
+
+model:
+  history_steps: 12
+  horizon_steps: 3
+  hidden_dim: 128
+  residual_bound: 7.5
+  correction_mode: bounded_residual
+
+training:
+  residual_pretrain_epochs: 3
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  patience: 10
+  checkpoint: checkpoints/hangzhou_mars_flow.pt
+  metrics: outputs/hangzhou_metrics.json

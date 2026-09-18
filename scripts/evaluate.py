@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import torch
 
-from mars_flow.backbone import StationGRU, StationGRUConfig, freeze
+from mars_flow.backbone import freeze
+from mars_flow.agcrn_backbone import build_backbone
 from mars_flow.data import load_prepared_data, make_loaders
 from mars_flow.features import build_context_features
 from mars_flow.model import MARSFlow, MARSFlowConfig
@@ -51,11 +52,11 @@ def main(argv: list[str] | None = None) -> dict[str, float]:
     data = load_prepared_data(
         resolve_path(repository_root, data_config["prepared_path"])
     )
-    backbone = StationGRU(
-        StationGRUConfig(**checkpoint["backbone_config"])
-    ).to(device)
-    backbone.load_state_dict(checkpoint["backbone_state"])
+    backbone = build_backbone(
+        checkpoint["backbone_config"], checkpoint["backbone_state"], device
+    )
     freeze(backbone)
+    needs_origins = bool(getattr(backbone, "requires_origins", False))
 
     station_features = checkpoint["station_features"].cpu().numpy().astype(np.float32)
     reliability = {
@@ -80,6 +81,7 @@ def main(argv: list[str] | None = None) -> dict[str, float]:
         validation_ratio=float(data_config["validation_ratio"]),
         num_workers=int(data_config.get("num_workers", 0)),
         context_features=context_features,
+        return_index=needs_origins,
     )
     model = MARSFlow(
         model_config,

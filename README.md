@@ -98,3 +98,54 @@ Evaluation reconstructs the frozen backbone and MARS-Flow from the saved
 checkpoint, then reports station-flow metrics on the chronological test split.
 The split logic purges overlapping forecast targets at train/validation/test
 boundaries.
+
+## AGCRN backbone study
+
+The paper's primary backbone is AGCRN. To reproduce the strong-backbone
+experiments, clone the official source (MIT license) into `third_party/` and
+use the AGCRN configs:
+
+```bash
+mkdir -p third_party
+git clone https://github.com/LeiBAI/AGCRN third_party/AGCRN
+
+# one backbone + matched MARS-Flow head run per seed
+python -m scripts.train_agcrn_backbone --config configs/agcrn_shanghai.yaml \
+  --seed 1 --checkpoint checkpoints/agcrn_shanghai_seed1.pt
+python train.py --config configs/agcrn_shanghai.yaml --seed 1 \
+  --backbone-checkpoint checkpoints/agcrn_shanghai_seed1.pt \
+  --checkpoint checkpoints/mars_flow_agcrn_shanghai_seed1.pt \
+  --metrics outputs/metrics_agcrn_shanghai_seed1.json
+```
+
+`mars_flow/agcrn_backbone.py` wraps the official model behind the same
+backbone contract as the reference GRU (native passenger counts in and out,
+with training-set standardization inside the wrapper) and applies the official
+`Run.py` parameter initialization, which the upstream source requires for
+stable training. `configs/agcrn_hangzhou.yaml` provides the Hangzhou variant
+with OD inputs disabled, and `scripts/run_agcrn_study.sh` /
+`scripts/run_gru_seeds.sh` are the multi-seed drivers used for the paper's
+backbone-strength analysis. `scripts/summarize_study.py` collects the
+resulting metrics files into a comparison table.
+
+## Head variants, STAEformer, and outage studies
+
+Second-round experiments build on the same frozen-backbone contract:
+
+- **Head variants** (`--variant`): `base` (default), `spatial` (top-8
+  residual-correlation neighbour histories), `station_bound`,
+  `horizon_bound`, `station_horizon_bound` (learned per-unit bounds inside a
+  certified `2*tau` envelope), `gru_encoder`. Drivers:
+  `scripts/run_variant_study.sh` (AGCRN tier) and
+  `scripts/run_variant_followup.sh` (per-station-horizon tier plus the
+  weak-GRU bound-saturation probe). `scripts/paired_analysis.py` reports
+  paired gains with hierarchical moving-block bootstrap intervals.
+- **STAEformer adapter**: clone the official source into `third_party/`
+  (`git clone https://github.com/XDZhelheim/STAEformer third_party/STAEformer`;
+  upstream ships no license file, so keep it out of version control), then
+  `python -m scripts.train_staeformer_backbone --config configs/staeformer_shanghai.yaml --seed 1 ...`.
+  The wrapper uses within-day time-of-day and day-of-week embeddings from the
+  panel `time_keys` and requires window origins at forward time.
+- **Outage repair**: `python -m scripts.outage_study --config configs/agcrn_shanghai.yaml --checkpoints checkpoints/mars_flow_agcrn_shanghai_seed{1..5}.pt --output outputs/outage_study.json`
+  stages the top-30 station-history blackout with training-only input
+  repairs (slot mean, day-of-week grouped mean, correlation kriging).

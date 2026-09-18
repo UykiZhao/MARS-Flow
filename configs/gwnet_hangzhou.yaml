@@ -1,0 +1,50 @@
+# Graph WaveNet backbone study on Hangzhou HZMetro (official paper defaults:
+# 4 blocks x 2 layers, kernel 2, 32 residual/dilation channels, 256 skip
+# channels, 512 end channels; predefined supports use the HZMetro line
+# topology from data/raw/HZMetro/stationInfo.csv with the official
+# doubletransition normalization, plus the official adaptive adjacency).
+seed: 1
+device: auto
+
+data:
+  prepared_path: data/hz_metroflow.npz
+  od_path: data/hz_metroData_ODFlow.csv
+  train_ratio: 0.7
+  validation_ratio: 0.1
+  batch_size: 64
+  num_workers: 0
+
+backbone:
+  checkpoint: checkpoints/gwnet_hangzhou_seed1.pt
+  adjacency_path: data/raw/HZMetro/stationInfo.csv
+  dropout: 0.3
+  residual_channels: 32
+  dilation_channels: 32
+  skip_channels: 256
+  end_channels: 512
+  kernel_size: 2
+  blocks: 4
+  layers: 2
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 15
+  gradient_clip: 5.0
+
+model:
+  history_steps: 12
+  horizon_steps: 3
+  hidden_dim: 128
+  residual_bound: 7.5
+  correction_mode: bounded_residual
+
+training:
+  residual_pretrain_epochs: 3
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  patience: 10
+  batch_size: 32
+  checkpoint: checkpoints/mars_flow_gwnet_hangzhou_seed1.pt
+  metrics: outputs/metrics_gwnet_hangzhou_seed1.json

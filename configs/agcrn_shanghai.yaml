@@ -1,0 +1,46 @@
+# AGCRN backbone study on Shanghai MetroFlow, paper §4.2 configuration:
+# 2 recurrent layers, 64 units, Chebyshev order 2, 10-dim node embedding,
+# AdamW lr 0.003, weight decay 1e-4, batch 64, at most 100 epochs with
+# patience 15, gradient clipping at 5, train-only standardization.
+# The MARS-Flow head stage reuses this file; training.batch_size (32) is the
+# head-stage batch size, distinct from the backbone's 64.
+seed: 1
+device: auto
+
+data:
+  prepared_path: data/metroflow.npz
+  od_path: data/metroData_ODFlow.csv
+  train_ratio: 0.7
+  validation_ratio: 0.1
+  batch_size: 64
+  num_workers: 0
+
+backbone:
+  checkpoint: checkpoints/agcrn_shanghai_seed1.pt
+  hidden_dim: 64
+  layers: 2
+  cheb_k: 2
+  embed_dim: 10
+  learning_rate: 0.003
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 15
+  gradient_clip: 5.0
+
+model:
+  history_steps: 12
+  horizon_steps: 3
+  hidden_dim: 128
+  residual_bound: 7.5
+  correction_mode: bounded_residual
+
+training:
+  residual_pretrain_epochs: 3
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  patience: 10
+  batch_size: 32
+  checkpoint: checkpoints/mars_flow_agcrn_shanghai_seed1.pt
+  metrics: outputs/metrics_agcrn_shanghai_seed1.json

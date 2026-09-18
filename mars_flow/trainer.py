@@ -26,11 +26,14 @@ class TrainingConfig:
 def _batch(
     batch: tuple[torch.Tensor, ...],
     device: torch.device,
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None]:
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None, torch.Tensor | None]:
     history = batch[0].to(device)
     target = batch[1].to(device)
-    context = batch[2].to(device) if len(batch) == 3 else None
-    return history, target, context
+    context = None
+    if len(batch) >= 3 and batch[2].numel() > 0:
+        context = batch[2].to(device)
+    origins = batch[3].to(device) if len(batch) >= 4 else None
+    return history, target, context, origins
 
 
 def evaluate(
@@ -45,8 +48,8 @@ def evaluate(
     corrections: list[np.ndarray] = []
     with torch.no_grad():
         for raw_batch in loader:
-            history, target, context = _batch(raw_batch, device)
-            output = model(history, context)
+            history, target, context, origins = _batch(raw_batch, device)
+            output = model(history, context, origins=origins)
             predictions.append(output["prediction"].cpu().numpy())
             backbones.append(output["backbone_prediction"].cpu().numpy())
             targets.append(target.cpu().numpy())
@@ -80,16 +83,14 @@ def _train_epoch(
     trainable = [parameter for parameter in model.parameters() if parameter.requires_grad]
     losses: list[float] = []
     for raw_batch in loader:
-        history, target, context = _batch(raw_batch, device)
+        history, target, context, origins = _batch(raw_batch, device)
         optimizer.zero_grad(set_to_none=True)
-        output = model(history, context)
+        output = model(history, context, origins=origins)
         if residual_pretraining:
+            bound = model.current_bound().detach()
             residual_target = (
                 target - output["backbone_prediction"]
-            ).detach().clamp(
-                min=-float(model.config.residual_bound),
-                max=float(model.config.residual_bound),
-            )
+            ).detach().clamp(min=-bound, max=bound)
             loss = F.smooth_l1_loss(
                 output["bounded_residual"],
                 residual_target,

@@ -1,0 +1,183 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import numpy as np
+import torch
+
+from mars_flow.agcrn_backbone import build_backbone
+from mars_flow.backbone import freeze
+from mars_flow.data import load_prepared_data, make_loaders
+from mars_flow.features import build_context_features
+from mars_flow.metrics import flow_metrics
+from mars_flow.model import MARSFlow, MARSFlowConfig
+from mars_flow.utils import load_config, resolve_path, select_device
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Dump per-window test predictions (corrected, raw backbone, "
+            "correction, target) for a list of MARS-Flow checkpoints, with an "
+            "inference timing and peak-memory profile per checkpoint."
+        )
+    )
+    parser.add_argument("--config", type=Path, default=Path("configs/mars_flow.yaml"))
+    parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
+    parser.add_argument(
+        "--checkpoint-pattern",
+        type=str,
+        default="checkpoints/mars_flow_agcrn_shanghai_seed{seed}.pt",
+    )
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs/preds"))
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    repository_root = Path(__file__).resolve().parents[1]
+    config = load_config(resolve_path(repository_root, args.config))
+    device = select_device(str(config.get("device", "auto")))
+    data_config = config["data"]
+
+    data = load_prepared_data(
+        resolve_path(repository_root, data_config["prepared_path"])
+    )
+
+    context: np.ndarray | None = None
+    report: dict[str, object] = {"seeds": [], "timing": {}}
+    output_dir = resolve_path(repository_root, args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    for seed in args.seeds:
+        checkpoint_path = resolve_path(
+            repository_root, Path(args.checkpoint_pattern.format(seed=seed))
+        )
+        checkpoint = torch.load(checkpoint_path, map_location=device)
+        backbone = build_backbone(
+            checkpoint["backbone_config"], checkpoint["backbone_state"], device
+        )
+        freeze(backbone)
+        needs_origins = bool(getattr(backbone, "requires_origins", False))
+        station_features = (
+            checkpoint["station_features"].cpu().numpy().astype(np.float32)
+        )
+        reliability = {
+            name: values.cpu().numpy().astype(np.float32)
+            for name, values in checkpoint["reliability"].items()
+        }
+        model_config = MARSFlowConfig(**checkpoint["model_config"])
+
+        if context is None:
+            context = build_context_features(
+                values=data.values,
+                time_keys=data.time_keys,
+                station_features=station_features,
+                history_steps=model_config.history_steps,
+                horizon_steps=model_config.horizon_steps,
+                reliability=reliability,
+            )
+        else:
+            # Only channels 5:9 depend on the per-seed residual profile;
+            # temporal and OD channels are identical across seeds.
+            absolute_mean = reliability["absolute_mean"]
+            signed_mean = reliability["signed_mean"]
+            for horizon_index in range(model_config.horizon_steps):
+                context[:, horizon_index, :, 5:7] = absolute_mean[horizon_index]
+                context[:, horizon_index, :, 7:9] = signed_mean[horizon_index]
+
+        _, _, test_loader, split_slices = make_loaders(
+            data.values,
+            history_steps=model_config.history_steps,
+            horizon_steps=model_config.horizon_steps,
+            batch_size=int(data_config["batch_size"]),
+            train_ratio=float(data_config["train_ratio"]),
+            validation_ratio=float(data_config["validation_ratio"]),
+            num_workers=int(data_config.get("num_workers", 0)),
+            context_features=context,
+            return_index=True,
+        )
+        model = MARSFlow(
+            model_config,
+            backbone=backbone,
+            station_features=station_features,
+        ).to(device)
+        model.load_state_dict(checkpoint["model_state"])
+        model.eval()
+
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
+            torch.cuda.synchronize(device)
+        started = time.perf_counter()
+        predictions, backbones, targets, corrections, origins = [], [], [], [], []
+        with torch.no_grad():
+            for batch in test_loader:
+                history, target, context_batch, index = batch
+                history = history.to(device)
+                context_batch = context_batch.to(device)
+                index = index.to(device)
+                output = model(history, context_batch, origins=index)
+                predictions.append(output["prediction"].cpu().numpy())
+                backbones.append(output["backbone_prediction"].cpu().numpy())
+                corrections.append(output["correction"].cpu().numpy())
+                targets.append(target.numpy())
+                origins.append(index.cpu().numpy())
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        inference_seconds = time.perf_counter() - started
+        peak_mib = (
+            torch.cuda.max_memory_allocated(device) / (1024**2)
+            if device.type == "cuda"
+            else 0.0
+        )
+
+        prediction = np.concatenate(predictions)
+        backbone_prediction = np.concatenate(backbones)
+        target = np.concatenate(targets)
+        correction = np.concatenate(corrections)
+        origin_index = np.concatenate(origins)
+
+        metrics = flow_metrics(prediction, target)
+        reference = checkpoint["summary"]["test_metrics"]["station_score"]
+        delta = abs(metrics["station_score"] - reference)
+        status = "OK" if delta < 1e-3 else "MISMATCH"
+        print(
+            f"seed {seed}: station_score={metrics['station_score']:.6f} "
+            f"reference={reference:.6f} delta={delta:.2e} [{status}] "
+            f"inference={inference_seconds:.3f}s peak={peak_mib:.1f}MiB"
+        )
+        report["seeds"].append(seed)
+        report["timing"][str(seed)] = {
+            "inference_seconds": inference_seconds,
+            "peak_mib": peak_mib,
+            "station_score": metrics["station_score"],
+            "reference_station_score": reference,
+            "backbone_station_score_raw": flow_metrics(
+                backbone_prediction, target
+            )["station_score"],
+        }
+        np.savez(
+            output_dir / f"agcrn_shanghai_seed{seed}.npz",
+            prediction=prediction.astype(np.float32),
+            backbone=backbone_prediction.astype(np.float32),
+            correction=correction.astype(np.float32),
+            target=target.astype(np.float32),
+            origins=origin_index.astype(np.int64),
+        )
+        del model, backbone, checkpoint
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+
+    with open(output_dir / "dump_report.json", "w") as handle:
+        json.dump(report, handle, indent=2)
+    print(f"saved dumps to {output_dir}")
+
+
+if __name__ == "__main__":
+    main()

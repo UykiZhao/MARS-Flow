@@ -126,9 +126,12 @@ def backbone_residual_reliability(
     with torch.no_grad():
         for batch in loader:
             history, target = batch[:2]
+            origins = batch[3] if len(batch) >= 4 else None
             history = history.to(device)
             target = target.to(device)
-            prediction = extract_prediction(backbone(history))
+            if origins is not None:
+                origins = origins.to(device)
+            prediction = extract_prediction(backbone(history, origins))
             residual = (target - prediction).detach().cpu().numpy()
             absolute_sum += np.abs(residual).sum(axis=0)
             signed_sum += residual.sum(axis=0)
@@ -138,6 +141,57 @@ def backbone_residual_reliability(
         "absolute_mean": _safe_scale(absolute_sum / denominator),
         "signed_mean": _safe_scale(signed_sum / denominator),
     }
+
+
+def backbone_residual_neighbor_weights(
+    backbone: nn.Module,
+    loader: DataLoader,
+    device: torch.device,
+    *,
+    num_stations: int,
+    top_k: int,
+) -> np.ndarray:
+    """Row-normalized top-k signed-correlation weights of training residuals."""
+    if top_k < 1:
+        raise ValueError("top_k must be at least 1")
+    residuals: list[np.ndarray] = []
+    backbone.eval()
+    with torch.no_grad():
+        for batch in loader:
+            history, target = batch[:2]
+            origins = batch[3] if len(batch) >= 4 else None
+            history = history.to(device)
+            target = target.to(device)
+            if origins is not None:
+                origins = origins.to(device)
+            prediction = extract_prediction(backbone(history, origins))
+            residual = (target - prediction).detach()
+            residuals.append(
+                residual.mean(dim=(1, 3)).cpu().numpy().astype(np.float64)
+            )
+    if not residuals:
+        raise ValueError("cannot derive neighbors from an empty loader")
+    matrix = np.concatenate(residuals, axis=0)
+    if matrix.shape[1] != num_stations:
+        raise ValueError(
+            f"residual station count {matrix.shape[1]} does not match {num_stations}"
+        )
+    centered = matrix - matrix.mean(axis=0, keepdims=True)
+    scale = centered.std(axis=0, keepdims=True)
+    scale[scale < 1e-8] = 1.0
+    normalized = centered / scale
+    correlation = (normalized.T @ normalized) / max(matrix.shape[0], 1)
+    np.fill_diagonal(correlation, 0.0)
+
+    k = min(int(top_k), num_stations - 1)
+    weights = np.zeros((num_stations, num_stations), dtype=np.float32)
+    for row in range(num_stations):
+        ranked = np.argpartition(-np.abs(correlation[row]), k - 1)[:k]
+        selected = correlation[row, ranked]
+        total = float(np.abs(selected).sum())
+        if total > 1e-8:
+            weights[row, ranked] = (selected / total).astype(np.float32)
+    return weights
 
 
 def _day_of_week(date_value: int) -> int:
