@@ -34,6 +34,7 @@ def _window_errors(
     data,
     config: dict,
     device: torch.device,
+    context_keep: object = None,
 ) -> np.ndarray:
     checkpoint = torch.load(checkpoint_path, map_location=device)
     backbone = build_backbone(
@@ -57,6 +58,10 @@ def _window_errors(
         horizon_steps=model_config.horizon_steps,
         reliability=reliability,
     )
+    if context_keep != "keep_all_sentinel":
+        from scripts.train_mars_flow import apply_context_keep
+
+        context_features = apply_context_keep(context_features, context_keep)
     data_config = config["data"]
     _, _, test_loader, _ = make_loaders(
         data.values,
@@ -164,7 +169,10 @@ def main() -> dict[str, object]:
     base_series: dict[int, np.ndarray] = {}
     backbone_series: dict[int, np.ndarray] = {}
     for seed in args.seeds:
-        series = _window_errors(checkpoint_path(args.base_prefix, seed), data, config, device)
+        series = _window_errors(
+            checkpoint_path(args.base_prefix, seed), data, config, device,
+            context_keep="keep_all_sentinel",
+        )
         base_series[seed] = series[:, 0]
         backbone_series[seed] = series[:, 1]
         print(
@@ -199,11 +207,15 @@ def main() -> dict[str, object]:
     )
 
     for variant in args.variants:
+        from scripts.train_mars_flow import VARIANTS
+
+        keep = VARIANTS.get(variant, {}).get("context_keep", "keep_all_sentinel")
         diff_by_seed = []
         variant_scores = []
         for seed in args.seeds:
             series = _window_errors(
-                checkpoint_path(f"mars_flow_{variant}", seed), data, config, device
+                checkpoint_path(f"mars_flow_{variant}", seed), data, config, device,
+                context_keep=keep,
             )
             head = series[:, 0]
             diff_by_seed.append(base_series[seed] - head)

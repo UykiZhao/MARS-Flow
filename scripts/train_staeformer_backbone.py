@@ -4,6 +4,7 @@ import argparse
 import copy
 from pathlib import Path
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -55,6 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--metrics", type=Path, default=None)
+    parser.add_argument("--epochs", type=int, default=None)
     return parser
 
 
@@ -83,17 +85,23 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         return_index=True,
     )
 
+    time_encoding = str(backbone_config.get("time_encoding", "within_day"))
+    if time_encoding == "panel_global":
+        steps_per_day = int(data.time_keys[:, 1].max()) + 1
+    else:
+        steps_per_day = int(np.unique(data.time_keys[:, 0], return_counts=True)[1].max())
     specification = STAEformerBackboneConfig(
         num_stations=data.values.shape[1],
         history_steps=int(model_config["history_steps"]),
         horizon_steps=int(model_config["horizon_steps"]),
         input_dim=data.values.shape[-1],
-        steps_per_day=int(np.unique(data.time_keys[:, 0], return_counts=True)[1].max()),
+        steps_per_day=steps_per_day,
         num_layers=int(backbone_config.get("layers", 3)),
         num_heads=int(backbone_config.get("heads", 4)),
         feed_forward_dim=int(backbone_config.get("feed_forward_dim", 256)),
         adaptive_embedding_dim=int(backbone_config.get("adaptive_embedding_dim", 80)),
         dropout=float(backbone_config.get("dropout", 0.1)),
+        time_encoding=time_encoding,
     )
     model = STAEformerBackbone(specification).to(device)
     model.set_time_keys(data.time_keys)
@@ -114,7 +122,11 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         lr=float(backbone_config["learning_rate"]),
         weight_decay=float(backbone_config["weight_decay"]),
     )
-    max_epochs = int(backbone_config["epochs"])
+    max_epochs = int(
+        args.epochs
+        if args.epochs is not None
+        else backbone_config["epochs"]
+    )
     patience = int(backbone_config.get("patience", 0))
     gradient_clip = float(backbone_config.get("gradient_clip", 5.0))
 
@@ -122,6 +134,7 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
     best_metrics = _evaluate(model, validation_loader, device)
     stale_epochs = 0
     history: list[dict[str, float | int]] = []
+    train_start = time.perf_counter()
     for epoch in range(1, max_epochs + 1):
         model.train()
         losses: list[float] = []
@@ -160,10 +173,17 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
             break
 
     model.load_state_dict(best_state)
+    train_seconds = time.perf_counter() - train_start
+    inference_start = time.perf_counter()
     test_metrics = _evaluate(model, test_loader, device)
+    inference_seconds = time.perf_counter() - inference_start
     result: dict[str, object] = {
         "seed": seed,
         "epochs_ran": len(history),
+        "timing": {
+            "train_seconds": train_seconds,
+            "inference_seconds": inference_seconds,
+        },
         "validation_metrics": best_metrics,
         "test_metrics": test_metrics,
         "history": history,

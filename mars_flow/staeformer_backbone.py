@@ -56,6 +56,12 @@ class STAEformerBackboneConfig:
     num_heads: int = 4
     num_layers: int = 3
     dropout: float = 0.1
+    # ``within_day`` (official convention) indexes time-of-day by the slot
+    # inside the operating day; ``panel_global`` reproduces the original
+    # compatibility adapter, which indexed the learned embedding by the
+    # panel-global slot counter with ``steps_per_day`` set to the panel
+    # length.
+    time_encoding: str = "within_day"
 
 
 class STAEformerBackbone(nn.Module):
@@ -107,12 +113,15 @@ class STAEformerBackbone(nn.Module):
         keys = np.asarray(time_keys)
         if keys.ndim != 2 or keys.shape[1] != 2:
             raise ValueError("time_keys must have shape [time, 2]")
-        within_day = np.zeros(len(keys), dtype=np.float32)
-        starts = np.flatnonzero(np.r_[True, keys[1:, 0] != keys[:-1, 0]])
-        bounds = np.append(starts, len(keys))
-        for start, end in zip(bounds[:-1], bounds[1:]):
-            within_day[start:end] = np.arange(end - start, dtype=np.float32)
-        slots = within_day
+        if self.config.time_encoding == "panel_global":
+            slots = keys[:, 1].astype(np.float32)
+        else:
+            within_day = np.zeros(len(keys), dtype=np.float32)
+            starts = np.flatnonzero(np.r_[True, keys[1:, 0] != keys[:-1, 0]])
+            bounds = np.append(starts, len(keys))
+            for start, end in zip(bounds[:-1], bounds[1:]):
+                within_day[start:end] = np.arange(end - start, dtype=np.float32)
+            slots = within_day
         if float(slots.max()) >= self.config.steps_per_day:
             raise ValueError(
                 f"within-day slot index {float(slots.max())} exceeds "

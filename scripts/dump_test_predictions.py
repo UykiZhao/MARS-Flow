@@ -36,6 +36,24 @@ def build_parser() -> argparse.ArgumentParser:
         default="checkpoints/mars_flow_agcrn_shanghai_seed{seed}.pt",
     )
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/preds"))
+    parser.add_argument(
+        "--output-prefix",
+        type=str,
+        default="agcrn_shanghai",
+        help="dump file prefix inside --output-dir",
+    )
+    parser.add_argument(
+        "--report-name",
+        type=str,
+        default="dump_report.json",
+        help="timing/report JSON name inside --output-dir",
+    )
+    parser.add_argument(
+        "--backbone-only",
+        action="store_true",
+        help="profile the frozen backbone alone (no head): inference time and "
+        "peak memory of backbone-only prediction over the test split",
+    )
     return parser
 
 
@@ -60,11 +78,68 @@ def main(argv: list[str] | None = None) -> None:
             repository_root, Path(args.checkpoint_pattern.format(seed=seed))
         )
         checkpoint = torch.load(checkpoint_path, map_location=device)
-        backbone = build_backbone(
-            checkpoint["backbone_config"], checkpoint["backbone_state"], device
-        )
+        if "backbone_config" in checkpoint:
+            backbone_config = checkpoint["backbone_config"]
+            backbone_state = checkpoint["backbone_state"]
+        else:  # raw backbone checkpoint
+            backbone_config = checkpoint["config"]
+            backbone_state = checkpoint["model_state"]
+        backbone = build_backbone(backbone_config, backbone_state, device)
         freeze(backbone)
         needs_origins = bool(getattr(backbone, "requires_origins", False))
+
+        if args.backbone_only:
+            _, _, test_loader, _ = make_loaders(
+                data.values,
+                history_steps=int(config["model"]["history_steps"]),
+                horizon_steps=int(config["model"]["horizon_steps"]),
+                batch_size=int(data_config["batch_size"]),
+                train_ratio=float(data_config["train_ratio"]),
+                validation_ratio=float(data_config["validation_ratio"]),
+                num_workers=int(data_config.get("num_workers", 0)),
+                return_index=needs_origins,
+            )
+            if device.type == "cuda":
+                torch.cuda.reset_peak_memory_stats(device)
+                torch.cuda.synchronize(device)
+            started = time.perf_counter()
+            predictions, targets = [], []
+            with torch.no_grad():
+                for batch in test_loader:
+                    history, target = batch[0], batch[1]
+                    index = batch[-1].to(device) if needs_origins else None
+                    output = backbone(history.to(device), origins=index)
+                    predictions.append(
+                        output["prediction"].cpu().numpy()
+                    )
+                    targets.append(target.numpy())
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            inference_seconds = time.perf_counter() - started
+            peak_mib = (
+                torch.cuda.max_memory_allocated(device) / (1024**2)
+                if device.type == "cuda"
+                else 0.0
+            )
+            metrics = flow_metrics(
+                np.concatenate(predictions), np.concatenate(targets)
+            )
+            print(
+                f"seed {seed} (backbone only): "
+                f"station_score={metrics['station_score']:.6f} "
+                f"inference={inference_seconds:.3f}s peak={peak_mib:.1f}MiB"
+            )
+            report["seeds"].append(seed)
+            report["timing"][str(seed)] = {
+                "inference_seconds": inference_seconds,
+                "peak_mib": peak_mib,
+                "station_score_raw": metrics["station_score"],
+            }
+            del backbone, checkpoint
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
+            continue
+
         station_features = (
             checkpoint["station_features"].cpu().numpy().astype(np.float32)
         )
@@ -163,7 +238,7 @@ def main(argv: list[str] | None = None) -> None:
             )["station_score"],
         }
         np.savez(
-            output_dir / f"agcrn_shanghai_seed{seed}.npz",
+            output_dir / f"{args.output_prefix}_seed{seed}.npz",
             prediction=prediction.astype(np.float32),
             backbone=backbone_prediction.astype(np.float32),
             correction=correction.astype(np.float32),
@@ -174,7 +249,7 @@ def main(argv: list[str] | None = None) -> None:
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
-    with open(output_dir / "dump_report.json", "w") as handle:
+    with open(output_dir / args.report_name, "w") as handle:
         json.dump(report, handle, indent=2)
     print(f"saved dumps to {output_dir}")
 

@@ -1,0 +1,48 @@
+# STAEformer backbone study on Shanghai MetroFlow with the ORIGINAL
+# compatibility adapter's time encoding: the learned time-of-day embedding is
+# indexed by the panel-global slot counter (steps_per_day = panel length
+# 12,546) instead of the within-day slot. This configuration reproduces the
+# pre-repair adapter retained in the transfer table for provenance; the
+# repaired within-day study uses staeformer_shanghai.yaml.
+seed: 1
+device: auto
+
+data:
+  prepared_path: data/metroflow.npz
+  od_path: data/metroData_ODFlow.csv
+  train_ratio: 0.7
+  validation_ratio: 0.1
+  batch_size: 16
+  num_workers: 0
+
+backbone:
+  checkpoint: checkpoints/staeformer_pg_shanghai_seed1.pt
+  layers: 3
+  heads: 4
+  feed_forward_dim: 256
+  adaptive_embedding_dim: 80
+  dropout: 0.1
+  learning_rate: 0.001
+  weight_decay: 0.0003
+  epochs: 100
+  patience: 15
+  gradient_clip: 5.0
+  time_encoding: panel_global
+
+model:
+  history_steps: 12
+  horizon_steps: 3
+  hidden_dim: 128
+  residual_bound: 7.5
+  correction_mode: bounded_residual
+
+training:
+  residual_pretrain_epochs: 3
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  patience: 10
+  batch_size: 32
+  checkpoint: checkpoints/mars_flow_staeformer_pg_shanghai_seed1.pt
+  metrics: outputs/metrics_staeformer_pg_shanghai_seed1.json

@@ -149,3 +149,52 @@ Second-round experiments build on the same frozen-backbone contract:
 - **Outage repair**: `python -m scripts.outage_study --config configs/agcrn_shanghai.yaml --checkpoints checkpoints/mars_flow_agcrn_shanghai_seed{1..5}.pt --output outputs/outage_study.json`
   stages the top-30 station-history blackout with training-only input
   repairs (slot mean, day-of-week grouped mean, correlation kriging).
+
+## Revision-study pipeline (numbers in the manuscript)
+
+Every number in the manuscript is regenerated from these drivers; each writes
+JSON artifacts under `outputs/` that `scripts/generate_paper_artifacts.py`
+turns into the paper's macro and table sources.
+
+- **Prediction dumps**: `python -m scripts.dump_test_predictions --config configs/agcrn_shanghai.yaml --seeds 1 2 3 4 5`
+  (plus `--output-prefix`/`--backbone-only` options for other systems and the
+  backbone-only runtime profile).
+- **Primary statistics**: `scripts/primary_analysis.py` computes the paired
+  reductions, hierarchical moving-block bootstrap intervals, synchronized
+  block-index variants, Diebold-Mariano and Wilcoxon statistics, paired-seed
+  t intervals, and block-length sensitivity from the dumps.
+- **Controls**: `scripts/controls_study.py` (residual mean/median, causal
+  EWMA, Ridge/LASSO, bounded and same-context Ridge).
+- **Deterministic baselines**: `scripts/baselines_study.py` (historical
+  average, seasonal naive, VAR, linear SVR).
+- **Validation selection**: `scripts/hpo_study.py` replays the 21-run
+  width/rate/bound grid.
+- **Component ablation**: the `no_context`, `temporal_only`, `static_only`,
+  `temporal_static`, and `loose_bound` variant presets of `train.py`
+  (drivers: `scripts/run_revision_queue_b.sh`), analysed by
+  `scripts/paired_analysis.py` (`--variants no_context ...`).
+- **Warm-start control**: `scripts/warm_start_study.py` fine-tunes the
+  deployed AGCRN at the head's wall-clock budget.
+- **Transfer backbones**: `scripts/train_gwnet_backbone.py`,
+  `train_mtgnn_backbone.py` (also on Shanghai), `train_staeformer_backbone.py`
+  (`time_encoding: panel_global` reproduces the original adapter), and the
+  the STGCN port below; `scripts/run_transfer_analysis.sh` dumps
+  predictions and intervals per family.
+- **Stress tests**: `scripts/robustness_study.py` (OD missingness,
+  unavailability, noise at tau=7.5/50) and `scripts/od_invariance_check.py`
+  (Hangzhou OD-invariance audit).
+- **Bound statistics**: `scripts/bound_stats.py` reads the learned
+  per-station bound vectors from the released checkpoints.
+- **Figures**: `scripts/plot_revision_figures.py` regenerates the
+  number-driven figures as PDF + EPS from the same JSON artifacts.
+
+## Third-party sources (pinned commits)
+
+| Directory | Upstream | Commit |
+|---|---|---|
+| `third_party/AGCRN` | LeiBAI/AGCRN | 7fbbf2a |
+| `third_party/Graph-WaveNet` | nnzhan/Graph-WaveNet | 6b162e8 |
+| `third_party/MTGNN` | nnzhan/MTGNN | f811746 |
+| `third_party/STAEformer` | XDZhelheim/STAEformer | fc49d39 |
+| `third_party/STGCN-PyTorch` | FelixOpolka/STGCN-PyTorch (PyTorch port of the IJCAI 2018 STGCN) | 846d511 |
+

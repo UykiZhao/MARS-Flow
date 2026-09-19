@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict
 from pathlib import Path
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -42,7 +43,25 @@ VARIANTS: dict[str, dict[str, object]] = {
     "gru_encoder": {"history_encoder_type": "gru"},
     "spatial_station_bound": {"neighbor_k": 8, "bound_scope": "station"},
     "station_horizon_bound": {"bound_scope": "station_horizon"},
+    # Component ablation: keep only the named channel group of the
+    # 16-channel context bank (0:5 temporal, 5:9 residual profile,
+    # 9:12 OD aggregates, 12:16 availability flags).
+    "no_context": {"context_keep": None},
+    "temporal_only": {"context_keep": (0, 5)},
+    "static_only": {"context_keep": (5, 9)},
+    "temporal_static": {"context_keep": (0, 9)},
+    # Bound relaxation: an order-of-magnitude looser cap.
+    "loose_bound": {"residual_bound": 50.0},
 }
+
+
+def apply_context_keep(context_features: np.ndarray, keep: object) -> np.ndarray:
+    """Zero every context channel outside the ``keep`` slice (None = drop all)."""
+    mask = np.zeros(context_features.shape[-1], dtype=np.float32)
+    if keep is not None:
+        start, stop = keep  # type: ignore[misc]
+        mask[int(start) : int(stop)] = 1.0
+    return (context_features * mask).astype(np.float32)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -65,6 +84,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--backbone-checkpoint", type=Path, default=None)
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--metrics", type=Path, default=None)
+    # Hyperparameter overrides for the validation-selection grid.
+    parser.add_argument("--hidden-dim", type=int, default=None)
+    parser.add_argument("--learning-rate", type=float, default=None)
+    parser.add_argument("--residual-bound", type=float, default=None)
     return parser
 
 
@@ -105,6 +128,18 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         from mars_flow.staeformer_backbone import load_staeformer
 
         backbone, backbone_metadata = load_staeformer(backbone_path, device=device)
+    elif checkpoint_type == "gwnet":
+        from mars_flow.gwnet_backbone import load_gwnet
+
+        backbone, backbone_metadata = load_gwnet(backbone_path, device=device)
+    elif checkpoint_type == "mtgnn":
+        from mars_flow.mtgnn_backbone import load_mtgnn
+
+        backbone, backbone_metadata = load_mtgnn(backbone_path, device=device)
+    elif checkpoint_type == "stgcn":
+        from mars_flow.stgcn_backbone import load_stgcn
+
+        backbone, backbone_metadata = load_stgcn(backbone_path, device=device)
     else:
         backbone, backbone_metadata = load_station_gru(backbone_path, device=device)
     del raw_checkpoint
@@ -210,6 +245,10 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         horizon_steps=horizon_steps,
         reliability=reliability,
     )
+    if "context_keep" in overrides:
+        context_features = apply_context_keep(
+            context_features, overrides["context_keep"]
+        )
     train_loader, validation_loader, test_loader, _ = make_loaders(
         data.values,
         history_steps=history_steps,
@@ -227,10 +266,18 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         history_steps=history_steps,
         horizon_steps=horizon_steps,
         input_dim=data.values.shape[-1],
-        hidden_dim=int(model_settings["hidden_dim"]),
+        hidden_dim=int(
+            args.hidden_dim
+            if args.hidden_dim is not None
+            else model_settings["hidden_dim"]
+        ),
         station_feature_dim=station_features.shape[-1],
         context_feature_dim=context_features.shape[-1],
-        residual_bound=float(model_settings["residual_bound"]),
+        residual_bound=float(
+            args.residual_bound
+            if args.residual_bound is not None
+            else overrides.get("residual_bound", model_settings["residual_bound"])
+        ),
         correction_mode=str(model_settings["correction_mode"]),
         bound_scope=bound_scope,
         bound_envelope=bound_envelope,
@@ -247,11 +294,16 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
     training_config = TrainingConfig(
         residual_pretrain_epochs=int(training_settings["residual_pretrain_epochs"]),
         epochs=int(training_settings["epochs"]),
-        learning_rate=float(training_settings["learning_rate"]),
+        learning_rate=float(
+            args.learning_rate
+            if args.learning_rate is not None
+            else training_settings["learning_rate"]
+        ),
         weight_decay=float(training_settings["weight_decay"]),
         gradient_clip=float(training_settings["gradient_clip"]),
         patience=int(training_settings.get("patience", 10)),
     )
+    train_start = time.perf_counter()
     summary = fit(
         model,
         train_loader,
@@ -259,7 +311,15 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         config=training_config,
         device=device,
     )
+    train_seconds = time.perf_counter() - train_start
+    inference_start = time.perf_counter()
     summary["test_metrics"] = evaluate(model, test_loader, device)
+    inference_seconds = time.perf_counter() - inference_start
+    summary["timing"] = {
+        "train_seconds": train_seconds,
+        "inference_seconds": inference_seconds,
+        "epochs_ran": len(summary.get("history", [])),
+    }
     summary["backbone_metadata"] = backbone_metadata
     summary["model_config"] = asdict(model_config)
     summary["variant"] = variant

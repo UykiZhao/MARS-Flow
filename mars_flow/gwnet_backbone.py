@@ -70,11 +70,11 @@ def _asymmetric_transition(adjacency: np.ndarray) -> np.ndarray:
     return (adjacency / np.where(rowsum == 0.0, 1.0, rowsum)).astype(np.float32)
 
 
-def line_topology_supports(
+def line_topology_adjacency(
     station_info_path: Path,
     num_stations: int,
-) -> list[torch.Tensor]:
-    """Build official ``doubletransition`` supports from the HZMetro line graph.
+) -> np.ndarray:
+    """Symmetrized binary adjacency from the released line topology.
 
     Station rows are matched to the panel's station axis by sorting the CSV
     ``stationID`` values, the same ordering ``prepare_flow_csv`` produces.
@@ -102,6 +102,15 @@ def line_topology_supports(
                 continue
             adjacency[position[station], position[other]] = 1.0
             adjacency[position[other], position[station]] = 1.0
+    return adjacency
+
+
+def line_topology_supports(
+    station_info_path: Path,
+    num_stations: int,
+) -> list[torch.Tensor]:
+    """Build official ``doubletransition`` supports from the line graph."""
+    adjacency = line_topology_adjacency(station_info_path, num_stations)
     return [
         torch.from_numpy(_asymmetric_transition(adjacency)),
         torch.from_numpy(_asymmetric_transition(adjacency.T)),

@@ -144,6 +144,24 @@ def build_backbone(
         from .staeformer_backbone import build_staeformer
 
         return build_staeformer(config_dict, state_dict, device)
+    if "propalpha" in config_dict:
+        from .mtgnn_backbone import MTGNNBackbone, MTGNNBackboneConfig
+
+        model = MTGNNBackbone(MTGNNBackboneConfig(**config_dict)).to(device)
+        model.load_state_dict(state_dict)
+        return model
+    if "skip_channels" in config_dict and "blocks" in config_dict:
+        from .gwnet_backbone import GWNetBackbone, GWNetBackboneConfig
+
+        model = GWNetBackbone(GWNetBackboneConfig(**config_dict)).to(device)
+        model.load_state_dict(state_dict)
+        return model
+    if "adjacency_path" in config_dict:
+        from .stgcn_backbone import STGCNBackbone, STGCNBackboneConfig
+
+        model = STGCNBackbone(STGCNBackboneConfig(**config_dict)).to(device)
+        model.load_state_dict(state_dict)
+        return model
     if "cheb_k" in config_dict or "embed_dim" in config_dict:
         model: nn.Module = AGCRNBackbone(
             AGCRNBackboneConfig(**config_dict)

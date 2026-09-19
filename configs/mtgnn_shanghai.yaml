@@ -1,0 +1,53 @@
+# MTGNN backbone study on Shanghai MetroFlow (official paper defaults: 3
+# layers, graph convolution depth 2, subgraph size 20, node dim 40, dilation
+# exponential 1, 32 conv/residual channels, 64 skip channels, 128 end
+# channels, propalpha 0.05, tanhalpha 3; fully learned graph, no predefined
+# adjacency needed).
+seed: 1
+device: auto
+
+data:
+  prepared_path: data/metroflow.npz
+  od_path: data/metroData_ODFlow.csv
+  train_ratio: 0.7
+  validation_ratio: 0.1
+  batch_size: 64
+  num_workers: 0
+
+backbone:
+  checkpoint: checkpoints/mtgnn_shanghai_seed1.pt
+  gcn_depth: 2
+  dropout: 0.3
+  subgraph_size: 20
+  node_dim: 40
+  dilation_exponential: 1
+  conv_channels: 32
+  residual_channels: 32
+  skip_channels: 64
+  end_channels: 128
+  layers: 3
+  propalpha: 0.05
+  tanhalpha: 3.0
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 100
+  patience: 15
+  gradient_clip: 5.0
+
+model:
+  history_steps: 12
+  horizon_steps: 3
+  hidden_dim: 128
+  residual_bound: 7.5
+  correction_mode: bounded_residual
+
+training:
+  residual_pretrain_epochs: 3
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  patience: 10
+  batch_size: 32
+  checkpoint: checkpoints/mars_flow_mtgnn_shanghai_seed1.pt
+  metrics: outputs/metrics_mtgnn_shanghai_seed1.json

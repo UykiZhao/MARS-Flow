@@ -4,6 +4,7 @@ import argparse
 import copy
 from pathlib import Path
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -113,6 +114,7 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
     best_metrics = _evaluate(model, validation_loader, device)
     stale_epochs = 0
     history: list[dict[str, float | int]] = []
+    train_start = time.perf_counter()
     for epoch in range(1, max_epochs + 1):
         model.train()
         losses: list[float] = []
@@ -150,10 +152,17 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
             break
 
     model.load_state_dict(best_state)
+    train_seconds = time.perf_counter() - train_start
+    inference_start = time.perf_counter()
     test_metrics = _evaluate(model, test_loader, device)
+    inference_seconds = time.perf_counter() - inference_start
     result: dict[str, object] = {
         "seed": seed,
         "epochs_ran": len(history),
+        "timing": {
+            "train_seconds": train_seconds,
+            "inference_seconds": inference_seconds,
+        },
         "validation_metrics": best_metrics,
         "test_metrics": test_metrics,
         "history": history,

@@ -93,6 +93,14 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
             "max_abs_error_mars": float(err_mf.max()),
             "p999_abs_error_backbone": float(np.quantile(err_bb, 0.999)),
             "p999_abs_error_mars": float(np.quantile(err_mf, 0.999)),
+            "station_p90_backbone": float(
+                np.quantile(err_bb.mean(axis=(0, 1, 3)), 0.9)
+            ),
+            "station_p90_mars": float(
+                np.quantile(err_mf.mean(axis=(0, 1, 3)), 0.9)
+            ),
+            "station_max_backbone": float(err_bb.mean(axis=(0, 1, 3)).max()),
+            "station_max_mars": float(err_mf.mean(axis=(0, 1, 3)).max()),
             "strata": {},
             "thresholds": {},
         }
@@ -151,6 +159,10 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         "max_abs_error_mars": aggregate(["max_abs_error_mars"]),
         "p999_abs_error_backbone": aggregate(["p999_abs_error_backbone"]),
         "p999_abs_error_mars": aggregate(["p999_abs_error_mars"]),
+        "station_p90_backbone": aggregate(["station_p90_backbone"]),
+        "station_p90_mars": aggregate(["station_p90_mars"]),
+        "station_max_backbone": aggregate(["station_max_backbone"]),
+        "station_max_mars": aggregate(["station_max_mars"]),
         "strata": {},
         "thresholds": {},
         "per_seed": per_seed,
