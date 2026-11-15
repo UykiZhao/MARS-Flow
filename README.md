@@ -10,11 +10,11 @@ python -m pip install -r requirements.txt
 
 ## Prepare the data
 
-Download the Shanghai entry and exit counts from the [MetroFlow data deposit](https://doi.org/10.6084/m9.figshare.28844942). Use the CSV with columns `date,timeslot,station,inFlow,outFlow`.
+Download [MetroFlow and HZMetro](https://drive.google.com/drive/folders/1kPcwWiqQsDnU2V-fpiv7wFHYNF2YPJs5?usp=drive_link). For the Shanghai runs below, save `MetroFlow/metroData_InOutFlow.csv` as `data/MetroFlow/metroData_InOutFlow.csv`.
 
 ```sh
 python -m scripts.prepare_data \
-  --input /path/to/entry_exit.csv \
+  --input data/MetroFlow/metroData_InOutFlow.csv \
   --output data/metroflow.npz
 ```
 
