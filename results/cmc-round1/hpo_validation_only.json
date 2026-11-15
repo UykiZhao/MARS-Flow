@@ -1,0 +1,149 @@
+{
+  "bound_means": {
+    "tau10": 17.574283202540315,
+    "tau5": 17.590348509309667,
+    "tau7.5": 17.579895989441198
+  },
+  "manual_override_evidence": {
+    "applied_to_this_selection": false,
+    "historical_tau": 7.5,
+    "note": "preserved as historical author configuration; not a new main-protocol decision",
+    "source": "configs/agcrn_shanghai.yaml"
+  },
+  "mode": "validation_only",
+  "protocol": {
+    "config": "configs/agcrn_shanghai.yaml",
+    "hidden_dim": 128,
+    "learning_rate": 0.001,
+    "near_tie": 0.005,
+    "run_count": 9,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "selection_metric": "mean validation station_score over protocol seeds",
+    "taus": [
+      5,
+      7.5,
+      10
+    ]
+  },
+  "raw_minimum_tau": 10,
+  "runs": [
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau5_seed1.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau5_seed1.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau5_seed1.json",
+      "residual_bound": 5,
+      "seed": 1,
+      "validation_station_score": 17.618026566096542,
+      "wall_seconds": 244.9537247110129
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau5_seed2.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau5_seed2.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau5_seed2.json",
+      "residual_bound": 5,
+      "seed": 2,
+      "validation_station_score": 17.500845015463184,
+      "wall_seconds": 226.33389864698984
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau5_seed3.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau5_seed3.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau5_seed3.json",
+      "residual_bound": 5,
+      "seed": 3,
+      "validation_station_score": 17.652173946369274,
+      "wall_seconds": 216.90858982600912
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau7.5_seed1.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau7.5_seed1.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau7.5_seed1.json",
+      "residual_bound": 7.5,
+      "seed": 1,
+      "validation_station_score": 17.608026543457985,
+      "wall_seconds": 221.66625413300062
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau7.5_seed2.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau7.5_seed2.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau7.5_seed2.json",
+      "residual_bound": 7.5,
+      "seed": 2,
+      "validation_station_score": 17.49038611981583,
+      "wall_seconds": 225.28340856199793
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau7.5_seed3.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau7.5_seed3.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau7.5_seed3.json",
+      "residual_bound": 7.5,
+      "seed": 3,
+      "validation_station_score": 17.641275305049774,
+      "wall_seconds": 216.65775340099935
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau10_seed1.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau10_seed1.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau10_seed1.json",
+      "residual_bound": 10,
+      "seed": 1,
+      "validation_station_score": 17.602513655346797,
+      "wall_seconds": 214.53322648200265
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau10_seed2.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau10_seed2.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau10_seed2.json",
+      "residual_bound": 10,
+      "seed": 2,
+      "validation_station_score": 17.4829377317469,
+      "wall_seconds": 237.39906284000608
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau10_seed3.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "hidden_dim": 128,
+      "learning_rate": 0.001,
+      "log": "outputs/round1/logs/batch2/hpo/candidate_tau10_seed3.log",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/metrics_tau10_seed3.json",
+      "residual_bound": 10,
+      "seed": 3,
+      "validation_station_score": 17.637398220527245,
+      "wall_seconds": 241.32234998399508
+    }
+  ],
+  "selected": {
+    "hidden_dim": 128,
+    "learning_rate": 0.001,
+    "residual_bound": 10
+  },
+  "selection_completed_at": "2026-11-13T18:40:00.400313+00:00"
+}

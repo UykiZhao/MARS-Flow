@@ -1,0 +1,89 @@
+{
+  "alignment": {
+    "2": {
+      "config": "configs/hangzhou.yaml",
+      "data_batch_size": 32,
+      "fixed_metric_from_dump": 63.57170580289079,
+      "fixed_metric_from_training": 63.5717058028908,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 7.105427357601002e-15,
+      "origin_first_last": [
+        2870,
+        3585
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        716,
+        3,
+        80,
+        2
+      ],
+      "window_count": 716
+    },
+    "3": {
+      "config": "configs/hangzhou.yaml",
+      "data_batch_size": 32,
+      "fixed_metric_from_dump": 63.85011415763568,
+      "fixed_metric_from_training": 63.85011415763567,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 7.105427357601002e-15,
+      "origin_first_last": [
+        2870,
+        3585
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        716,
+        3,
+        80,
+        2
+      ],
+      "window_count": 716
+    }
+  },
+  "comparison": "fixed_tau15_vs_learned_2tau_envelope",
+  "difference_sign": "fixed15 minus learned; positive favors learned",
+  "fixed15_scores": {
+    "2": 63.57170580289079,
+    "3": 63.85011415763568
+  },
+  "protocol": {
+    "config": "configs/hangzhou.yaml",
+    "data_batch_size": 32,
+    "fixed_dump_and_learned_analysis_use_same_config": true,
+    "metric_parity_tolerance": 0.001
+  },
+  "seeds": [
+    2,
+    3
+  ],
+  "system": "hangzhou",
+  "tier": "gru",
+  "variants": {
+    "station_bound": {
+      "paired_difference": {
+        "block_length": 9,
+        "mean": -1.0450599673843075,
+        "per_seed": [
+          -1.0719825806656311,
+          -1.0181373541029837
+        ],
+        "sd": 0.03807432483697403
+      },
+      "per_seed": {
+        "2": {
+          "fixed15": 63.57170580289079,
+          "learned": 64.64369201660156
+        },
+        "3": {
+          "fixed15": 63.85011415763568,
+          "learned": 64.86824798583984
+        }
+      },
+      "score_mean": {
+        "fixed15": 63.71090998026324,
+        "learned": 64.7559700012207
+      }
+    }
+  }
+}

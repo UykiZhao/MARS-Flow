@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import torch
 
-from mars_flow.backbone import freeze
-from mars_flow.agcrn_backbone import build_backbone
+from mars_flow.backbone import build_backbone, freeze
+from mars_flow.crossfit import checkpoint_evaluation_reliability
 from mars_flow.data import load_prepared_data, make_loaders
 from mars_flow.features import build_context_features
 from mars_flow.model import MARSFlow, MARSFlowConfig
@@ -21,6 +21,7 @@ from mars_flow.utils import (
     save_json,
     select_device,
 )
+from scripts.train_mars_flow import VARIANTS, apply_checkpoint_context_keep
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -32,6 +33,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument(
+        "--variant",
+        choices=sorted(VARIANTS),
+        default=None,
+        help="explicit variant override; use 'base' for legacy full-context "
+        "checkpoints without variant metadata",
+    )
     return parser
 
 
@@ -59,10 +67,7 @@ def main(argv: list[str] | None = None) -> dict[str, float]:
     needs_origins = bool(getattr(backbone, "requires_origins", False))
 
     station_features = checkpoint["station_features"].cpu().numpy().astype(np.float32)
-    reliability = {
-        name: values.cpu().numpy().astype(np.float32)
-        for name, values in checkpoint["reliability"].items()
-    }
+    reliability = checkpoint_evaluation_reliability(checkpoint)
     model_config = MARSFlowConfig(**checkpoint["model_config"])
     context_features = build_context_features(
         values=data.values,
@@ -71,6 +76,9 @@ def main(argv: list[str] | None = None) -> dict[str, float]:
         history_steps=model_config.history_steps,
         horizon_steps=model_config.horizon_steps,
         reliability=reliability,
+    )
+    context_features = apply_checkpoint_context_keep(
+        context_features, checkpoint, variant_override=args.variant
     )
     _, _, test_loader, _ = make_loaders(
         data.values,

@@ -1,13 +1,16 @@
 # MARS-Flow
 
+The [CMC Round 1 reproducibility materials](results/cmc-round1/README.md)
+identify the matching source tag, configurations, data sources, and per-run metrics.
+
 MARS-Flow is a lightweight post-deployment correction model for station-level
 traffic-flow forecasting. It keeps a pretrained forecasting backbone frozen and
 learns a bounded residual from recent flow history, temporal context,
 training-period backbone reliability, and optional origin-destination context.
 
-This repository contains source code and configuration only. Datasets,
-checkpoints, experiment outputs, paper files, and infrastructure scripts are not
-included.
+The repository contains source code, configuration, and the derived CMC Round 1
+run records. Use the provider links for source data and the recorded configurations
+and seeds to reproduce checkpoints.
 
 ## Repository structure
 

@@ -1,0 +1,4536 @@
+{
+  "coverage": {
+    "additional_comparison_counts": {
+      "table5_transfer": 5
+    },
+    "additional_families": [
+      "table5_transfer"
+    ],
+    "complete_for_requested_tables": true,
+    "non_inferential_rows": [
+      {
+        "family": "table7_ablation",
+        "reason": "the manuscript explicitly registers four interval comparisons; temporal_only is displayed without an interval and was not added post hoc",
+        "row": "temporal_only"
+      }
+    ],
+    "requested_comparison_counts": {
+      "table6_strength": 8,
+      "table7_ablation": 4,
+      "table8_variants": 14,
+      "table9_controls": 12
+    },
+    "requested_families": [
+      "table6_strength",
+      "table7_ablation",
+      "table8_variants",
+      "table9_controls"
+    ],
+    "table5_disclosure": "Table 5 was added as an independent family to cover transfer and MTGNN MC; its m=5 does not enter any Tables 6-9 correction",
+    "uncovered": []
+  },
+  "families": {
+    "table5_transfer": {
+      "comparison_count": 5,
+      "comparisons": [
+        {
+          "block": 14,
+          "comparison": "shanghai_gwnet",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai Graph WaveNet",
+          "m": 5,
+          "mean": 0.2965571524403226,
+          "p_holm": 0.000999900009999,
+          "per_seed": [
+            0.3076661608280942,
+            0.27444077208856826,
+            0.3075645244043053
+          ],
+          "prefix": "gwnet_shanghai",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 1,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_gwnet_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.2965571524403226,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/transfer_analysis_gwnet_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.019153414640430546,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/gwnet_shanghai_seed1.npz",
+              "outputs/preds/gwnet_shanghai_seed2.npz",
+              "outputs/preds/gwnet_shanghai_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_mtgnn_shared_graph_mc",
+          "family": "table5_transfer",
+          "kind": "mtgnn_shared_graph_mc",
+          "label": "Shanghai MTGNN shared-graph MC v1",
+          "m": 5,
+          "mean": 0.2499048451357806,
+          "p_holm": 0.000999900009999,
+          "per_seed": [
+            0.20804369066809053,
+            0.2565612049098426,
+            0.28510963982940873
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 2,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "training_seed_summary",
+              "paired",
+              "clipped_minus_mars",
+              "overall",
+              "station_score",
+              "mean"
+            ],
+            "path": "outputs/round1/json/mtgnn_shared_graph_mc.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 1.1102230246251565e-16,
+            "expected_mean": 0.24990484513578048,
+            "keys": [
+              "training_seed_summary",
+              "paired",
+              "clipped_minus_mars",
+              "overall",
+              "station_score",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/mtgnn_shared_graph_mc.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.03896178222457275,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "draw-averaged non-negative-clipped backbone window loss minus draw-averaged MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "acceptance_manifest": "outputs/round1/json/mtgnn_mc_manifest.json",
+            "draw_aggregation": "arithmetic mean over all 512 draws within each training seed before paired seed/time-block bootstrap",
+            "draw_wise_window_loss_npz": [
+              "outputs/round1/preds/mtgnn_mc/mtgnn_shanghai_seed1.npz",
+              "outputs/round1/preds/mtgnn_mc/mtgnn_shanghai_seed2.npz",
+              "outputs/round1/preds/mtgnn_mc/mtgnn_shanghai_seed3.npz"
+            ],
+            "draws_are_independent_training_seeds": false,
+            "draws_per_training_seed": 512,
+            "kind": "mtgnn_shared_graph_mc",
+            "legacy_single_draw_dump_used": false,
+            "protocol": "round1 shared-graph MC v1"
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_staeformer_panel_global",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai STAEformer panel-global",
+          "m": 5,
+          "mean": 0.0760465027610846,
+          "p_holm": 0.48435156484351566,
+          "per_seed": [
+            0.2569176411822752,
+            0.011821719779073543,
+            -0.04059985267809496
+          ],
+          "prefix": "staeformer_pg_shanghai",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 5,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_staeformer_pg_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.0760465027610846,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/transfer_analysis_staeformer_pg_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.15881681853649401,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/staeformer_pg_shanghai_seed1.npz",
+              "outputs/preds/staeformer_pg_shanghai_seed2.npz",
+              "outputs/preds/staeformer_pg_shanghai_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_staeformer_within_day",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai STAEformer within-day",
+          "m": 5,
+          "mean": 0.26376240551336483,
+          "p_holm": 0.000999900009999,
+          "per_seed": [
+            0.265302789235875,
+            0.33553960705566616,
+            0.19044482024855325
+          ],
+          "prefix": "staeformer_shanghai",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 3,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_staeformer_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.26376240551336483,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/transfer_analysis_staeformer_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.07255965735971896,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/staeformer_shanghai_seed1.npz",
+              "outputs/preds/staeformer_shanghai_seed2.npz",
+              "outputs/preds/staeformer_shanghai_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_staeformer_within_day",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Hangzhou STAEformer within-day",
+          "m": 5,
+          "mean": 0.3117387031465849,
+          "p_holm": 0.000999900009999,
+          "per_seed": [
+            0.28480710824440997,
+            0.40755445544468766,
+            0.2428545457506571
+          ],
+          "prefix": "staeformer_hangzhou",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 4,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_staeformer_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.3117387031465849,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/transfer_analysis_staeformer_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.08558912411215923,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/staeformer_hangzhou_seed1.npz",
+              "outputs/preds/staeformer_hangzhou_seed2.npz",
+              "outputs/preds/staeformer_hangzhou_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        }
+      ],
+      "complete": true,
+      "manuscript_source": "manuscript/sections/tables/table_transfer_merged.tex",
+      "member_definition": [
+        {
+          "comparison": "shanghai_gwnet",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai Graph WaveNet",
+          "prefix": "gwnet_shanghai",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_gwnet_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "shanghai_mtgnn_shared_graph_mc",
+          "family": "table5_transfer",
+          "kind": "mtgnn_shared_graph_mc",
+          "label": "Shanghai MTGNN shared-graph MC v1",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "training_seed_summary",
+              "paired",
+              "clipped_minus_mars",
+              "overall",
+              "station_score",
+              "mean"
+            ],
+            "path": "outputs/round1/json/mtgnn_shared_graph_mc.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "draw-averaged non-negative-clipped backbone window loss minus draw-averaged MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "shanghai_staeformer_panel_global",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai STAEformer panel-global",
+          "prefix": "staeformer_pg_shanghai",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_staeformer_pg_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "shanghai_staeformer_within_day",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai STAEformer within-day",
+          "prefix": "staeformer_shanghai",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_staeformer_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_staeformer_within_day",
+          "family": "table5_transfer",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Hangzhou STAEformer within-day",
+          "prefix": "staeformer_hangzhou",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_staeformer_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        }
+      ],
+      "not_surviving": [
+        "shanghai_staeformer_panel_global"
+      ],
+      "not_surviving_count": 1,
+      "role": "additional independently disclosed transfer family; Holm m=5; excluded from the requested Tables 6-9 denominators",
+      "surviving": [
+        "shanghai_gwnet",
+        "shanghai_mtgnn_shared_graph_mc",
+        "shanghai_staeformer_within_day",
+        "hangzhou_staeformer_within_day"
+      ],
+      "surviving_count": 4,
+      "table": "Table 5 (tab:transfer)",
+      "unverified": []
+    },
+    "table6_strength": {
+      "comparison_count": 8,
+      "comparisons": [
+        {
+          "block": 14,
+          "comparison": "shanghai_agcrn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai AGCRN strong tier",
+          "m": 8,
+          "mean": 0.20624469623577593,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            0.21815272967427438,
+            0.19532723508616368,
+            0.18572662372140455,
+            0.2476885014919337,
+            0.18432839120510341
+          ],
+          "prefix": "agcrn_shanghai",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 1,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/primary_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.20624469623577593,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/primary_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.026832335615533467,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/agcrn_shanghai_seed1.npz",
+              "outputs/preds/agcrn_shanghai_seed2.npz",
+              "outputs/preds/agcrn_shanghai_seed3.npz",
+              "outputs/preds/agcrn_shanghai_seed4.npz",
+              "outputs/preds/agcrn_shanghai_seed5.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_stgcn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai STGCN intermediate tier",
+          "m": 8,
+          "mean": 0.6597160661340471,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            0.6080629895408327,
+            0.7187486152471181,
+            0.6523365936141904
+          ],
+          "prefix": "stgcn_shanghai",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 2,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_stgcn_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.6597160661340471,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/transfer_analysis_stgcn_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.055710586027266536,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/stgcn_shanghai_seed1.npz",
+              "outputs/preds/stgcn_shanghai_seed2.npz",
+              "outputs/preds/stgcn_shanghai_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_gru",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Shanghai GRU weak tier",
+          "m": 8,
+          "mean": 3.36844390518889,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            3.3512593613889163,
+            3.371773931461418,
+            3.3154509538661934,
+            3.392623848068024,
+            3.411111431159897
+          ],
+          "prefix": "weak_gru_shanghai",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 3,
+          "reference_crosscheck": null,
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.037147805859173544,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "non-negative GRU backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "base_checkpoints": [],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_backbone_minus_mars",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed2.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed3.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed4.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "base"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_gru_station_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Shanghai GRU probe plus per-station bound",
+          "m": 8,
+          "mean": 5.7596590376185794,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            5.684657875411287,
+            5.874652438439771,
+            5.847201961814286,
+            5.6321238748089755
+          ],
+          "prefix": "checkpoints/mars_flow_station_bound_grush",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 4,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_sh_sb",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -3.590555248678129e-06,
+            "expected_mean": 5.759662628173828,
+            "keys": [
+              "gru_sh_sb",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.1194119450955043,
+          "seeds": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "non-negative GRU backbone window loss minus per-station-bound MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "base_checkpoints": [],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_backbone_minus_mars",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_bound_grush_seed2.pt",
+              "checkpoints/mars_flow_station_bound_grush_seed3.pt",
+              "checkpoints/mars_flow_station_bound_grush_seed4.pt",
+              "checkpoints/mars_flow_station_bound_grush_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "station_bound"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_agcrn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Hangzhou AGCRN strong tier",
+          "m": 8,
+          "mean": 0.3057932974292792,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            0.39168637392419614,
+            0.21137343882369547,
+            0.3143200795399459
+          ],
+          "prefix": "agcrn_hangzhou",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 5,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/primary_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.3057932974292792,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/primary_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.09045837800343001,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/agcrn_hangzhou_seed1.npz",
+              "outputs/preds/agcrn_hangzhou_seed2.npz",
+              "outputs/preds/agcrn_hangzhou_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_stgcn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Hangzhou STGCN intermediate tier",
+          "m": 8,
+          "mean": 0.7436973701798625,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            0.7165961915274408,
+            0.46176084240123905,
+            1.0527350766109078
+          ],
+          "prefix": "stgcn_hangzhou",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 6,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_stgcn_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 0,
+            "expected_mean": 0.7436973701798625,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/transfer_analysis_stgcn_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.29641776564198874,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "npz_backbone_minus_mars",
+            "prediction_npz": [
+              "outputs/preds/stgcn_hangzhou_seed1.npz",
+              "outputs/preds/stgcn_hangzhou_seed2.npz",
+              "outputs/preds/stgcn_hangzhou_seed3.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_gru",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Hangzhou GRU weak tier",
+          "m": 8,
+          "mean": 3.60774011027113,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            3.642218361819402,
+            3.5644932535357317,
+            3.616508715458256
+          ],
+          "prefix": "weak_gru_hangzhou",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 7,
+          "reference_crosscheck": null,
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.039597530757900117,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative GRU backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "base_checkpoints": [],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_backbone_minus_mars",
+            "variant_or_single_checkpoints": [
+              "checkpoints/hangzhou_mars_flow.pt",
+              "checkpoints/mars_flow_gru_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_gru_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "base"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_gru_station_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Hangzhou GRU probe plus per-station bound",
+          "m": 8,
+          "mean": 5.456950328239973,
+          "p_holm": 0.0015998400159984002,
+          "per_seed": [
+            5.377450537071797,
+            5.5364501194081495
+          ],
+          "prefix": "checkpoints/mars_flow_station_bound_gruhz",
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 8,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_hz_sb",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 3.001579816697131e-06,
+            "expected_mean": 5.456947326660156,
+            "keys": [
+              "gru_hz_sb",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.1124296828758634,
+          "seeds": [
+            2,
+            3
+          ],
+          "sign": "non-negative GRU backbone window loss minus per-station-bound MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "base_checkpoints": [],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_backbone_minus_mars",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_bound_gruhz_seed2.pt",
+              "checkpoints/mars_flow_station_bound_gruhz_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "station_bound"
+        }
+      ],
+      "complete": true,
+      "manuscript_source": "manuscript/sections/tables/table_strength_tiers.tex",
+      "member_definition": [
+        {
+          "comparison": "shanghai_agcrn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai AGCRN strong tier",
+          "prefix": "agcrn_shanghai",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/primary_analysis_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "shanghai_stgcn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Shanghai STGCN intermediate tier",
+          "prefix": "stgcn_shanghai",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_stgcn_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "shanghai_gru",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Shanghai GRU weak tier",
+          "prefix": "weak_gru_shanghai",
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "non-negative GRU backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai",
+          "variant": "base"
+        },
+        {
+          "comparison": "shanghai_gru_station_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Shanghai GRU probe plus per-station bound",
+          "prefix": "checkpoints/mars_flow_station_bound_grush",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_sh_sb",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "seeds": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "non-negative GRU backbone window loss minus per-station-bound MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai",
+          "variant": "station_bound"
+        },
+        {
+          "comparison": "hangzhou_agcrn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Hangzhou AGCRN strong tier",
+          "prefix": "agcrn_hangzhou",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/primary_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "hangzhou_stgcn",
+          "family": "table6_strength",
+          "kind": "npz_backbone_minus_mars",
+          "label": "Hangzhou STGCN intermediate tier",
+          "prefix": "stgcn_hangzhou",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "reduction_clipped_basis",
+              "mean"
+            ],
+            "path": "outputs/transfer_analysis_stgcn_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative-clipped backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "hangzhou_gru",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Hangzhou GRU weak tier",
+          "prefix": "weak_gru_hangzhou",
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "non-negative GRU backbone window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou",
+          "variant": "base"
+        },
+        {
+          "comparison": "hangzhou_gru_station_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table6_strength",
+          "kind": "checkpoint_backbone_minus_mars",
+          "label": "Hangzhou GRU probe plus per-station bound",
+          "prefix": "checkpoints/mars_flow_station_bound_gruhz",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_hz_sb",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "seeds": [
+            2,
+            3
+          ],
+          "sign": "non-negative GRU backbone window loss minus per-station-bound MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou",
+          "variant": "station_bound"
+        }
+      ],
+      "not_surviving": [],
+      "not_surviving_count": 0,
+      "role": "requested family",
+      "surviving": [
+        "shanghai_agcrn",
+        "shanghai_stgcn",
+        "shanghai_gru",
+        "shanghai_gru_station_bound",
+        "hangzhou_agcrn",
+        "hangzhou_stgcn",
+        "hangzhou_gru",
+        "hangzhou_gru_station_bound"
+      ],
+      "surviving_count": 8,
+      "table": "Table 6 (tab:strength-tiers)",
+      "unverified": []
+    },
+    "table7_ablation": {
+      "comparison_count": 4,
+      "comparisons": [
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_no_context_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai No context bank minus full model",
+          "m": 4,
+          "mean": 0.0803750631671228,
+          "p_holm": 0.0007999200079992001,
+          "per_seed": [
+            0.09894888529520549,
+            0.07425926802401057,
+            0.06729886365269948,
+            0.08154562571329509,
+            0.0798226731504033
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 1,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "no_context",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 1.2378968822224223e-09,
+            "expected_mean": 0.08037506192922592,
+            "keys": [
+              "variants",
+              "no_context",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.011779772534139258,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_no_context_shanghai_seed1.pt",
+              "checkpoints/mars_flow_no_context_shanghai_seed2.pt",
+              "checkpoints/mars_flow_no_context_shanghai_seed3.pt",
+              "checkpoints/mars_flow_no_context_shanghai_seed4.pt",
+              "checkpoints/mars_flow_no_context_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "no_context",
+          "variant_prefix": "checkpoints/mars_flow_no_context_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_static_only_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai Static profile only minus full model",
+          "m": 4,
+          "mean": 1.2037159202103569e-05,
+          "p_holm": 0.9801019898010199,
+          "per_seed": [
+            0.00040946206646765064,
+            -0.0027696464827912533,
+            -0.0015518131370316009,
+            0.00119197601805666,
+            0.0027802073313090616
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 4,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "static_only",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -2.7914117023780075e-11,
+            "expected_mean": 1.2037187116220593e-05,
+            "keys": [
+              "variants",
+              "static_only",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.002202064940144611,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_static_only_shanghai_seed1.pt",
+              "checkpoints/mars_flow_static_only_shanghai_seed2.pt",
+              "checkpoints/mars_flow_static_only_shanghai_seed3.pt",
+              "checkpoints/mars_flow_static_only_shanghai_seed4.pt",
+              "checkpoints/mars_flow_static_only_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "static_only",
+          "variant_prefix": "checkpoints/mars_flow_static_only_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_temporal_static_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai Temporal plus static profile minus full model",
+          "m": 4,
+          "mean": -0.0008348827400131377,
+          "p_holm": 0.51994800519948,
+          "per_seed": [
+            -0.0004289836464765781,
+            -0.0024111703960243576,
+            -0.001002946347295643,
+            0.0005700322682272174,
+            -0.0009013455784963277
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 3,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "temporal_static",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 8.3001104904043e-12,
+            "expected_mean": -0.0008348827483132482,
+            "keys": [
+              "variants",
+              "temporal_static",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.0010788750754835096,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_temporal_static_shanghai_seed1.pt",
+              "checkpoints/mars_flow_temporal_static_shanghai_seed2.pt",
+              "checkpoints/mars_flow_temporal_static_shanghai_seed3.pt",
+              "checkpoints/mars_flow_temporal_static_shanghai_seed4.pt",
+              "checkpoints/mars_flow_temporal_static_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "temporal_static",
+          "variant_prefix": "checkpoints/mars_flow_temporal_static_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_loose_bound_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai Loose bound tau=50 minus full model",
+          "m": 4,
+          "mean": 0.02014613298122992,
+          "p_holm": 0.0007999200079992001,
+          "per_seed": [
+            0.023413297611320327,
+            0.015819419358304873,
+            0.02744439404881643,
+            0.005139379824944837,
+            0.028914174062763146
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 2,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "loose_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -2.106536438339912e-10,
+            "expected_mean": 0.020146133191883565,
+            "keys": [
+              "variants",
+              "loose_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.009807403004958736,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_loose_bound_shanghai_seed1.pt",
+              "checkpoints/mars_flow_loose_bound_shanghai_seed2.pt",
+              "checkpoints/mars_flow_loose_bound_shanghai_seed3.pt",
+              "checkpoints/mars_flow_loose_bound_shanghai_seed4.pt",
+              "checkpoints/mars_flow_loose_bound_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "loose_bound",
+          "variant_prefix": "checkpoints/mars_flow_loose_bound_shanghai"
+        }
+      ],
+      "complete": true,
+      "manuscript_source": "manuscript/sections/tables/table_ablation_merged.tex",
+      "member_definition": [
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_no_context_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai No context bank minus full model",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "no_context",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "system": "shanghai",
+          "variant": "no_context",
+          "variant_prefix": "checkpoints/mars_flow_no_context_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_static_only_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai Static profile only minus full model",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "static_only",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "system": "shanghai",
+          "variant": "static_only",
+          "variant_prefix": "checkpoints/mars_flow_static_only_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_temporal_static_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai Temporal plus static profile minus full model",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "temporal_static",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "system": "shanghai",
+          "variant": "temporal_static",
+          "variant_prefix": "checkpoints/mars_flow_temporal_static_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_loose_bound_minus_full",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table7_ablation",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai Loose bound tau=50 minus full model",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "loose_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_ablation_shanghai.json",
+            "scale": -1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "variant window loss minus full-model window loss; positive favors the full model",
+          "system": "shanghai",
+          "variant": "loose_bound",
+          "variant_prefix": "checkpoints/mars_flow_loose_bound_shanghai"
+        }
+      ],
+      "not_surviving": [
+        "shanghai_static_only_minus_full",
+        "shanghai_temporal_static_minus_full"
+      ],
+      "not_surviving_count": 2,
+      "role": "requested family; the four comparisons explicitly registered with intervals",
+      "surviving": [
+        "shanghai_no_context_minus_full",
+        "shanghai_loose_bound_minus_full"
+      ],
+      "surviving_count": 2,
+      "table": "Table 7 (tab:ablation)",
+      "unverified": []
+    },
+    "table8_variants": {
+      "comparison_count": 14,
+      "comparisons": [
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_agcrn_station_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Per-station bound",
+          "m": 14,
+          "mean": 0.013182384087415988,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            0.013906553881372996,
+            0.012605400618440853,
+            0.014590665394674518,
+            0.015110491373819743,
+            0.00969880916877183
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 1,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -6.082410096419633e-11,
+            "expected_mean": 0.013182384148240089,
+            "keys": [
+              "variants",
+              "station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.002161797861504054,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_bound_shanghai_seed1.pt",
+              "checkpoints/mars_flow_station_bound_shanghai_seed2.pt",
+              "checkpoints/mars_flow_station_bound_shanghai_seed3.pt",
+              "checkpoints/mars_flow_station_bound_shanghai_seed4.pt",
+              "checkpoints/mars_flow_station_bound_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_agcrn_station_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Per-station bound",
+          "m": 14,
+          "mean": 0.003429045095550698,
+          "p_holm": 0.8933106689331067,
+          "per_seed": [
+            0.0014208313780082339,
+            -0.0003595723206042078,
+            0.009225876229248068
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 12,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 1.8437845694663224e-10,
+            "expected_mean": 0.003429044911172241,
+            "keys": [
+              "variants",
+              "station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.0050985191700101086,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_bound_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_station_bound_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_station_bound_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_agcrn_horizon_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Per-horizon bound",
+          "m": 14,
+          "mean": 0.008568115158233339,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            0.010130152826061743,
+            0.009936936506016288,
+            0.004459026283370759,
+            0.011298195616213862,
+            0.007016264559504039
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 2,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 9.149640246841617e-11,
+            "expected_mean": 0.008568115066736937,
+            "keys": [
+              "variants",
+              "horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.0027865670872600653,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_horizon_bound_shanghai_seed1.pt",
+              "checkpoints/mars_flow_horizon_bound_shanghai_seed2.pt",
+              "checkpoints/mars_flow_horizon_bound_shanghai_seed3.pt",
+              "checkpoints/mars_flow_horizon_bound_shanghai_seed4.pt",
+              "checkpoints/mars_flow_horizon_bound_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_horizon_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_agcrn_horizon_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Per-horizon bound",
+          "m": 14,
+          "mean": 0.0024934936500392037,
+          "p_holm": 0.8933106689331067,
+          "per_seed": [
+            -0.0038377505898808634,
+            0.008850352955701132,
+            0.002467878584297343
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 14,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 8.064525089390706e-11,
+            "expected_mean": 0.002493493569393953,
+            "keys": [
+              "variants",
+              "horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.006344090556931491,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_horizon_bound_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_horizon_bound_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_horizon_bound_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_horizon_bound_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_agcrn_station_horizon_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Per-station-horizon bound",
+          "m": 14,
+          "mean": 0.015491021359989981,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            0.014344206636775278,
+            0.015275071956916245,
+            0.014503857427966333,
+            0.021530701871403678,
+            0.011801268906888372
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 3,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shb_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -6.454195511373939e-11,
+            "expected_mean": 0.015491021424531936,
+            "keys": [
+              "variants",
+              "station_horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shb_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.0036203703066080848,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_horizon_bound_shanghai_seed1.pt",
+              "checkpoints/mars_flow_station_horizon_bound_shanghai_seed2.pt",
+              "checkpoints/mars_flow_station_horizon_bound_shanghai_seed3.pt",
+              "checkpoints/mars_flow_station_horizon_bound_shanghai_seed4.pt",
+              "checkpoints/mars_flow_station_horizon_bound_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "station_horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_horizon_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_agcrn_station_horizon_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Per-station-horizon bound",
+          "m": 14,
+          "mean": 0.0058126223943017604,
+          "p_holm": 0.22717728227177283,
+          "per_seed": [
+            0.007628120331083263,
+            0.002080298700062922,
+            0.007729448151759096
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 11,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shb_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 2.0378101116269587e-11,
+            "expected_mean": 0.005812622373923659,
+            "keys": [
+              "variants",
+              "station_horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shb_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.003232684171202503,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_horizon_bound_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_station_horizon_bound_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_station_horizon_bound_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "station_horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_horizon_bound_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_agcrn_gru_encoder",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN GRU history encoder",
+          "m": 14,
+          "mean": -0.020133852930126074,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            -0.014409858261991641,
+            -0.016280669937590638,
+            -0.013019787146897612,
+            -0.0345522699717752,
+            -0.02240667933237529
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 4,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "gru_encoder",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -5.302404210150158e-10,
+            "expected_mean": -0.020133852399885653,
+            "keys": [
+              "variants",
+              "gru_encoder",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.00882152985519769,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_gru_encoder_shanghai_seed1.pt",
+              "checkpoints/mars_flow_gru_encoder_shanghai_seed2.pt",
+              "checkpoints/mars_flow_gru_encoder_shanghai_seed3.pt",
+              "checkpoints/mars_flow_gru_encoder_shanghai_seed4.pt",
+              "checkpoints/mars_flow_gru_encoder_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "gru_encoder",
+          "variant_prefix": "checkpoints/mars_flow_gru_encoder_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_agcrn_gru_encoder",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN GRU history encoder",
+          "m": 14,
+          "mean": 0.006035887207003446,
+          "p_holm": 0.8933106689331067,
+          "per_seed": [
+            -0.001979128296315337,
+            0.02090966192922196,
+            -0.0008228720118962853
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 13,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "gru_encoder",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 2.8865363311397774e-10,
+            "expected_mean": 0.006035886918349813,
+            "keys": [
+              "variants",
+              "gru_encoder",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.012894034008575224,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_gru_encoder_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_gru_encoder_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_gru_encoder_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "gru_encoder",
+          "variant_prefix": "checkpoints/mars_flow_gru_encoder_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_agcrn_spatial",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Neighbor context",
+          "m": 14,
+          "mean": -0.6546364853910343,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            -0.6605783698563567,
+            -1.2590999877381468,
+            -0.28662993722333163,
+            -0.2186960871348124,
+            -0.8481780450025243
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 5,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -9.947194179460439e-09,
+            "expected_mean": -0.6546364754438401,
+            "keys": [
+              "variants",
+              "spatial",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.4267149567579293,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_spatial_shanghai_seed1.pt",
+              "checkpoints/mars_flow_spatial_shanghai_seed2.pt",
+              "checkpoints/mars_flow_spatial_shanghai_seed3.pt",
+              "checkpoints/mars_flow_spatial_shanghai_seed4.pt",
+              "checkpoints/mars_flow_spatial_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "spatial",
+          "variant_prefix": "checkpoints/mars_flow_spatial_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_agcrn_spatial",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Neighbor context",
+          "m": 14,
+          "mean": -0.6276514655572242,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            -0.514030601397448,
+            -0.6207782936662269,
+            -0.7481455016079978
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 6,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -1.253903569864434e-08,
+            "expected_mean": -0.6276514530181885,
+            "keys": [
+              "variants",
+              "spatial",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.11720868992541171,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_spatial_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_spatial_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_spatial_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "spatial",
+          "variant_prefix": "checkpoints/mars_flow_spatial_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "block": 14,
+          "comparison": "shanghai_agcrn_spatial_station_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Neighbor plus per-station bound",
+          "m": 14,
+          "mean": -0.17051445235749202,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            -0.1665779639146999,
+            -0.17663531503277624,
+            -0.1513262743007637,
+            -0.21117285349649823,
+            -0.14685985504272217
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 7,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial_station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 9.993594840551623e-11,
+            "expected_mean": -0.17051445245742797,
+            "keys": [
+              "variants",
+              "spatial_station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.025660244716247796,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_shanghai_seed1.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed2.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed3.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed4.pt",
+              "checkpoints/mars_flow_agcrn_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_spatial_station_bound_shanghai_seed1.pt",
+              "checkpoints/mars_flow_spatial_station_bound_shanghai_seed2.pt",
+              "checkpoints/mars_flow_spatial_station_bound_shanghai_seed3.pt",
+              "checkpoints/mars_flow_spatial_station_bound_shanghai_seed4.pt",
+              "checkpoints/mars_flow_spatial_station_bound_shanghai_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "spatial_station_bound",
+          "variant_prefix": "checkpoints/mars_flow_spatial_station_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_agcrn_spatial_station_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Neighbor plus per-station bound",
+          "m": 14,
+          "mean": -0.15876787463359163,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            -0.1534832597413626,
+            -0.15551471806459088,
+            -0.16730564609482135
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 8,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial_station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -5.91398541249788e-10,
+            "expected_mean": -0.15876787404219309,
+            "keys": [
+              "variants",
+              "spatial_station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.007463367997954752,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_agcrn_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_agcrn_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_spatial_station_bound_hangzhou_seed1.pt",
+              "checkpoints/mars_flow_spatial_station_bound_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_spatial_station_bound_hangzhou_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "spatial_station_bound",
+          "variant_prefix": "checkpoints/mars_flow_spatial_station_bound_hangzhou"
+        },
+        {
+          "base_prefix": "weak_gru_shanghai",
+          "block": 14,
+          "comparison": "shanghai_gru_station_bound_vs_base",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai GRU probe per-station bound",
+          "m": 14,
+          "mean": 2.3869189964796966,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            2.3128839439498687,
+            2.5592014845735775,
+            2.4545781137462623,
+            2.221012443649079
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 9,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_sh_sb",
+              "variant_vs_base",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 9.408254086906709e-08,
+            "expected_mean": 2.3869189023971558,
+            "keys": [
+              "gru_sh_sb",
+              "variant_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.14973886728606578,
+          "seeds": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus per-station-bound-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_gru_shanghai_seed2.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed3.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed4.pt",
+              "checkpoints/mars_flow_gru_shanghai_seed5.pt"
+            ],
+            "config": "configs/agcrn_shanghai.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_bound_grush_seed2.pt",
+              "checkpoints/mars_flow_station_bound_grush_seed3.pt",
+              "checkpoints/mars_flow_station_bound_grush_seed4.pt",
+              "checkpoints/mars_flow_station_bound_grush_seed5.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_grush"
+        },
+        {
+          "base_prefix": "weak_gru_hangzhou",
+          "block": 9,
+          "comparison": "hangzhou_gru_station_bound_vs_base",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou GRU probe per-station bound",
+          "m": 14,
+          "mean": 1.8664493437429797,
+          "p_holm": 0.0027997200279972004,
+          "per_seed": [
+            1.8129572835360659,
+            1.9199414039498934
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 10,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_hz_sb",
+              "variant_vs_base",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -1.2336121901768138e-08,
+            "expected_mean": 1.8664493560791016,
+            "keys": [
+              "gru_hz_sb",
+              "variant_vs_base",
+              "mean"
+            ],
+            "passed": true,
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.07564919702389561,
+          "seeds": [
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus per-station-bound-head window loss; positive favors the variant",
+          "source": {
+            "base_checkpoints": [
+              "checkpoints/mars_flow_gru_hangzhou_seed2.pt",
+              "checkpoints/mars_flow_gru_hangzhou_seed3.pt"
+            ],
+            "config": "configs/agcrn_hangzhou.yaml",
+            "evaluation": "frozen checkpoint inference only; no optimization or training",
+            "kind": "checkpoint_pair",
+            "variant_or_single_checkpoints": [
+              "checkpoints/mars_flow_station_bound_gruhz_seed2.pt",
+              "checkpoints/mars_flow_station_bound_gruhz_seed3.pt"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_gruhz"
+        }
+      ],
+      "complete": true,
+      "manuscript_source": "manuscript/sections/tables/table_variant_study.tex",
+      "member_definition": [
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_agcrn_station_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Per-station bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "comparison": "hangzhou_agcrn_station_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Per-station bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_agcrn_horizon_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Per-horizon bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_horizon_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "comparison": "hangzhou_agcrn_horizon_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Per-horizon bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_horizon_bound_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_agcrn_station_horizon_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Per-station-horizon bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shb_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "station_horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_horizon_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "comparison": "hangzhou_agcrn_station_horizon_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Per-station-horizon bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "station_horizon_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shb_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "station_horizon_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_horizon_bound_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_agcrn_gru_encoder",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN GRU history encoder",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "gru_encoder",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "gru_encoder",
+          "variant_prefix": "checkpoints/mars_flow_gru_encoder_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "comparison": "hangzhou_agcrn_gru_encoder",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN GRU history encoder",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "gru_encoder",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "gru_encoder",
+          "variant_prefix": "checkpoints/mars_flow_gru_encoder_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_agcrn_spatial",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Neighbor context",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "spatial",
+          "variant_prefix": "checkpoints/mars_flow_spatial_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "comparison": "hangzhou_agcrn_spatial",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Neighbor context",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "spatial",
+          "variant_prefix": "checkpoints/mars_flow_spatial_hangzhou"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_shanghai",
+          "comparison": "shanghai_agcrn_spatial_station_bound",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai AGCRN Neighbor plus per-station bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial_station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "spatial_station_bound",
+          "variant_prefix": "checkpoints/mars_flow_spatial_station_bound_shanghai"
+        },
+        {
+          "base_prefix": "checkpoints/mars_flow_agcrn_hangzhou",
+          "comparison": "hangzhou_agcrn_spatial_station_bound",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou AGCRN Neighbor plus per-station bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "variants",
+              "spatial_station_bound",
+              "paired_gain_vs_base",
+              "mean"
+            ],
+            "path": "outputs/paired_analysis_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus variant-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "spatial_station_bound",
+          "variant_prefix": "checkpoints/mars_flow_spatial_station_bound_hangzhou"
+        },
+        {
+          "base_prefix": "weak_gru_shanghai",
+          "comparison": "shanghai_gru_station_bound_vs_base",
+          "config": "configs/agcrn_shanghai.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Shanghai GRU probe per-station bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_sh_sb",
+              "variant_vs_base",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "seeds": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "base-head window loss minus per-station-bound-head window loss; positive favors the variant",
+          "system": "shanghai",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_grush"
+        },
+        {
+          "base_prefix": "weak_gru_hangzhou",
+          "comparison": "hangzhou_gru_station_bound_vs_base",
+          "config": "configs/agcrn_hangzhou.yaml",
+          "family": "table8_variants",
+          "kind": "checkpoint_pair",
+          "label": "Hangzhou GRU probe per-station bound",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "gru_hz_sb",
+              "variant_vs_base",
+              "mean"
+            ],
+            "path": "outputs/final_ci.json",
+            "scale": 1
+          },
+          "seeds": [
+            2,
+            3
+          ],
+          "sign": "base-head window loss minus per-station-bound-head window loss; positive favors the variant",
+          "system": "hangzhou",
+          "variant": "station_bound",
+          "variant_prefix": "checkpoints/mars_flow_station_bound_gruhz"
+        }
+      ],
+      "not_surviving": [
+        "hangzhou_agcrn_station_bound",
+        "hangzhou_agcrn_horizon_bound",
+        "hangzhou_agcrn_station_horizon_bound",
+        "hangzhou_agcrn_gru_encoder"
+      ],
+      "not_surviving_count": 4,
+      "role": "requested family",
+      "surviving": [
+        "shanghai_agcrn_station_bound",
+        "shanghai_agcrn_horizon_bound",
+        "shanghai_agcrn_station_horizon_bound",
+        "shanghai_agcrn_gru_encoder",
+        "shanghai_agcrn_spatial",
+        "hangzhou_agcrn_spatial",
+        "shanghai_agcrn_spatial_station_bound",
+        "hangzhou_agcrn_spatial_station_bound",
+        "shanghai_gru_station_bound_vs_base",
+        "hangzhou_gru_station_bound_vs_base"
+      ],
+      "surviving_count": 10,
+      "table": "Table 8 (tab:variants)",
+      "unverified": []
+    },
+    "table9_controls": {
+      "comparison_count": 12,
+      "comparisons": [
+        {
+          "block": 14,
+          "comparison": "shanghai_residual_mean",
+          "control": "residual_mean",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Residual mean",
+          "m": 12,
+          "mean": 0.085698994881486,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.07056935978859716,
+            0.08026432406981732,
+            0.0735658851690572,
+            0.1339826161249126,
+            0.0701127892550457
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 1,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_mean",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 9.729911321088025e-12,
+            "expected_mean": 0.08569899487175608,
+            "keys": [
+              "summary",
+              "residual_mean",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.027294192341858037,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed3_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed4_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed5_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_residual_mean",
+          "control": "residual_mean",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Residual mean",
+          "m": 12,
+          "mean": 0.33456466096662485,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.35757138288769136,
+            0.2596358751618037,
+            0.38648672485037955
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 2,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_mean",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 9.76829728216444e-13,
+            "expected_mean": 0.334564660965648,
+            "keys": [
+              "summary",
+              "residual_mean",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.0664813241207136,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed3_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_residual_median",
+          "control": "residual_median",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Residual median",
+          "m": 12,
+          "mean": 0.09939838547098655,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.07962173202610726,
+            0.09606636373056987,
+            0.07671499854705888,
+            0.15085745113032745,
+            0.09373138192086934
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 3,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_median",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 5.841267747275225e-11,
+            "expected_mean": 0.09939838541257387,
+            "keys": [
+              "summary",
+              "residual_median",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.02998710056202282,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed3_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed4_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed5_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_residual_median",
+          "control": "residual_median",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Residual median",
+          "m": 12,
+          "mean": 0.17207516495876463,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.15877790596879507,
+            0.14389597893092265,
+            0.21355160997657616
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 4,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_median",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 1.7152831932598644e-10,
+            "expected_mean": 0.1720751647872363,
+            "keys": [
+              "summary",
+              "residual_median",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.03668227850852229,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed3_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_causal_ewma",
+          "control": "causal_ewma",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Causal EWMA",
+          "m": 12,
+          "mean": 0.6041788157535913,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.5974316611047183,
+            0.5974884162731552,
+            0.5906306851969287,
+            0.6469912165850369,
+            0.5883520996081179
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 5,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "causal_ewma",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -1.0058964772241552e-10,
+            "expected_mean": 0.604178815854181,
+            "keys": [
+              "summary",
+              "causal_ewma",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.024275625592071536,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed3_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed4_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed5_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_causal_ewma",
+          "control": "causal_ewma",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Causal EWMA",
+          "m": 12,
+          "mean": 0.2817792590802033,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.2893687666207812,
+            0.2687813033051945,
+            0.2871877073146342
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 6,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "causal_ewma",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -4.812077403215653e-10,
+            "expected_mean": 0.28177925956141103,
+            "keys": [
+              "summary",
+              "causal_ewma",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.011309261499808293,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed3_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_ridge",
+          "control": "ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Ridge",
+          "m": 12,
+          "mean": 0.009475105579404043,
+          "p_holm": 0.5071492850714928,
+          "per_seed": [
+            -0.030637977331970545,
+            0.024703386879121093,
+            -0.007483530939117951,
+            0.058795497898617016,
+            0.001998151390370605
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 12,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -2.1653220882988933e-11,
+            "expected_mean": 0.009475105601057264,
+            "keys": [
+              "summary",
+              "ridge",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": false,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.03397411244989138,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed3_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed4_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed5_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_ridge",
+          "control": "ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Ridge",
+          "m": 12,
+          "mean": 0.20298590172536732,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.23790147336341008,
+            0.13044485346582105,
+            0.24061137834687085
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 7,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 1.0826467500280046e-10,
+            "expected_mean": 0.20298590161710264,
+            "keys": [
+              "summary",
+              "ridge",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.06283700070977459,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed3_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_bounded_ridge",
+          "control": "bounded_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Bounded Ridge",
+          "m": 12,
+          "mean": 0.030741094041186735,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.005889675093811695,
+            0.037704746871544896,
+            0.008266320034602244,
+            0.07648119513830248,
+            0.025363533067672347
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 8,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "bounded_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": -2.0844968112720963e-11,
+            "expected_mean": 0.030741094062031703,
+            "keys": [
+              "summary",
+              "bounded_ridge",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.02868917897694611,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed3_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed4_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed5_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_bounded_ridge",
+          "control": "bounded_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Bounded Ridge",
+          "m": 12,
+          "mean": 0.1984048665651669,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.22655972287672774,
+            0.13279006136563418,
+            0.2358648154531388
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 9,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "bounded_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 6.216249737178714e-11,
+            "expected_mean": 0.1984048665030044,
+            "keys": [
+              "summary",
+              "bounded_ridge",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.05701423666939132,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed3_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        },
+        {
+          "block": 14,
+          "comparison": "shanghai_same_context_ridge",
+          "control": "same_context_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Same-context Ridge",
+          "m": 12,
+          "mean": 0.026931385615867394,
+          "p_holm": 0.0051994800519948,
+          "per_seed": [
+            -0.0015156239426297232,
+            0.032307655287158545,
+            0.009320211259589184,
+            0.0731463335091915,
+            0.021398351966027455
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 11,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "same_context_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 8.37724334346035e-11,
+            "expected_mean": 0.02693138553209496,
+            "keys": [
+              "summary",
+              "same_context_ridge",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.028786828414918454,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed3_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed4_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_shanghai_seed5_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "shanghai"
+        },
+        {
+          "block": 9,
+          "comparison": "hangzhou_same_context_ridge",
+          "control": "same_context_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Same-context Ridge",
+          "m": 12,
+          "mean": 0.1728065839447083,
+          "p_holm": 0.0023997600239976003,
+          "per_seed": [
+            0.19490853221722007,
+            0.1206230501526516,
+            0.20288816946425328
+          ],
+          "protocol": {
+            "alternative": "two-sided; direction is interpretive only",
+            "block_rule": "ceil(n_win^(1/3)), using the shortest seed series",
+            "mean_aggregation": "equal-weight mean of per-training-seed means",
+            "null": "H0: mean(paired window-loss difference d) = 0",
+            "resampling": "paired hierarchical bootstrap: resample training seeds, then independent circular moving blocks within each sampled seed"
+          },
+          "rank": 10,
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "same_context_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reference_crosscheck": {
+            "absolute_tolerance": 0.001,
+            "delta": 2.37026759331016e-10,
+            "expected_mean": 0.17280658370768154,
+            "keys": [
+              "summary",
+              "same_context_ridge",
+              "diff_mean"
+            ],
+            "passed": true,
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "reject_0.05": true,
+          "replicates": 10000,
+          "rng_scope": "generator reset to 20260916 independently for this fixed comparison",
+          "rng_seed": 20260916,
+          "sd": 0.04536804549370189,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "source": {
+            "kind": "control_window_diff",
+            "tuning_protocol": "accepted Batch-2 independent validation tuning",
+            "window_diff_npz": [
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed1_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed2_diffs.npz",
+              "outputs/round1/preds/controls_independent_tuning/controls_hangzhou_seed3_diffs.npz"
+            ]
+          },
+          "status": "verified",
+          "system": "hangzhou"
+        }
+      ],
+      "complete": true,
+      "manuscript_source": "manuscript/sections/tables/table_repaired_controls.tex",
+      "member_definition": [
+        {
+          "comparison": "shanghai_residual_mean",
+          "control": "residual_mean",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Residual mean",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_mean",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_residual_mean",
+          "control": "residual_mean",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Residual mean",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_mean",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "shanghai_residual_median",
+          "control": "residual_median",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Residual median",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_median",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_residual_median",
+          "control": "residual_median",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Residual median",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "residual_median",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "shanghai_causal_ewma",
+          "control": "causal_ewma",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Causal EWMA",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "causal_ewma",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_causal_ewma",
+          "control": "causal_ewma",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Causal EWMA",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "causal_ewma",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "shanghai_ridge",
+          "control": "ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Ridge",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_ridge",
+          "control": "ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Ridge",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "shanghai_bounded_ridge",
+          "control": "bounded_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Bounded Ridge",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "bounded_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_bounded_ridge",
+          "control": "bounded_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Bounded Ridge",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "bounded_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        },
+        {
+          "comparison": "shanghai_same_context_ridge",
+          "control": "same_context_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Shanghai Same-context Ridge",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "same_context_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_shanghai.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "shanghai"
+        },
+        {
+          "comparison": "hangzhou_same_context_ridge",
+          "control": "same_context_ridge",
+          "family": "table9_controls",
+          "kind": "control_window_diff",
+          "label": "Hangzhou Same-context Ridge",
+          "reference": {
+            "absolute_tolerance": 0.001,
+            "keys": [
+              "summary",
+              "same_context_ridge",
+              "diff_mean"
+            ],
+            "path": "outputs/round1/json/controls_independent_tuning_hangzhou.json",
+            "scale": 1
+          },
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "sign": "calibration-control window loss minus MARS-Flow window loss; positive favors MARS-Flow",
+          "system": "hangzhou"
+        }
+      ],
+      "not_surviving": [
+        "shanghai_ridge"
+      ],
+      "not_surviving_count": 1,
+      "role": "requested family; accepted Batch-2 independently tuned controls",
+      "surviving": [
+        "shanghai_residual_mean",
+        "hangzhou_residual_mean",
+        "shanghai_residual_median",
+        "hangzhou_residual_median",
+        "shanghai_causal_ewma",
+        "hangzhou_causal_ewma",
+        "hangzhou_ridge",
+        "shanghai_bounded_ridge",
+        "hangzhou_bounded_ridge",
+        "shanghai_same_context_ridge",
+        "hangzhou_same_context_ridge"
+      ],
+      "surviving_count": 11,
+      "table": "Table 9 (tab:controls)",
+      "unverified": []
+    }
+  },
+  "generated_at": "2026-11-14T06:04:29.649070+00:00",
+  "protocol": {
+    "alpha": 0.05,
+    "holm": "within each fixed table family only: ascending p, (m-rank+1)*p, cumulative maximum, cap 1",
+    "mtgnn": "only accepted D=512 shared-graph MC v1 draw-wise losses; average draws within each training seed before bootstrap",
+    "replicates": 10000,
+    "rng_seed": 20260916
+  },
+  "schema_version": 1
+}

@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
+import warnings
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -50,6 +51,8 @@ RNG_SEED = 20260916
 EWMA_DECAYS = [0.1, 0.3, 0.5, 0.7, 0.9]
 RIDGE_LAMBDAS = [0.1, 1.0, 10.0, 100.0]
 LASSO_ALPHAS = [1e-4, 1e-3, 1e-2, 1e-1]
+LASSO_MAX_ITER = 50000
+LASSO_TOL = 1e-6
 
 
 def _backbone_predictions_all(
@@ -130,16 +133,87 @@ def _apply_ridge(coef: np.ndarray, features: np.ndarray) -> np.ndarray:
     return np.einsum("wuf,uf->wu", design, coef)
 
 
-def _fit_lasso(features: np.ndarray, residual: np.ndarray, alpha: float) -> np.ndarray:
+def _tune_ridge(
+    features_train: np.ndarray,
+    residual_train: np.ndarray,
+    features_validation: np.ndarray,
+    backbone_validation: np.ndarray,
+    target_validation: np.ndarray,
+    *,
+    residual_bound: float | None,
+    lambdas: list[float] = RIDGE_LAMBDAS,
+) -> dict[str, object]:
+    """Select one Ridge lambda using only its own validation predictions."""
+    candidates: list[dict[str, float]] = []
+    for lam in lambdas:
+        coef = _fit_ridge(features_train, residual_train, lam)
+        correction = _apply_ridge(coef, features_validation)
+        if residual_bound is not None:
+            correction = np.clip(
+                correction, -residual_bound, residual_bound
+            )
+        prediction = backbone_validation + correction.reshape(
+            backbone_validation.shape
+        )
+        candidates.append({
+            "lambda": float(lam),
+            "validation_station_score": _score_from_predictions(
+                prediction, target_validation
+            ),
+        })
+    selected = min(candidates, key=lambda row: row["validation_station_score"])
+    return {
+        "grid": [float(value) for value in lambdas],
+        "candidates": candidates,
+        "selected_lambda": selected["lambda"],
+        "selected_validation_station_score": selected[
+            "validation_station_score"
+        ],
+        "correction_bound": residual_bound,
+    }
+
+
+def _fit_lasso(
+    features: np.ndarray, residual: np.ndarray, alpha: float
+) -> tuple[np.ndarray, dict[str, object]]:
+    """Fit on train-standardized features and map coefficients to raw scale."""
+    from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import Lasso
 
     n_units = features.shape[1]
     coef = np.zeros((n_units, features.shape[-1] + 1))
+    iterations: list[int] = []
+    nonconverged_units: list[int] = []
     for unit in range(n_units):
-        model = Lasso(alpha=alpha, fit_intercept=True, max_iter=5000)
-        model.fit(features[:, unit, :], residual[:, unit])
-        coef[unit] = np.concatenate([[model.intercept_], model.coef_])
-    return coef
+        raw = np.asarray(features[:, unit, :], dtype=np.float64)
+        mean = raw.mean(axis=0)
+        scale = raw.std(axis=0)
+        scale[scale < 1e-8] = 1.0
+        standardized = (raw - mean) / scale
+        model = Lasso(
+            alpha=alpha, fit_intercept=True,
+            max_iter=LASSO_MAX_ITER, tol=LASSO_TOL,
+        )
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", ConvergenceWarning)
+            model.fit(standardized, residual[:, unit])
+        if any(issubclass(item.category, ConvergenceWarning) for item in caught):
+            nonconverged_units.append(unit)
+        raw_coef = model.coef_ / scale
+        raw_intercept = model.intercept_ - float(raw_coef @ mean)
+        coef[unit] = np.concatenate([[raw_intercept], raw_coef])
+        iterations.append(int(model.n_iter_))
+    diagnostics = {
+        "alpha": float(alpha),
+        "feature_standardization": "per-unit training mean/std; coefficients mapped to raw scale",
+        "max_iter": LASSO_MAX_ITER,
+        "tol": LASSO_TOL,
+        "nonconverged_units": nonconverged_units,
+        "nonconverged_unit_count": len(nonconverged_units),
+        "max_iterations_observed": max(iterations, default=0),
+        "mean_iterations": float(np.mean(iterations)) if iterations else 0.0,
+    }
+    return coef, diagnostics
 
 
 def main() -> dict[str, object]:
@@ -152,11 +226,15 @@ def main() -> dict[str, object]:
     parser.add_argument("--residual-bound", type=float, default=7.5)
     parser.add_argument("--replicates", type=int, default=10000)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", type=str, default=None)
+    parser.add_argument("--checkpoint-pattern", type=str, default=None)
+    parser.add_argument("--dump-pattern", type=str, default=None)
+    parser.add_argument("--diff-output-pattern", type=str, default=None)
     args = parser.parse_args()
 
     repository_root = Path(__file__).resolve().parents[1]
     config = load_config(resolve_path(repository_root, args.config))
-    device = select_device(str(config.get("device", "auto")))
+    device = select_device(args.device or str(config.get("device", "auto")))
     data = load_prepared_data(
         resolve_path(repository_root, config["data"]["prepared_path"])
     )
@@ -196,9 +274,12 @@ def main() -> dict[str, object]:
     }
 
     for seed in args.seeds:
+        checkpoint_pattern = args.checkpoint_pattern or (
+            f"checkpoints/{args.head_prefix}_{args.system}_seed{{seed}}.pt"
+        )
         checkpoint_path = resolve_path(
             repository_root,
-            Path(f"checkpoints/{args.head_prefix}_{args.system}_seed{seed}.pt"),
+            Path(checkpoint_pattern.format(seed=seed, system=args.system)),
         )
         backbone_pred = _backbone_predictions_all(
             checkpoint_path, data, config, device
@@ -208,10 +289,13 @@ def main() -> dict[str, object]:
         bb_val = backbone_pred[val_index]
         bb_test = backbone_pred[test_index]
 
+        dump_pattern = args.dump_pattern or (
+            f"outputs/preds/{args.dump_prefix}_seed{{seed}}.npz"
+        )
         with np.load(
             resolve_path(
                 repository_root,
-                f"outputs/preds/{args.dump_prefix}_seed{seed}.npz",
+                dump_pattern.format(seed=seed, system=args.system),
             )
         ) as dump:
             mars_prediction = np.asarray(dump["prediction"], dtype=np.float64)
@@ -272,36 +356,68 @@ def main() -> dict[str, object]:
         feat_val = bb_val.reshape(len(bb_val), -1, 1)
         feat_test = bb_test.reshape(len(bb_test), -1, 1)
 
-        best_lam, best_lam_score = None, np.inf
-        for lam in RIDGE_LAMBDAS:
-            coef = _fit_ridge(feat_train, flat_train, lam)
-            score = _score_from_predictions(
-                (bb_val + _apply_ridge(coef, feat_val).reshape(bb_val.shape)),
-                val_target,
-            )
-            if score < best_lam_score:
-                best_lam_score, best_lam = score, lam
+        ridge_tuning = _tune_ridge(
+            feat_train, flat_train, feat_val, bb_val, val_target,
+            residual_bound=None,
+        )
+        bounded_ridge_tuning = _tune_ridge(
+            feat_train, flat_train, feat_val, bb_val, val_target,
+            residual_bound=args.residual_bound,
+        )
+        best_lam = float(ridge_tuning["selected_lambda"])
+        bounded_lam = float(bounded_ridge_tuning["selected_lambda"])
         coef = _fit_ridge(feat_train, flat_train, best_lam)
         ridge_test = _apply_ridge(coef, feat_test).reshape(bb_test.shape)
+        coef_bounded = _fit_ridge(feat_train, flat_train, bounded_lam)
+        bounded_ridge_test = _apply_ridge(coef_bounded, feat_test).reshape(
+            bb_test.shape
+        )
         corrections["ridge"] = ridge_test
         corrections["bounded_ridge"] = np.clip(
-            ridge_test, -args.residual_bound, args.residual_bound
+            bounded_ridge_test, -args.residual_bound, args.residual_bound
         )
         report.setdefault("ridge_lambda", {})[str(seed)] = best_lam
+        report.setdefault("tuning", {})[str(seed)] = {
+            "ridge": ridge_tuning,
+            "bounded_ridge": bounded_ridge_tuning,
+        }
 
         best_alpha, best_alpha_score = None, np.inf
+        lasso_candidates: list[dict[str, object]] = []
+        lasso_coefficients: dict[float, np.ndarray] = {}
         for alpha in LASSO_ALPHAS:
-            coef_l = _fit_lasso(feat_train, flat_train, alpha)
+            coef_l, diagnostics = _fit_lasso(feat_train, flat_train, alpha)
+            lasso_coefficients[alpha] = coef_l
             score = _score_from_predictions(
                 (bb_val + _apply_ridge(coef_l, feat_val).reshape(bb_val.shape)),
                 val_target,
             )
+            lasso_candidates.append({
+                **diagnostics, "validation_station_score": score,
+            })
             if score < best_alpha_score:
                 best_alpha_score, best_alpha = score, alpha
-        coef_l = _fit_lasso(feat_train, flat_train, best_alpha)
-        lasso_test = _apply_ridge(coef_l, feat_test).reshape(bb_test.shape)
+        nonconverged = [
+            row["alpha"] for row in lasso_candidates
+            if row["nonconverged_unit_count"] > 0
+        ]
+        if nonconverged:
+            raise RuntimeError(
+                f"Lasso convergence failure for {args.system} seed {seed}, "
+                f"alphas={nonconverged}"
+            )
+        lasso_test = _apply_ridge(
+            lasso_coefficients[best_alpha], feat_test
+        ).reshape(bb_test.shape)
         corrections["lasso"] = lasso_test
         report.setdefault("lasso_alpha", {})[str(seed)] = best_alpha
+        report["tuning"][str(seed)]["lasso"] = {
+            "grid": LASSO_ALPHAS,
+            "candidates": lasso_candidates,
+            "selected_alpha": best_alpha,
+            "selected_validation_station_score": best_alpha_score,
+            "all_candidates_converged": True,
+        }
 
         # --- same-context bounded ridge (non-OD context channels) -----
         # Units are (horizon, station, channel); the nine context channels
@@ -320,10 +436,17 @@ def main() -> dict[str, object]:
             )
             return feat.reshape(n_w, -1, feat.shape[-1])
 
+        context_tuning = _tune_ridge(
+            ctx_features(bb_train, context_all[train_index]), flat_train,
+            ctx_features(bb_val, context_all[val_index]), bb_val, val_target,
+            residual_bound=args.residual_bound,
+        )
+        context_lam = float(context_tuning["selected_lambda"])
         coef_ctx = _fit_ridge(
             ctx_features(bb_train, context_all[train_index]), flat_train,
-            best_lam,
+            context_lam,
         )
+        report["tuning"][str(seed)]["same_context_ridge"] = context_tuning
         ctx_test_correction = _apply_ridge(
             coef_ctx, ctx_features(bb_test, context_all[test_index])
         ).reshape(bb_test.shape)
@@ -343,11 +466,16 @@ def main() -> dict[str, object]:
                 "diff_per_seed": float(diff.mean()),
                 "_window_diff": diff,
             }
+        diff_pattern = args.diff_output_pattern or (
+            f"outputs/preds/controls_{args.system}_seed{{seed}}_diffs.npz"
+        )
+        diff_path = resolve_path(
+            repository_root,
+            diff_pattern.format(seed=seed, system=args.system),
+        )
+        diff_path.parent.mkdir(parents=True, exist_ok=True)
         np.savez(
-            resolve_path(
-                repository_root,
-                f"outputs/preds/controls_{args.system}_seed{seed}_diffs.npz",
-            ),
+            diff_path,
             **{name: diff.astype(np.float32) for name, diff in window_diffs.items()},
             mars_window=mars_window.astype(np.float32),
         )

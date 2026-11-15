@@ -17,11 +17,13 @@ ordering), so both in/out channels are forecast directly.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+import hashlib
 import importlib.util
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import torch
 from torch import nn
@@ -68,6 +70,92 @@ class MTGNNBackboneConfig:
     layers: int = 3
     propalpha: float = 0.05
     tanhalpha: float = 3.0
+
+
+@dataclass(frozen=True)
+class MTGNNSharedGraph:
+    """One checkpoint-local adjacency draw for shared-graph evaluation."""
+
+    adjacency: torch.Tensor
+    sha256: str
+    draw_seed: int
+
+
+def _adjacency_sha256(adjacency: torch.Tensor) -> str:
+    value = adjacency.detach().cpu().contiguous()
+    digest = hashlib.sha256()
+    digest.update(str(value.dtype).encode())
+    digest.update(str(tuple(value.shape)).encode())
+    digest.update(value.numpy().tobytes())
+    return digest.hexdigest()
+
+
+def generate_mtgnn_shared_graph(
+    backbone: MTGNNBackbone,
+    draw_seed: int,
+) -> MTGNNSharedGraph:
+    """Draw one full adjacency without mutating caller CPU/CUDA RNG states."""
+    device = backbone.core.idx.device
+    cuda_devices = (
+        [device.index if device.index is not None else torch.cuda.current_device()]
+        if device.type == "cuda"
+        else []
+    )
+    with torch.random.fork_rng(devices=cuda_devices):
+        # torch.manual_seed also seeds every CUDA device; seed only the CPU and
+        # the selected device so the fork restores every caller-visible state.
+        torch.random.default_generator.manual_seed(int(draw_seed))
+        if device.type == "cuda":
+            with torch.cuda.device(device):
+                torch.cuda.manual_seed(int(draw_seed))
+        with torch.no_grad():
+            adjacency = backbone.core.gc(backbone.core.idx).detach().clone()
+    return MTGNNSharedGraph(
+        adjacency=adjacency,
+        sha256=_adjacency_sha256(adjacency),
+        draw_seed=int(draw_seed),
+    )
+
+
+@contextmanager
+def use_mtgnn_shared_graph(
+    backbone: MTGNNBackbone,
+    graph: MTGNNSharedGraph,
+) -> Iterator[dict[str, Any]]:
+    """Inject one adjacency into every core call and always restore gc.forward."""
+    gc = backbone.core.gc
+    expected_shape = (backbone.config.num_stations, backbone.config.num_stations)
+    if tuple(graph.adjacency.shape) != expected_shape:
+        raise ValueError(
+            f"shared graph shape must be {expected_shape}, got "
+            f"{tuple(graph.adjacency.shape)}"
+        )
+    if graph.adjacency.device != backbone.core.idx.device:
+        raise ValueError("shared graph and MTGNN node indices must share a device")
+    audit: dict[str, Any] = {
+        "forward_calls": 0,
+        "batch_graph_sha256": [],
+        "returned_object_ids": [],
+    }
+
+    def cached_forward(idx: torch.Tensor) -> torch.Tensor:
+        if not torch.equal(idx, backbone.core.idx):
+            raise ValueError("shared-graph evaluation requires the full node index")
+        audit["forward_calls"] += 1
+        audit["batch_graph_sha256"].append(graph.sha256)
+        audit["returned_object_ids"].append(id(graph.adjacency))
+        return graph.adjacency
+
+    missing = object()
+    original_own_forward = gc.__dict__.get("forward", missing)
+    gc.forward = cached_forward  # type: ignore[method-assign]
+    try:
+        yield audit
+    finally:
+        if original_own_forward is missing:
+            del gc.__dict__["forward"]
+        else:
+            gc.forward = original_own_forward  # type: ignore[method-assign]
 
 
 class MTGNNBackbone(nn.Module):

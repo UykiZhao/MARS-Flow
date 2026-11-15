@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import argparse
-import json
+import os
 from pathlib import Path
 import sys
+import threading
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -11,13 +12,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import torch
 
-from mars_flow.agcrn_backbone import build_backbone
-from mars_flow.backbone import freeze
+from mars_flow.backbone import build_backbone, freeze
+from mars_flow.crossfit import checkpoint_evaluation_reliability
 from mars_flow.data import load_prepared_data, make_loaders
 from mars_flow.features import build_context_features
 from mars_flow.metrics import flow_metrics
 from mars_flow.model import MARSFlow, MARSFlowConfig
-from mars_flow.utils import load_config, resolve_path, select_device
+from mars_flow.utils import load_config, resolve_path, save_json, select_device
+from scripts.train_mars_flow import VARIANTS, apply_checkpoint_context_keep
+
+
+def atomic_savez(path: Path, **arrays: np.ndarray) -> None:
+    """Write and fsync a same-directory temporary NPZ before replacing path."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(
+        f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp"
+    )
+    try:
+        with temporary.open("wb") as handle:
+            np.savez(handle, **arrays)
+            handle.flush()
+            os.fsync(handle.fileno())
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -36,6 +54,13 @@ def build_parser() -> argparse.ArgumentParser:
         default="checkpoints/mars_flow_agcrn_shanghai_seed{seed}.pt",
     )
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/preds"))
+    parser.add_argument(
+        "--variant",
+        choices=sorted(VARIANTS),
+        default=None,
+        help="explicit variant override; use 'base' for legacy full-context "
+        "checkpoints without variant metadata",
+    )
     parser.add_argument(
         "--output-prefix",
         type=str,
@@ -69,7 +94,13 @@ def main(argv: list[str] | None = None) -> None:
     )
 
     context: np.ndarray | None = None
-    report: dict[str, object] = {"seeds": [], "timing": {}}
+    report: dict[str, object] = {
+        "seeds": [], "timing": {},
+        "config": str(resolve_path(repository_root, args.config).relative_to(repository_root)),
+        "data_batch_size": int(data_config["batch_size"]),
+        "checkpoint_pattern": args.checkpoint_pattern,
+        "output_prefix": args.output_prefix,
+    }
     output_dir = resolve_path(repository_root, args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -143,10 +174,7 @@ def main(argv: list[str] | None = None) -> None:
         station_features = (
             checkpoint["station_features"].cpu().numpy().astype(np.float32)
         )
-        reliability = {
-            name: values.cpu().numpy().astype(np.float32)
-            for name, values in checkpoint["reliability"].items()
-        }
+        reliability = checkpoint_evaluation_reliability(checkpoint)
         model_config = MARSFlowConfig(**checkpoint["model_config"])
 
         if context is None:
@@ -167,6 +195,11 @@ def main(argv: list[str] | None = None) -> None:
                 context[:, horizon_index, :, 5:7] = absolute_mean[horizon_index]
                 context[:, horizon_index, :, 7:9] = signed_mean[horizon_index]
 
+        # Keep the cached context unmasked so each checkpoint restores its own
+        # training mask without accumulating masks across seeds.
+        context_features = apply_checkpoint_context_keep(
+            context, checkpoint, variant_override=args.variant
+        )
         _, _, test_loader, split_slices = make_loaders(
             data.values,
             history_steps=model_config.history_steps,
@@ -175,7 +208,7 @@ def main(argv: list[str] | None = None) -> None:
             train_ratio=float(data_config["train_ratio"]),
             validation_ratio=float(data_config["validation_ratio"]),
             num_workers=int(data_config.get("num_workers", 0)),
-            context_features=context,
+            context_features=context_features,
             return_index=True,
         )
         model = MARSFlow(
@@ -237,7 +270,7 @@ def main(argv: list[str] | None = None) -> None:
                 backbone_prediction, target
             )["station_score"],
         }
-        np.savez(
+        atomic_savez(
             output_dir / f"{args.output_prefix}_seed{seed}.npz",
             prediction=prediction.astype(np.float32),
             backbone=backbone_prediction.astype(np.float32),
@@ -249,8 +282,7 @@ def main(argv: list[str] | None = None) -> None:
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
-    with open(output_dir / args.report_name, "w") as handle:
-        json.dump(report, handle, indent=2)
+    save_json(output_dir / args.report_name, report)
     print(f"saved dumps to {output_dir}")
 
 

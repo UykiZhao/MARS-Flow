@@ -1,0 +1,143 @@
+{
+  "alignment": {
+    "2": {
+      "config": "configs/mars_flow.yaml",
+      "data_batch_size": 32,
+      "fixed_metric_from_dump": 107.94544945878907,
+      "fixed_metric_from_training": 107.94544945878906,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 1.4210854715202004e-14,
+      "origin_first_last": [
+        10027,
+        12531
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        2505,
+        3,
+        302,
+        2
+      ],
+      "window_count": 2505
+    },
+    "3": {
+      "config": "configs/mars_flow.yaml",
+      "data_batch_size": 32,
+      "fixed_metric_from_dump": 106.89695191642103,
+      "fixed_metric_from_training": 106.89695191642103,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 0,
+      "origin_first_last": [
+        10027,
+        12531
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        2505,
+        3,
+        302,
+        2
+      ],
+      "window_count": 2505
+    },
+    "4": {
+      "config": "configs/mars_flow.yaml",
+      "data_batch_size": 32,
+      "fixed_metric_from_dump": 107.57691428793851,
+      "fixed_metric_from_training": 107.57691428793852,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 1.4210854715202004e-14,
+      "origin_first_last": [
+        10027,
+        12531
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        2505,
+        3,
+        302,
+        2
+      ],
+      "window_count": 2505
+    },
+    "5": {
+      "config": "configs/mars_flow.yaml",
+      "data_batch_size": 32,
+      "fixed_metric_from_dump": 107.0482989442025,
+      "fixed_metric_from_training": 107.0482989442025,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 0,
+      "origin_first_last": [
+        10027,
+        12531
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        2505,
+        3,
+        302,
+        2
+      ],
+      "window_count": 2505
+    }
+  },
+  "comparison": "fixed_tau15_vs_learned_2tau_envelope",
+  "difference_sign": "fixed15 minus learned; positive favors learned",
+  "fixed15_scores": {
+    "2": 107.94544945878907,
+    "3": 106.89695191642103,
+    "4": 107.57691428793851,
+    "5": 107.0482989442025
+  },
+  "protocol": {
+    "config": "configs/mars_flow.yaml",
+    "data_batch_size": 32,
+    "fixed_dump_and_learned_analysis_use_same_config": true,
+    "metric_parity_tolerance": 0.001
+  },
+  "seeds": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "system": "shanghai",
+  "tier": "gru",
+  "variants": {
+    "station_bound": {
+      "paired_difference": {
+        "block_length": 14,
+        "mean": -0.4310300742730827,
+        "per_seed": [
+          -0.5229613331524549,
+          -0.2617913529606211,
+          -0.3909972884296153,
+          -0.5483703225496395
+        ],
+        "sd": 0.13224278046912566
+      },
+      "per_seed": {
+        "2": {
+          "fixed15": 107.94544945878907,
+          "learned": 108.46841430664062
+        },
+        "3": {
+          "fixed15": 106.89695191642103,
+          "learned": 107.15872955322266
+        },
+        "4": {
+          "fixed15": 107.57691428793851,
+          "learned": 107.96791076660156
+        },
+        "5": {
+          "fixed15": 107.0482989442025,
+          "learned": 107.59667205810547
+        }
+      },
+      "score_mean": {
+        "fixed15": 107.36690365183777,
+        "learned": 107.79793167114258
+      }
+    }
+  }
+}

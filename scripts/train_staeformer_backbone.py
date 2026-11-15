@@ -180,6 +180,25 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
     result: dict[str, object] = {
         "seed": seed,
         "epochs_ran": len(history),
+        "adapter": {
+            "name": "staeformer",
+            "time_encoding": time_encoding,
+            "steps_per_day": steps_per_day,
+        },
+        "training_config": {
+            "max_epochs": max_epochs,
+            "patience": patience,
+            "learning_rate": float(backbone_config["learning_rate"]),
+            "weight_decay": float(backbone_config["weight_decay"]),
+            "gradient_clip": gradient_clip,
+            "batch_size": int(data_config["batch_size"]),
+        },
+        "data_split": {
+            "train_ratio": float(data_config["train_ratio"]),
+            "validation_ratio": float(data_config["validation_ratio"]),
+            "history_steps": specification.history_steps,
+            "horizon_steps": specification.horizon_steps,
+        },
         "timing": {
             "train_seconds": train_seconds,
             "inference_seconds": inference_seconds,

@@ -1,0 +1,102 @@
+{
+  "comparison": "true_no_od_vs_base_and_no_context",
+  "difference_sign": "reference minus no_od; positive favors no_od",
+  "paired": {
+    "base_minus_no_od": {
+      "block_length": 14,
+      "mean": -0.0010584966704639165,
+      "per_seed": [
+        -0.0036382263812096633,
+        0.00020411887538567805,
+        0.0015012577516125933,
+        -0.001711612052512381,
+        -0.00164802154559581
+      ],
+      "sd": 0.001973299608468848
+    },
+    "no_context_minus_no_od": {
+      "block_length": 14,
+      "mean": 0.0793165525105204,
+      "per_seed": [
+        0.09531066695264766,
+        0.07446336173613032,
+        0.06880011461275694,
+        0.07983399575160632,
+        0.07817462349946076
+      ],
+      "sd": 0.00989358849093757
+    }
+  },
+  "per_seed": {
+    "1": {
+      "base": 18.824996386272943,
+      "no_context": 18.923946380615234,
+      "no_od": 18.828634612654156
+    },
+    "2": {
+      "base": 18.713722023457937,
+      "no_context": 18.787981033325195,
+      "no_od": 18.71351790458255
+    },
+    "3": {
+      "base": 18.848321865880994,
+      "no_context": 18.91562271118164,
+      "no_od": 18.84682060812938
+    },
+    "4": {
+      "base": 18.890324119005083,
+      "no_context": 18.97186851501465,
+      "no_od": 18.892035731057593
+    },
+    "5": {
+      "base": 18.866246670334196,
+      "no_context": 18.946069717407227,
+      "no_od": 18.86789469187979
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "system": "shanghai",
+  "zero_od_audit": {
+    "1": {
+      "checkpoint": "outputs/round1/checkpoints/no_od/no_od_agcrn_shanghai_seed1.pt",
+      "context_od_zero": true,
+      "static_od_zero": true,
+      "variant": "no_od",
+      "zero_od": true
+    },
+    "2": {
+      "checkpoint": "outputs/round1/checkpoints/no_od/no_od_agcrn_shanghai_seed2.pt",
+      "context_od_zero": true,
+      "static_od_zero": true,
+      "variant": "no_od",
+      "zero_od": true
+    },
+    "3": {
+      "checkpoint": "outputs/round1/checkpoints/no_od/no_od_agcrn_shanghai_seed3.pt",
+      "context_od_zero": true,
+      "static_od_zero": true,
+      "variant": "no_od",
+      "zero_od": true
+    },
+    "4": {
+      "checkpoint": "outputs/round1/checkpoints/no_od/no_od_agcrn_shanghai_seed4.pt",
+      "context_od_zero": true,
+      "static_od_zero": true,
+      "variant": "no_od",
+      "zero_od": true
+    },
+    "5": {
+      "checkpoint": "outputs/round1/checkpoints/no_od/no_od_agcrn_shanghai_seed5.pt",
+      "context_od_zero": true,
+      "static_od_zero": true,
+      "variant": "no_od",
+      "zero_od": true
+    }
+  }
+}

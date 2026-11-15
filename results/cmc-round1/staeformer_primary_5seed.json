@@ -1,0 +1,2096 @@
+{
+  "agcrn_pair_coverage": {
+    "hangzhou": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "shanghai": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "arm": "staeformer_primary",
+  "coverage": {
+    "hangzhou": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "shanghai": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "created_at": "2026-11-14T15:29:45.848335+00:00",
+  "protocol": {
+    "agcrn_difference": "AGCRN loss minus STAEformer loss; positive favors STAEformer",
+    "agcrn_primary_pairing": "Shanghai and Hangzhou both use five same-seed AGCRN base runs",
+    "backbone": "official STAEformer with repaired within-day TOD and calendar DOW",
+    "head": "MARS base on frozen backbone",
+    "old_three_seed_means_mixed_into_new_five_seed_summary": false,
+    "panel_global_used": false,
+    "paper_main_backbone_changed": false,
+    "replicates": 10000,
+    "residual_bound": 7.5,
+    "rng_seed": 20260916,
+    "self_difference": "STAEformer backbone loss minus MARS loss; positive favors MARS",
+    "split_and_training_protocol": "same as AGCRN base; chronological 0.7/0.1/0.2",
+    "steps_per_day": {
+      "hangzhou": 144,
+      "shanghai": 102
+    }
+  },
+  "schema_version": 1,
+  "systems": {
+    "hangzhou": {
+      "agcrn_paired_runs": {
+        "1": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.3675767156442894,
+          "backbone_raw_agcrn_minus_staeformer": 0.5246036142832295,
+          "mars_agcrn_minus_staeformer": 0.26069744996450334,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "2": {
+          "backbone_clipped_agcrn_minus_staeformer": -0.00046124972222683514,
+          "backbone_raw_agcrn_minus_staeformer": 0.08754138510320436,
+          "mars_agcrn_minus_staeformer": 0.19571976689876538,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "3": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.6402685162519388,
+          "backbone_raw_agcrn_minus_staeformer": 0.6079529895018821,
+          "mars_agcrn_minus_staeformer": 0.56880298246265,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "4": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.3701160224567356,
+          "backbone_raw_agcrn_minus_staeformer": 0.39513457655018713,
+          "mars_agcrn_minus_staeformer": 0.22829759659592364,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "5": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.23986662121236432,
+          "backbone_raw_agcrn_minus_staeformer": 0.49035058870661863,
+          "mars_agcrn_minus_staeformer": 0.3599878237557162,
+          "origins_match": true,
+          "targets_match": true
+        }
+      },
+      "five_seed_score_summary": {
+        "backbone_clipped": {
+          "mean": 14.028873550498952,
+          "per_seed": [
+            14.021140846338131,
+            14.25672699844593,
+            13.827345189302328,
+            13.900301403317815,
+            14.138853315090556
+          ],
+          "sd": 0.1740811696249445
+        },
+        "backbone_raw": {
+          "mean": 14.246426174438644,
+          "per_seed": [
+            14.100416401167378,
+            14.560885382886262,
+            14.14513623741086,
+            14.138228322018902,
+            14.287464528709817
+          ],
+          "sd": 0.18964046298248974
+        },
+        "mars": {
+          "mean": 13.709928587849749,
+          "per_seed": [
+            13.73633373809372,
+            13.849172543001242,
+            13.584490643551671,
+            13.63162729773049,
+            13.748018716871622
+          ],
+          "sd": 0.10416661993965284
+        }
+      },
+      "paired_agcrn_minus_staeformer_overall": {
+        "backbone_clipped": {
+          "block_length": 9,
+          "direction": "staeformer_better",
+          "mean": 0.32347332516862026,
+          "per_seed": [
+            0.3675767156442894,
+            -0.00046124972222683514,
+            0.6402685162519388,
+            0.3701160224567356,
+            0.23986662121236432
+          ],
+          "positive_favors": "staeformer",
+          "sd": 0.2325959657385631
+        },
+        "backbone_raw": {
+          "block_length": 9,
+          "direction": "staeformer_better",
+          "mean": 0.42111663082902434,
+          "per_seed": [
+            0.5246036142832295,
+            0.08754138510320436,
+            0.6079529895018821,
+            0.39513457655018713,
+            0.49035058870661863
+          ],
+          "positive_favors": "staeformer",
+          "sd": 0.2014685045457291
+        },
+        "mars": {
+          "block_length": 9,
+          "direction": "staeformer_better",
+          "mean": 0.32270112393551176,
+          "per_seed": [
+            0.26069744996450334,
+            0.19571976689876538,
+            0.56880298246265,
+            0.22829759659592364,
+            0.3599878237557162
+          ],
+          "positive_favors": "staeformer",
+          "sd": 0.1506960262821707
+        }
+      },
+      "paired_backbone_minus_mars_overall": {
+        "backbone_clipped": {
+          "block_length": 9,
+          "direction": "mars_better",
+          "mean": 0.31894496264920275,
+          "per_seed": [
+            0.28480710824440997,
+            0.40755445544468766,
+            0.2428545457506571,
+            0.26867410558732435,
+            0.39083459821893457
+          ],
+          "positive_favors": "mars",
+          "sd": 0.07500344264217987
+        },
+        "backbone_raw": {
+          "block_length": 9,
+          "direction": "mars_better",
+          "mean": 0.5364975865888945,
+          "per_seed": [
+            0.3640826630736576,
+            0.7117128398850191,
+            0.5606455938591896,
+            0.506601024288411,
+            0.5394458118381952
+          ],
+          "positive_favors": "mars",
+          "sd": 0.12441152836757494
+        }
+      },
+      "runs": {
+        "1": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 12.518832240357746,
+              "exit_mae": 15.523449452318514,
+              "horizon": [
+                {
+                  "entry_mae": 12.311714947356858,
+                  "exit_mae": 15.466238180685309,
+                  "mae": 13.888976564021084,
+                  "relative_l1": 0.1267022904591884,
+                  "rmse": 26.805442203266193,
+                  "station_score": 13.888976564021084
+                },
+                {
+                  "entry_mae": 12.380679428377631,
+                  "exit_mae": 15.507025142222144,
+                  "mae": 13.943852285299887,
+                  "relative_l1": 0.12719134830729031,
+                  "rmse": 27.122441754722534,
+                  "station_score": 13.943852285299887
+                },
+                {
+                  "entry_mae": 12.864102345338747,
+                  "exit_mae": 15.59708503404809,
+                  "mae": 14.23059368969342,
+                  "relative_l1": 0.12980145441444346,
+                  "rmse": 27.93406227783613,
+                  "station_score": 14.230593689693418
+                }
+              ],
+              "mae": 14.02114084633813,
+              "relative_l1": 0.12789842725366476,
+              "rmse": 27.291454180096917,
+              "station_score": 14.021140846338131
+            },
+            "backbone_raw": {
+              "entry_mae": 12.565690849102632,
+              "exit_mae": 15.635141953232123,
+              "horizon": [
+                {
+                  "entry_mae": 12.323127566702539,
+                  "exit_mae": 15.512157772040235,
+                  "mae": 13.917642669371386,
+                  "relative_l1": 0.12696379721526116,
+                  "rmse": 26.808212110671885,
+                  "station_score": 13.917642669371386
+                },
+                {
+                  "entry_mae": 12.399021839029961,
+                  "exit_mae": 15.531226737672391,
+                  "mae": 13.965124288351177,
+                  "relative_l1": 0.12738538469651273,
+                  "rmse": 27.124814261543367,
+                  "station_score": 13.965124288351177
+                },
+                {
+                  "entry_mae": 12.974923141575392,
+                  "exit_mae": 15.862041349983748,
+                  "mae": 14.41848224577957,
+                  "relative_l1": 0.13151524151142702,
+                  "rmse": 27.94401674284392,
+                  "station_score": 14.41848224577957
+                }
+              ],
+              "mae": 14.100416401167378,
+              "relative_l1": 0.12862156518469628,
+              "rmse": 27.29654347482078,
+              "station_score": 14.100416401167378
+            },
+            "mars": {
+              "entry_mae": 12.146104271772593,
+              "exit_mae": 15.326563204414848,
+              "horizon": [
+                {
+                  "entry_mae": 11.876035789717328,
+                  "exit_mae": 15.235983039152824,
+                  "mae": 13.556009414435076,
+                  "relative_l1": 0.12366479519769445,
+                  "rmse": 26.541081028734336,
+                  "station_score": 13.556009414435076
+                },
+                {
+                  "entry_mae": 12.038265236959319,
+                  "exit_mae": 15.253040348082473,
+                  "mae": 13.645652792520897,
+                  "relative_l1": 0.12447126817627119,
+                  "rmse": 26.820428556346318,
+                  "station_score": 13.645652792520895
+                },
+                {
+                  "entry_mae": 12.52401178864113,
+                  "exit_mae": 15.490666226009246,
+                  "mae": 14.007339007325188,
+                  "relative_l1": 0.1277650824184375,
+                  "rmse": 27.626604627494782,
+                  "station_score": 14.00733900732519
+                }
+              ],
+              "mae": 13.73633373809372,
+              "relative_l1": 0.12530046595976352,
+              "rmse": 26.999960823205125,
+              "station_score": 13.73633373809372
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "checkpoints/staeformer_hangzhou_seed1.pt",
+            "backbone_metrics": "outputs/staeformer_hangzhou_seed1.metrics.json",
+            "checkpoint": "checkpoints/mars_flow_staeformer_hangzhou_seed1.pt",
+            "config": "configs/staeformer_hangzhou.yaml",
+            "dump": "outputs/preds/staeformer_hangzhou_seed1.npz",
+            "dump_report": "outputs/preds/dump_report_staeformer_hangzhou.json",
+            "metrics": "outputs/metrics_staeformer_hangzhou_seed1.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_historical_staeformer_hangzhou_seed1.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_historical_staeformer_hangzhou_seed1.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_historical_staeformer_hangzhou_seed1.json"
+            }
+          },
+          "seed": 1,
+          "source": "historical",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 91,
+              "max_epochs": 100,
+              "seed": 1,
+              "steps_per_day": 144,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 5.574702655053443e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 2.1176564857228186e-07,
+              "seed": 1,
+              "shape": [
+                716,
+                3,
+                80,
+                2
+              ],
+              "window_count": 716
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 1,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "2": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 12.884224493055148,
+              "exit_mae": 15.629229503836712,
+              "horizon": [
+                {
+                  "entry_mae": 12.572826553656402,
+                  "exit_mae": 15.625970285564827,
+                  "mae": 14.099398419610615,
+                  "relative_l1": 0.12862186537840387,
+                  "rmse": 27.16267106232084,
+                  "station_score": 14.099398419610615
+                },
+                {
+                  "entry_mae": 12.886644708577482,
+                  "exit_mae": 15.57597779927973,
+                  "mae": 14.231311253928606,
+                  "relative_l1": 0.12981345682184015,
+                  "rmse": 27.406631103884244,
+                  "station_score": 14.231311253928606
+                },
+                {
+                  "entry_mae": 13.193202216931562,
+                  "exit_mae": 15.685740426665578,
+                  "mae": 14.43947132179857,
+                  "relative_l1": 0.13170668908230768,
+                  "rmse": 28.154291024654857,
+                  "station_score": 14.439471321798571
+                }
+              ],
+              "mae": 14.25672699844593,
+              "relative_l1": 0.13004740347946164,
+              "rmse": 27.577758132265444,
+              "station_score": 14.25672699844593
+            },
+            "backbone_raw": {
+              "entry_mae": 12.968293166604566,
+              "exit_mae": 16.153477599167957,
+              "horizon": [
+                {
+                  "entry_mae": 12.579429387180499,
+                  "exit_mae": 16.196073054468165,
+                  "mae": 14.387751220824333,
+                  "relative_l1": 0.13125236592001638,
+                  "rmse": 27.177477841905635,
+                  "station_score": 14.387751220824331
+                },
+                {
+                  "entry_mae": 12.888308618921142,
+                  "exit_mae": 16.048632296436992,
+                  "mae": 14.468470457679066,
+                  "relative_l1": 0.13197674701391318,
+                  "rmse": 27.417085778528286,
+                  "station_score": 14.468470457679068
+                },
+                {
+                  "entry_mae": 13.437141493712058,
+                  "exit_mae": 16.215727446598713,
+                  "mae": 14.826434470155386,
+                  "relative_l1": 0.13523629442111268,
+                  "rmse": 28.17068609607437,
+                  "station_score": 14.826434470155386
+                }
+              ],
+              "mae": 14.560885382886262,
+              "relative_l1": 0.13282188377548504,
+              "rmse": 27.591662083305813,
+              "station_score": 14.560885382886262
+            },
+            "mars": {
+              "entry_mae": 12.325704540778124,
+              "exit_mae": 15.37264054522436,
+              "horizon": [
+                {
+                  "entry_mae": 12.08983451505738,
+                  "exit_mae": 15.256121288579447,
+                  "mae": 13.672977901818413,
+                  "relative_l1": 0.12473184108078757,
+                  "rmse": 26.78568909422552,
+                  "station_score": 13.672977901818413
+                },
+                {
+                  "entry_mae": 12.228817224813698,
+                  "exit_mae": 15.359256423770596,
+                  "mae": 13.794036824292148,
+                  "relative_l1": 0.12582477972258568,
+                  "rmse": 27.063787412288182,
+                  "station_score": 13.794036824292146
+                },
+                {
+                  "entry_mae": 12.658461882463298,
+                  "exit_mae": 15.502543923323037,
+                  "mae": 14.080502902893167,
+                  "relative_l1": 0.12843243195159354,
+                  "rmse": 27.73423985843368,
+                  "station_score": 14.080502902893167
+                }
+              ],
+              "mae": 13.849172543001242,
+              "relative_l1": 0.12632976206619442,
+              "rmse": 27.197486341419932,
+              "station_score": 13.849172543001242
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "checkpoints/staeformer_hangzhou_seed2.pt",
+            "backbone_metrics": "outputs/staeformer_hangzhou_seed2.metrics.json",
+            "checkpoint": "checkpoints/mars_flow_staeformer_hangzhou_seed2.pt",
+            "config": "configs/staeformer_hangzhou.yaml",
+            "dump": "outputs/preds/staeformer_hangzhou_seed2.npz",
+            "dump_report": "outputs/preds/dump_report_staeformer_hangzhou.json",
+            "metrics": "outputs/metrics_staeformer_hangzhou_seed2.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_historical_staeformer_hangzhou_seed2.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_historical_staeformer_hangzhou_seed2.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_historical_staeformer_hangzhou_seed2.json"
+            }
+          },
+          "seed": 2,
+          "source": "historical",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 76,
+              "max_epochs": 100,
+              "seed": 2,
+              "steps_per_day": 144,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 9.943988743543741e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 1.2319189579557133e-07,
+              "seed": 2,
+              "shape": [
+                716,
+                3,
+                80,
+                2
+              ],
+              "window_count": 716
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 2,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "3": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 12.281737680630533,
+              "exit_mae": 15.372952697974121,
+              "horizon": [
+                {
+                  "entry_mae": 12.159301384800639,
+                  "exit_mae": 15.277747545428783,
+                  "mae": 13.718524465114712,
+                  "relative_l1": 0.12514733993814287,
+                  "rmse": 26.326020564655067,
+                  "station_score": 13.718524465114712
+                },
+                {
+                  "entry_mae": 12.239032379408789,
+                  "exit_mae": 15.396010245957187,
+                  "mae": 13.817521312682988,
+                  "relative_l1": 0.12603899769346072,
+                  "rmse": 26.811629434758313,
+                  "station_score": 13.817521312682988
+                },
+                {
+                  "entry_mae": 12.446879277682172,
+                  "exit_mae": 15.445100302536394,
+                  "mae": 13.945989790109282,
+                  "relative_l1": 0.12720549806128031,
+                  "rmse": 26.936105549875897,
+                  "station_score": 13.945989790109284
+                }
+              ],
+              "mae": 13.827345189302328,
+              "relative_l1": 0.12613065671237225,
+              "rmse": 26.69254960915433,
+              "station_score": 13.827345189302328
+            },
+            "backbone_raw": {
+              "entry_mae": 12.33601683162888,
+              "exit_mae": 15.954255643192838,
+              "horizon": [
+                {
+                  "entry_mae": 12.167324609796427,
+                  "exit_mae": 16.094252909894763,
+                  "mae": 14.130788759845595,
+                  "relative_l1": 0.12890822398717047,
+                  "rmse": 26.35598168452067,
+                  "station_score": 14.130788759845595
+                },
+                {
+                  "entry_mae": 12.255455814992915,
+                  "exit_mae": 16.024021756449226,
+                  "mae": 14.13973878572107,
+                  "relative_l1": 0.12897816213706914,
+                  "rmse": 26.830832803036923,
+                  "station_score": 14.139738785721072
+                },
+                {
+                  "entry_mae": 12.5852700700973,
+                  "exit_mae": 15.744492263234527,
+                  "mae": 14.164881166665914,
+                  "relative_l1": 0.12920207105432474,
+                  "rmse": 26.94662195283526,
+                  "station_score": 14.164881166665914
+                }
+              ],
+              "mae": 14.14513623741086,
+              "relative_l1": 0.12902949181386758,
+              "rmse": 26.712367885359363,
+              "station_score": 14.14513623741086
+            },
+            "mars": {
+              "entry_mae": 12.011778260692624,
+              "exit_mae": 15.157203026410716,
+              "horizon": [
+                {
+                  "entry_mae": 11.828642400986562,
+                  "exit_mae": 15.042786215895049,
+                  "mae": 13.435714308440804,
+                  "relative_l1": 0.1225674022119515,
+                  "rmse": 26.021777982102805,
+                  "station_score": 13.435714308440804
+                },
+                {
+                  "entry_mae": 11.9399702577561,
+                  "exit_mae": 15.137290961323819,
+                  "mae": 13.53863060953996,
+                  "relative_l1": 0.12349504614855468,
+                  "rmse": 26.490255230181052,
+                  "station_score": 13.53863060953996
+                },
+                {
+                  "entry_mae": 12.266722123335212,
+                  "exit_mae": 15.29153190201328,
+                  "mae": 13.779127012674245,
+                  "relative_l1": 0.12568349331074147,
+                  "rmse": 26.746269847771217,
+                  "station_score": 13.779127012674245
+                }
+              ],
+              "mae": 13.58449064355167,
+              "relative_l1": 0.12391537945402958,
+              "rmse": 26.421137385811516,
+              "station_score": 13.584490643551671
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "checkpoints/staeformer_hangzhou_seed3.pt",
+            "backbone_metrics": "outputs/staeformer_hangzhou_seed3.metrics.json",
+            "checkpoint": "checkpoints/mars_flow_staeformer_hangzhou_seed3.pt",
+            "config": "configs/staeformer_hangzhou.yaml",
+            "dump": "outputs/preds/staeformer_hangzhou_seed3.npz",
+            "dump_report": "outputs/preds/dump_report_staeformer_hangzhou.json",
+            "metrics": "outputs/metrics_staeformer_hangzhou_seed3.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_historical_staeformer_hangzhou_seed3.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_historical_staeformer_hangzhou_seed3.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_historical_staeformer_hangzhou_seed3.json"
+            }
+          },
+          "seed": 3,
+          "source": "historical",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 82,
+              "max_epochs": 100,
+              "seed": 3,
+              "steps_per_day": 144,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 7.317951045138216e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 2.524936277836787e-07,
+              "seed": 3,
+              "shape": [
+                716,
+                3,
+                80,
+                2
+              ],
+              "window_count": 716
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 3,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "4": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 12.291997992037839,
+              "exit_mae": 15.508604814597792,
+              "horizon": [
+                {
+                  "entry_mae": 12.037637781097903,
+                  "exit_mae": 15.470830929146132,
+                  "mae": 13.754234355122017,
+                  "relative_l1": 0.1254731036713536,
+                  "rmse": 26.440111107521744,
+                  "station_score": 13.754234355122017
+                },
+                {
+                  "entry_mae": 12.219269958887686,
+                  "exit_mae": 15.522284632421739,
+                  "mae": 13.870777295654712,
+                  "relative_l1": 0.12652478168923242,
+                  "rmse": 26.792739722120416,
+                  "station_score": 13.870777295654712
+                },
+                {
+                  "entry_mae": 12.619086236127927,
+                  "exit_mae": 15.532698882225505,
+                  "mae": 14.075892559176717,
+                  "relative_l1": 0.1283903796428287,
+                  "rmse": 26.958354618923522,
+                  "station_score": 14.075892559176715
+                }
+              ],
+              "mae": 13.900301403317815,
+              "relative_l1": 0.1267961507069925,
+              "rmse": 26.73127544628214,
+              "station_score": 13.900301403317815
+            },
+            "backbone_raw": {
+              "entry_mae": 12.68395238033664,
+              "exit_mae": 15.592504263701164,
+              "horizon": [
+                {
+                  "entry_mae": 12.136288519078793,
+                  "exit_mae": 15.497412012475829,
+                  "mae": 13.81685026577731,
+                  "relative_l1": 0.12604431777504538,
+                  "rmse": 26.442315414164373,
+                  "station_score": 13.816850265777312
+                },
+                {
+                  "entry_mae": 12.611836070255194,
+                  "exit_mae": 15.68545092470819,
+                  "mae": 14.148643497481693,
+                  "relative_l1": 0.1290593880617238,
+                  "rmse": 26.803773909438988,
+                  "station_score": 14.148643497481693
+                },
+                {
+                  "entry_mae": 13.303732551675935,
+                  "exit_mae": 15.59464985391947,
+                  "mae": 14.449191202797703,
+                  "relative_l1": 0.13179534699201503,
+                  "rmse": 26.981127924808625,
+                  "station_score": 14.449191202797703
+                }
+              ],
+              "mae": 14.138228322018902,
+              "relative_l1": 0.1289664790017209,
+              "rmse": 26.743345616840617,
+              "station_score": 14.138228322018902
+            },
+            "mars": {
+              "entry_mae": 12.119722254881617,
+              "exit_mae": 15.143532340579364,
+              "horizon": [
+                {
+                  "entry_mae": 11.861431794695285,
+                  "exit_mae": 15.049120033794608,
+                  "mae": 13.455275914244947,
+                  "relative_l1": 0.12274585310421271,
+                  "rmse": 26.169916923882873,
+                  "station_score": 13.455275914244947
+                },
+                {
+                  "entry_mae": 12.073992053417271,
+                  "exit_mae": 15.150173131181136,
+                  "mae": 13.612082592299203,
+                  "relative_l1": 0.12416505157688536,
+                  "rmse": 26.50690293063735,
+                  "station_score": 13.612082592299203
+                },
+                {
+                  "entry_mae": 12.423742916532298,
+                  "exit_mae": 15.23130385676235,
+                  "mae": 13.827523386647323,
+                  "relative_l1": 0.12612493095326519,
+                  "rmse": 26.7435722345452,
+                  "station_score": 13.827523386647325
+                }
+              ],
+              "mae": 13.63162729773049,
+              "relative_l1": 0.12434535187935086,
+              "rmse": 26.474510449622414,
+              "station_score": 13.63162729773049
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "outputs/round1/checkpoints/staeformer_primary/staeformer_hangzhou_seed4.pt",
+            "backbone_metrics": "outputs/round1/metrics/staeformer_primary/staeformer_hangzhou_seed4.metrics.json",
+            "checkpoint": "outputs/round1/checkpoints/staeformer_primary/mars_flow_staeformer_hangzhou_seed4.pt",
+            "config": "configs/staeformer_hangzhou.yaml",
+            "dump": "outputs/round1/preds/staeformer_primary/staeformer_hangzhou_seed4.npz",
+            "dump_report": "outputs/round1/preds/staeformer_primary/staeformer_hangzhou_seed4_dump_report.json",
+            "metrics": "outputs/round1/metrics/staeformer_primary/mars_flow_staeformer_hangzhou_seed4.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_round1_staeformer_hangzhou_seed4.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_round1_staeformer_hangzhou_seed4.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_round1_staeformer_hangzhou_seed4.json"
+            }
+          },
+          "seed": 4,
+          "source": "round1",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 77,
+              "max_epochs": 100,
+              "seed": 4,
+              "steps_per_day": 144,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 1.3982776536636266e-07,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 1.0540143513537714e-07,
+              "seed": 4,
+              "shape": [
+                716,
+                3,
+                80,
+                2
+              ],
+              "window_count": 716
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 4,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "5": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 12.66423035600332,
+              "exit_mae": 15.613476274177792,
+              "horizon": [
+                {
+                  "entry_mae": 12.462264733207958,
+                  "exit_mae": 15.539425519125421,
+                  "mae": 14.00084512616669,
+                  "relative_l1": 0.12772281223693707,
+                  "rmse": 26.33017989393662,
+                  "station_score": 14.00084512616669
+                },
+                {
+                  "entry_mae": 12.582174618816909,
+                  "exit_mae": 15.675132293141754,
+                  "mae": 14.12865345597933,
+                  "relative_l1": 0.12887704531458463,
+                  "rmse": 27.093496870707853,
+                  "station_score": 14.128653455979332
+                },
+                {
+                  "entry_mae": 12.94825171598509,
+                  "exit_mae": 15.625871010266202,
+                  "mae": 14.287061363125646,
+                  "relative_l1": 0.1303165127668024,
+                  "rmse": 27.400557175606792,
+                  "station_score": 14.287061363125646
+                }
+              ],
+              "mae": 14.138853315090556,
+              "relative_l1": 0.1289721800806691,
+              "rmse": 26.945169508119122,
+              "station_score": 14.138853315090556
+            },
+            "backbone_raw": {
+              "entry_mae": 12.686518863548336,
+              "exit_mae": 15.888410193871298,
+              "horizon": [
+                {
+                  "entry_mae": 12.465296162972903,
+                  "exit_mae": 15.858039886791612,
+                  "mae": 14.161668024882259,
+                  "relative_l1": 0.12918992030869617,
+                  "rmse": 26.342519653135962,
+                  "station_score": 14.161668024882257
+                },
+                {
+                  "entry_mae": 12.626766879731717,
+                  "exit_mae": 15.76354260950781,
+                  "mae": 14.195154744619764,
+                  "relative_l1": 0.12948364874047336,
+                  "rmse": 27.097041194082134,
+                  "station_score": 14.195154744619764
+                },
+                {
+                  "entry_mae": 12.967493547940387,
+                  "exit_mae": 16.04364808531447,
+                  "mae": 14.505570816627428,
+                  "relative_l1": 0.13230960212669174,
+                  "rmse": 27.41142249715739,
+                  "station_score": 14.50557081662743
+                }
+              ],
+              "mae": 14.287464528709817,
+              "relative_l1": 0.1303277859263322,
+              "rmse": 26.95406009285246,
+              "station_score": 14.287464528709817
+            },
+            "mars": {
+              "entry_mae": 12.177985887343127,
+              "exit_mae": 15.318051546400117,
+              "horizon": [
+                {
+                  "entry_mae": 11.85023084992332,
+                  "exit_mae": 15.164743970952767,
+                  "mae": 13.507487410438044,
+                  "relative_l1": 0.12322215286074793,
+                  "rmse": 25.983880295630033,
+                  "station_score": 13.507487410438044
+                },
+                {
+                  "entry_mae": 12.151483618356574,
+                  "exit_mae": 15.296615757055674,
+                  "mae": 13.724049687706124,
+                  "relative_l1": 0.1251863795097602,
+                  "rmse": 26.650019141849327,
+                  "station_score": 13.724049687706124
+                },
+                {
+                  "entry_mae": 12.532243193749483,
+                  "exit_mae": 15.492794911191908,
+                  "mae": 14.012519052470696,
+                  "relative_l1": 0.12781233114245288,
+                  "rmse": 27.105197044665644,
+                  "station_score": 14.012519052470696
+                }
+              ],
+              "mae": 13.748018716871622,
+              "relative_l1": 0.1254070543197668,
+              "rmse": 26.583687117658688,
+              "station_score": 13.748018716871622
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "outputs/round1/checkpoints/staeformer_primary/staeformer_hangzhou_seed5.pt",
+            "backbone_metrics": "outputs/round1/metrics/staeformer_primary/staeformer_hangzhou_seed5.metrics.json",
+            "checkpoint": "outputs/round1/checkpoints/staeformer_primary/mars_flow_staeformer_hangzhou_seed5.pt",
+            "config": "configs/staeformer_hangzhou.yaml",
+            "dump": "outputs/round1/preds/staeformer_primary/staeformer_hangzhou_seed5.npz",
+            "dump_report": "outputs/round1/preds/staeformer_primary/staeformer_hangzhou_seed5_dump_report.json",
+            "metrics": "outputs/round1/metrics/staeformer_primary/mars_flow_staeformer_hangzhou_seed5.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_round1_staeformer_hangzhou_seed5.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_round1_staeformer_hangzhou_seed5.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_round1_staeformer_hangzhou_seed5.json"
+            }
+          },
+          "seed": 5,
+          "source": "round1",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 56,
+              "max_epochs": 100,
+              "seed": 5,
+              "steps_per_day": 144,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 3.921844182741552e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 5.4699878404562696e-08,
+              "seed": 5,
+              "shape": [
+                716,
+                3,
+                80,
+                2
+              ],
+              "window_count": 716
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 5,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        }
+      },
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shanghai": {
+      "agcrn_paired_runs": {
+        "1": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.6250564210253201,
+          "backbone_raw_agcrn_minus_staeformer": 0.6199563816213074,
+          "mars_agcrn_minus_staeformer": 0.6722064805869208,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "2": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.6648205589003346,
+          "backbone_raw_agcrn_minus_staeformer": 0.6689375572380909,
+          "mars_agcrn_minus_staeformer": 0.8050329308698373,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "3": {
+          "backbone_clipped_agcrn_minus_staeformer": 1.3192070112796388,
+          "backbone_raw_agcrn_minus_staeformer": 1.3273978278808092,
+          "mars_agcrn_minus_staeformer": 1.3239252078067876,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "4": {
+          "backbone_clipped_agcrn_minus_staeformer": 1.210996456964553,
+          "backbone_raw_agcrn_minus_staeformer": 1.20273651981313,
+          "mars_agcrn_minus_staeformer": 1.2133614429801314,
+          "origins_match": true,
+          "targets_match": true
+        },
+        "5": {
+          "backbone_clipped_agcrn_minus_staeformer": 0.9350372108534472,
+          "backbone_raw_agcrn_minus_staeformer": 0.9474499371325626,
+          "mars_agcrn_minus_staeformer": 1.0656992999418717,
+          "origins_match": true,
+          "targets_match": true
+        }
+      },
+      "five_seed_score_summary": {
+        "backbone_clipped": {
+          "mean": 18.08394337742135,
+          "per_seed": [
+            18.418092694921896,
+            18.244228699643763,
+            17.71484147832276,
+            17.927016163532464,
+            18.115537850685854
+          ],
+          "sd": 0.2734994168293591
+        },
+        "backbone_raw": {
+          "mean": 18.102542719980367,
+          "per_seed": [
+            18.442870126134025,
+            18.261061610018203,
+            17.726110744856605,
+            17.953917393508718,
+            18.12875372538427
+          ],
+          "sd": 0.27632793843853753
+        },
+        "mars": {
+          "mean": 17.812677140553124,
+          "per_seed": [
+            18.152789905686024,
+            17.908689092588098,
+            17.524396658074206,
+            17.67696267602495,
+            17.800547370392323
+          ],
+          "sd": 0.23799483803462745
+        }
+      },
+      "paired_agcrn_minus_staeformer_overall": {
+        "backbone_clipped": {
+          "block_length": 14,
+          "direction": "staeformer_better",
+          "mean": 0.9510235318046588,
+          "per_seed": [
+            0.6250564210253201,
+            0.6648205589003346,
+            1.3192070112796388,
+            1.210996456964553,
+            0.9350372108534472
+          ],
+          "positive_favors": "staeformer",
+          "sd": 0.31287667612062153
+        },
+        "backbone_raw": {
+          "block_length": 14,
+          "direction": "staeformer_better",
+          "mean": 0.9532956447371801,
+          "per_seed": [
+            0.6199563816213074,
+            0.6689375572380909,
+            1.3273978278808092,
+            1.20273651981313,
+            0.9474499371325626
+          ],
+          "positive_favors": "staeformer",
+          "sd": 0.3139195566342022
+        },
+        "mars": {
+          "block_length": 14,
+          "direction": "staeformer_better",
+          "mean": 1.0160450724371097,
+          "per_seed": [
+            0.6722064805869208,
+            0.8050329308698373,
+            1.3239252078067876,
+            1.2133614429801314,
+            1.0656992999418717
+          ],
+          "positive_favors": "staeformer",
+          "sd": 0.2733772902432389
+        }
+      },
+      "paired_backbone_minus_mars_overall": {
+        "backbone_clipped": {
+          "block_length": 14,
+          "direction": "mars_better",
+          "mean": 0.27126623686822693,
+          "per_seed": [
+            0.265302789235875,
+            0.33553960705566616,
+            0.19044482024855325,
+            0.2500534875075122,
+            0.314990480293528
+          ],
+          "positive_favors": "mars",
+          "sd": 0.05714131693853791
+        },
+        "backbone_raw": {
+          "block_length": 14,
+          "direction": "mars_better",
+          "mean": 0.2898655794272452,
+          "per_seed": [
+            0.2900802204480037,
+            0.3523725174301015,
+            0.20171408678240058,
+            0.27695471748377054,
+            0.3282063549919497
+          ],
+          "positive_favors": "mars",
+          "sd": 0.057694355122059636
+        }
+      },
+      "runs": {
+        "1": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 17.32621185990463,
+              "exit_mae": 19.509973529939163,
+              "horizon": [
+                {
+                  "entry_mae": 17.073483046590813,
+                  "exit_mae": 19.467909647248536,
+                  "mae": 18.270696346919674,
+                  "relative_l1": 0.08911706064311119,
+                  "rmse": 33.96195573675788,
+                  "station_score": 18.270696346919674
+                },
+                {
+                  "entry_mae": 17.349759145336495,
+                  "exit_mae": 19.338999408605392,
+                  "mae": 18.344379276970944,
+                  "relative_l1": 0.08949098338353544,
+                  "rmse": 34.38057197516641,
+                  "station_score": 18.344379276970944
+                },
+                {
+                  "entry_mae": 17.55539338778659,
+                  "exit_mae": 19.723011533963565,
+                  "mae": 18.63920246087508,
+                  "relative_l1": 0.09094562296672495,
+                  "rmse": 35.428215858775665,
+                  "station_score": 18.639202460875076
+                }
+              ],
+              "mae": 18.4180926949219,
+              "relative_l1": 0.08985111690298403,
+              "rmse": 34.59574466000649,
+              "station_score": 18.418092694921896
+            },
+            "backbone_raw": {
+              "entry_mae": 17.372677653407738,
+              "exit_mae": 19.513062598860316,
+              "horizon": [
+                {
+                  "entry_mae": 17.13711594058962,
+                  "exit_mae": 19.470778188294354,
+                  "mae": 18.30394706444199,
+                  "relative_l1": 0.0892792441830047,
+                  "rmse": 33.966778805855114,
+                  "station_score": 18.303947064441985
+                },
+                {
+                  "entry_mae": 17.378384260977427,
+                  "exit_mae": 19.341311749716,
+                  "mae": 18.359848005346713,
+                  "relative_l1": 0.08956644582863316,
+                  "rmse": 34.38280799981087,
+                  "station_score": 18.359848005346713
+                },
+                {
+                  "entry_mae": 17.602532758656167,
+                  "exit_mae": 19.7270978585706,
+                  "mae": 18.66481530861338,
+                  "relative_l1": 0.09107059485854282,
+                  "rmse": 35.43262738560255,
+                  "station_score": 18.664815308613385
+                }
+              ],
+              "mae": 18.44287012613403,
+              "relative_l1": 0.0899719915182481,
+              "rmse": 34.59956951487836,
+              "station_score": 18.442870126134025
+            },
+            "mars": {
+              "entry_mae": 17.14620947764443,
+              "exit_mae": 19.15937033372762,
+              "horizon": [
+                {
+                  "entry_mae": 16.850840463190295,
+                  "exit_mae": 19.015147426030442,
+                  "mae": 17.932993944610367,
+                  "relative_l1": 0.08746988502952288,
+                  "rmse": 33.56722090607521,
+                  "station_score": 17.932993944610367
+                },
+                {
+                  "entry_mae": 17.137396531387047,
+                  "exit_mae": 19.00093918504067,
+                  "mae": 18.06916785821386,
+                  "relative_l1": 0.08814839554607898,
+                  "rmse": 34.07566782017243,
+                  "station_score": 18.06916785821386
+                },
+                {
+                  "entry_mae": 17.450391438355943,
+                  "exit_mae": 19.462024390111743,
+                  "mae": 18.456207914233843,
+                  "relative_l1": 0.09005274393508536,
+                  "rmse": 35.19895064767588,
+                  "station_score": 18.456207914233843
+                }
+              ],
+              "mae": 18.152789905686024,
+              "relative_l1": 0.08855685954826387,
+              "rmse": 34.287391188042236,
+              "station_score": 18.152789905686024
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "checkpoints/staeformer_shanghai_seed1.pt",
+            "backbone_metrics": "outputs/staeformer_shanghai_seed1.metrics.json",
+            "checkpoint": "checkpoints/mars_flow_staeformer_shanghai_seed1.pt",
+            "config": "configs/staeformer_shanghai.yaml",
+            "dump": "outputs/preds/staeformer_shanghai_seed1.npz",
+            "dump_report": "outputs/preds/dump_report_staeformer_shanghai.json",
+            "metrics": "outputs/metrics_staeformer_shanghai_seed1.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_historical_staeformer_shanghai_seed1.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_historical_staeformer_shanghai_seed1.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_historical_staeformer_shanghai_seed1.json"
+            }
+          },
+          "seed": 1,
+          "source": "historical",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 48,
+              "max_epochs": 100,
+              "seed": 1,
+              "steps_per_day": 102,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 6.798074281277877e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 2.7038183247896086e-08,
+              "seed": 1,
+              "shape": [
+                2505,
+                3,
+                302,
+                2
+              ],
+              "window_count": 2505
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 1,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "2": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 17.29800960504146,
+              "exit_mae": 19.19044779424607,
+              "horizon": [
+                {
+                  "entry_mae": 17.033513499078406,
+                  "exit_mae": 18.897210827338444,
+                  "mae": 17.965362163208425,
+                  "relative_l1": 0.08762776409690715,
+                  "rmse": 32.84959606682249,
+                  "station_score": 17.965362163208425
+                },
+                {
+                  "entry_mae": 17.164666915104707,
+                  "exit_mae": 19.349440421160036,
+                  "mae": 18.25705366813237,
+                  "relative_l1": 0.08906497525911009,
+                  "rmse": 33.80630314108776,
+                  "station_score": 18.25705366813237
+                },
+                {
+                  "entry_mae": 17.695848400941273,
+                  "exit_mae": 19.324692134239726,
+                  "mae": 18.5102702675905,
+                  "relative_l1": 0.09031652852648023,
+                  "rmse": 34.63045319275565,
+                  "station_score": 18.5102702675905
+                }
+              ],
+              "mae": 18.244228699643767,
+              "relative_l1": 0.08900293601782307,
+              "rmse": 33.76995894852978,
+              "station_score": 18.244228699643763
+            },
+            "backbone_raw": {
+              "entry_mae": 17.32526950830719,
+              "exit_mae": 19.19685371172921,
+              "horizon": [
+                {
+                  "entry_mae": 17.054190300403192,
+                  "exit_mae": 18.901257057319533,
+                  "mae": 17.977723678861363,
+                  "relative_l1": 0.08768805856621287,
+                  "rmse": 32.85148120864044,
+                  "station_score": 17.977723678861363
+                },
+                {
+                  "entry_mae": 17.188957860974668,
+                  "exit_mae": 19.35653518692087,
+                  "mae": 18.272746523947767,
+                  "relative_l1": 0.08914153108462002,
+                  "rmse": 33.80920784851592,
+                  "station_score": 18.272746523947767
+                },
+                {
+                  "entry_mae": 17.732660363543708,
+                  "exit_mae": 19.332768890947232,
+                  "mae": 18.532714627245472,
+                  "relative_l1": 0.09042604052277918,
+                  "rmse": 34.63527707878903,
+                  "station_score": 18.53271462724547
+                }
+              ],
+              "mae": 18.2610616100182,
+              "relative_l1": 0.08908505395603324,
+              "rmse": 33.77318843535651,
+              "station_score": 18.261061610018203
+            },
+            "mars": {
+              "entry_mae": 16.959269494590348,
+              "exit_mae": 18.858108690585848,
+              "horizon": [
+                {
+                  "entry_mae": 16.704999129265886,
+                  "exit_mae": 18.55842299421927,
+                  "mae": 17.63171106174258,
+                  "relative_l1": 0.08600034908883133,
+                  "rmse": 32.56491554556968,
+                  "station_score": 17.63171106174258
+                },
+                {
+                  "entry_mae": 16.86826944502348,
+                  "exit_mae": 18.877676274999764,
+                  "mae": 17.87297286001162,
+                  "relative_l1": 0.08719128039604004,
+                  "rmse": 33.492532460777454,
+                  "station_score": 17.87297286001162
+                },
+                {
+                  "entry_mae": 17.304539909481683,
+                  "exit_mae": 19.13822680253851,
+                  "mae": 18.221383356010097,
+                  "relative_l1": 0.08890697250090664,
+                  "rmse": 34.42265043005327,
+                  "station_score": 18.221383356010097
+                }
+              ],
+              "mae": 17.908689092588098,
+              "relative_l1": 0.08736603425179751,
+              "rmse": 33.50195177277469,
+              "station_score": 17.908689092588098
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "checkpoints/staeformer_shanghai_seed2.pt",
+            "backbone_metrics": "outputs/staeformer_shanghai_seed2.metrics.json",
+            "checkpoint": "checkpoints/mars_flow_staeformer_shanghai_seed2.pt",
+            "config": "configs/staeformer_shanghai.yaml",
+            "dump": "outputs/preds/staeformer_shanghai_seed2.npz",
+            "dump_report": "outputs/preds/dump_report_staeformer_shanghai.json",
+            "metrics": "outputs/metrics_staeformer_shanghai_seed2.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_historical_staeformer_shanghai_seed2.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_historical_staeformer_shanghai_seed2.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_historical_staeformer_shanghai_seed2.json"
+            }
+          },
+          "seed": 2,
+          "source": "historical",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 50,
+              "max_epochs": 100,
+              "seed": 2,
+              "steps_per_day": 102,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 8.150703934006742e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 6.54128200494597e-08,
+              "seed": 2,
+              "shape": [
+                2505,
+                3,
+                302,
+                2
+              ],
+              "window_count": 2505
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 2,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "3": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 16.778479771894922,
+              "exit_mae": 18.651203184750596,
+              "horizon": [
+                {
+                  "entry_mae": 16.434349861966442,
+                  "exit_mae": 18.27365159707158,
+                  "mae": 17.35400072951901,
+                  "relative_l1": 0.08464579050780832,
+                  "rmse": 31.962629070345944,
+                  "station_score": 17.35400072951901
+                },
+                {
+                  "entry_mae": 16.69271443602199,
+                  "exit_mae": 18.629219280545016,
+                  "mae": 17.6609668582835,
+                  "relative_l1": 0.0861570330502234,
+                  "rmse": 33.32970936663644,
+                  "station_score": 17.6609668582835
+                },
+                {
+                  "entry_mae": 17.20837501769633,
+                  "exit_mae": 19.050738676635195,
+                  "mae": 18.129556847165762,
+                  "relative_l1": 0.08845892655745828,
+                  "rmse": 34.23225380185729,
+                  "station_score": 18.129556847165762
+                }
+              ],
+              "mae": 17.71484147832276,
+              "relative_l1": 0.08642036496132197,
+              "rmse": 33.18798167965702,
+              "station_score": 17.71484147832276
+            },
+            "backbone_raw": {
+              "entry_mae": 16.798727527412726,
+              "exit_mae": 18.653493962300487,
+              "horizon": [
+                {
+                  "entry_mae": 16.45334559624147,
+                  "exit_mae": 18.27528177042937,
+                  "mae": 17.364313683335418,
+                  "relative_l1": 0.08469609292175113,
+                  "rmse": 31.963835151431763,
+                  "station_score": 17.364313683335418
+                },
+                {
+                  "entry_mae": 16.71407173151595,
+                  "exit_mae": 18.63207070274669,
+                  "mae": 17.67307121713132,
+                  "relative_l1": 0.08621608279838677,
+                  "rmse": 33.33155146864321,
+                  "station_score": 17.673071217131323
+                },
+                {
+                  "entry_mae": 17.228765254480756,
+                  "exit_mae": 19.053129413725404,
+                  "mae": 18.14094733410308,
+                  "relative_l1": 0.08851450377073139,
+                  "rmse": 34.235450719070954,
+                  "station_score": 18.140947334103082
+                }
+              ],
+              "mae": 17.726110744856605,
+              "relative_l1": 0.0864753411307612,
+              "rmse": 33.19008469825816,
+              "station_score": 17.726110744856605
+            },
+            "mars": {
+              "entry_mae": 16.59993428943926,
+              "exit_mae": 18.44885902670915,
+              "horizon": [
+                {
+                  "entry_mae": 16.245676997295295,
+                  "exit_mae": 18.13580776303139,
+                  "mae": 17.190742380163343,
+                  "relative_l1": 0.08384948236805445,
+                  "rmse": 31.781020142316287,
+                  "station_score": 17.190742380163343
+                },
+                {
+                  "entry_mae": 16.569840818421095,
+                  "exit_mae": 18.45363396888429,
+                  "mae": 17.511737393652695,
+                  "relative_l1": 0.08542903395371679,
+                  "rmse": 33.15062814965045,
+                  "station_score": 17.511737393652695
+                },
+                {
+                  "entry_mae": 16.984285052601397,
+                  "exit_mae": 18.75713534821177,
+                  "mae": 17.87071020040658,
+                  "relative_l1": 0.08719594496842434,
+                  "rmse": 33.987139772279626,
+                  "station_score": 17.870710200406585
+                }
+              ],
+              "mae": 17.524396658074206,
+              "relative_l1": 0.08549129591540287,
+              "rmse": 32.98546678919461,
+              "station_score": 17.524396658074206
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "checkpoints/staeformer_shanghai_seed3.pt",
+            "backbone_metrics": "outputs/staeformer_shanghai_seed3.metrics.json",
+            "checkpoint": "checkpoints/mars_flow_staeformer_shanghai_seed3.pt",
+            "config": "configs/staeformer_shanghai.yaml",
+            "dump": "outputs/preds/staeformer_shanghai_seed3.npz",
+            "dump_report": "outputs/preds/dump_report_staeformer_shanghai.json",
+            "metrics": "outputs/metrics_staeformer_shanghai_seed3.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_historical_staeformer_shanghai_seed3.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_historical_staeformer_shanghai_seed3.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_historical_staeformer_shanghai_seed3.json"
+            }
+          },
+          "seed": 3,
+          "source": "historical",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 98,
+              "max_epochs": 100,
+              "seed": 3,
+              "steps_per_day": 102,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 7.849739347420837e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 1.7873958313430194e-08,
+              "seed": 3,
+              "shape": [
+                2505,
+                3,
+                302,
+                2
+              ],
+              "window_count": 2505
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 3,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "4": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 16.969099745459413,
+              "exit_mae": 18.88493258160551,
+              "horizon": [
+                {
+                  "entry_mae": 16.549241641945294,
+                  "exit_mae": 18.650819548358417,
+                  "mae": 17.600030595151857,
+                  "relative_l1": 0.08584582459733085,
+                  "rmse": 32.71550483188935,
+                  "station_score": 17.600030595151857
+                },
+                {
+                  "entry_mae": 16.941589952570656,
+                  "exit_mae": 18.854143540497518,
+                  "mae": 17.897866746534085,
+                  "relative_l1": 0.08731272241113892,
+                  "rmse": 33.82437017895541,
+                  "station_score": 17.897866746534085
+                },
+                {
+                  "entry_mae": 17.416467641862287,
+                  "exit_mae": 19.149834655960596,
+                  "mae": 18.28315114891144,
+                  "relative_l1": 0.08920835397988804,
+                  "rmse": 34.55499455028802,
+                  "station_score": 18.283151148911443
+                }
+              ],
+              "mae": 17.92701616353246,
+              "relative_l1": 0.0874554413267421,
+              "rmse": 33.70677440702793,
+              "station_score": 17.927016163532464
+            },
+            "backbone_raw": {
+              "entry_mae": 17.019472560222084,
+              "exit_mae": 18.88836222679535,
+              "horizon": [
+                {
+                  "entry_mae": 16.601740871524797,
+                  "exit_mae": 18.653571102773,
+                  "mae": 17.6276559871489,
+                  "relative_l1": 0.08598057007649292,
+                  "rmse": 32.719872057992056,
+                  "station_score": 17.6276559871489
+                },
+                {
+                  "entry_mae": 16.984163559556386,
+                  "exit_mae": 18.85812139593175,
+                  "mae": 17.92114247774407,
+                  "relative_l1": 0.08742627043822136,
+                  "rmse": 33.82774822338655,
+                  "station_score": 17.92114247774407
+                },
+                {
+                  "entry_mae": 17.472513249585074,
+                  "exit_mae": 19.15339418168131,
+                  "mae": 18.312953715633192,
+                  "relative_l1": 0.089353768624222,
+                  "rmse": 34.55955104194189,
+                  "station_score": 18.312953715633192
+                }
+              ],
+              "mae": 17.953917393508718,
+              "relative_l1": 0.08758667671574072,
+              "rmse": 33.71087433641548,
+              "station_score": 17.953917393508718
+            },
+            "mars": {
+              "entry_mae": 16.744153911130933,
+              "exit_mae": 18.609771440918966,
+              "horizon": [
+                {
+                  "entry_mae": 16.35044115395657,
+                  "exit_mae": 18.35291557567613,
+                  "mae": 17.35167836481635,
+                  "relative_l1": 0.08463446295290221,
+                  "rmse": 32.421527139133886,
+                  "station_score": 17.35167836481635
+                },
+                {
+                  "entry_mae": 16.74150393245207,
+                  "exit_mae": 18.592586256370474,
+                  "mae": 17.66704509441127,
+                  "relative_l1": 0.0861866850389933,
+                  "rmse": 33.540541726185936,
+                  "station_score": 17.66704509441127
+                },
+                {
+                  "entry_mae": 17.140516646984153,
+                  "exit_mae": 18.883812490710294,
+                  "mae": 18.012164568847226,
+                  "relative_l1": 0.08788613842955566,
+                  "rmse": 34.25368446640898,
+                  "station_score": 18.012164568847226
+                }
+              ],
+              "mae": 17.67696267602495,
+              "relative_l1": 0.08623557640857764,
+              "rmse": 33.41376094188303,
+              "station_score": 17.67696267602495
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "outputs/round1/checkpoints/staeformer_primary/staeformer_shanghai_seed4.pt",
+            "backbone_metrics": "outputs/round1/metrics/staeformer_primary/staeformer_shanghai_seed4.metrics.json",
+            "checkpoint": "outputs/round1/checkpoints/staeformer_primary/mars_flow_staeformer_shanghai_seed4.pt",
+            "config": "configs/staeformer_shanghai.yaml",
+            "dump": "outputs/round1/preds/staeformer_primary/staeformer_shanghai_seed4.npz",
+            "dump_report": "outputs/round1/preds/staeformer_primary/staeformer_shanghai_seed4_dump_report.json",
+            "metrics": "outputs/round1/metrics/staeformer_primary/mars_flow_staeformer_shanghai_seed4.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_round1_staeformer_shanghai_seed4.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_round1_staeformer_shanghai_seed4.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_round1_staeformer_shanghai_seed4.json"
+            }
+          },
+          "seed": 4,
+          "source": "round1",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 100,
+              "max_epochs": 100,
+              "seed": 4,
+              "steps_per_day": 102,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 9.102112130676687e-08,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 7.696728943074049e-08,
+              "seed": 4,
+              "shape": [
+                2505,
+                3,
+                302,
+                2
+              ],
+              "window_count": 2505
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 4,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        },
+        "5": {
+          "entry_exit_and_horizon_included": true,
+          "metrics": {
+            "backbone_clipped": {
+              "entry_mae": 17.34340292104176,
+              "exit_mae": 18.887672780329943,
+              "horizon": [
+                {
+                  "entry_mae": 16.89019163062405,
+                  "exit_mae": 18.644920989961594,
+                  "mae": 17.76755631029282,
+                  "relative_l1": 0.08666294721991853,
+                  "rmse": 32.815472606241286,
+                  "station_score": 17.76755631029282
+                },
+                {
+                  "entry_mae": 17.284308392393527,
+                  "exit_mae": 18.898773550488983,
+                  "mae": 18.091540971441255,
+                  "relative_l1": 0.088257540253231,
+                  "rmse": 33.921364262874604,
+                  "station_score": 18.091540971441255
+                },
+                {
+                  "entry_mae": 17.85570874010771,
+                  "exit_mae": 19.11932380053925,
+                  "mae": 18.48751627032348,
+                  "relative_l1": 0.09020550572597275,
+                  "rmse": 34.67299162805874,
+                  "station_score": 18.48751627032348
+                }
+              ],
+              "mae": 18.11553785068585,
+              "relative_l1": 0.08837512852952381,
+              "rmse": 33.81188422367215,
+              "station_score": 18.115537850685854
+            },
+            "backbone_raw": {
+              "entry_mae": 17.366001016877576,
+              "exit_mae": 18.891506433890967,
+              "horizon": [
+                {
+                  "entry_mae": 16.914422226249656,
+                  "exit_mae": 18.649537141513033,
+                  "mae": 17.781979683881346,
+                  "relative_l1": 0.08673329859757598,
+                  "rmse": 32.817554923167656,
+                  "station_score": 17.781979683881346
+                },
+                {
+                  "entry_mae": 17.304091568165617,
+                  "exit_mae": 18.90238749250742,
+                  "mae": 18.103239530336516,
+                  "relative_l1": 0.08831461035213709,
+                  "rmse": 33.923332439080184,
+                  "station_score": 18.103239530336516
+                },
+                {
+                  "entry_mae": 17.879489256217457,
+                  "exit_mae": 19.122594667652454,
+                  "mae": 18.501041961934956,
+                  "relative_l1": 0.09027150117037246,
+                  "rmse": 34.675078304532406,
+                  "station_score": 18.501041961934956
+                }
+              ],
+              "mae": 18.12875372538427,
+              "relative_l1": 0.08843960106325313,
+              "rmse": 33.81392933064188,
+              "station_score": 18.12875372538427
+            },
+            "mars": {
+              "entry_mae": 16.900000432072503,
+              "exit_mae": 18.701094308712143,
+              "horizon": [
+                {
+                  "entry_mae": 16.502037922601072,
+                  "exit_mae": 18.443412253740664,
+                  "mae": 17.47272508817087,
+                  "relative_l1": 0.08522487986865666,
+                  "rmse": 32.51880082056199,
+                  "station_score": 17.47272508817087
+                },
+                {
+                  "entry_mae": 16.88238588804106,
+                  "exit_mae": 18.697375344154654,
+                  "mae": 17.789880616097857,
+                  "relative_l1": 0.08678592426449067,
+                  "rmse": 33.63475259325229,
+                  "station_score": 17.789880616097857
+                },
+                {
+                  "entry_mae": 17.31557748557538,
+                  "exit_mae": 18.962495328241108,
+                  "mae": 18.139036406908243,
+                  "relative_l1": 0.08850517984903768,
+                  "rmse": 34.400592192344085,
+                  "station_score": 18.139036406908243
+                }
+              ],
+              "mae": 17.800547370392323,
+              "relative_l1": 0.08683847395095368,
+              "rmse": 33.526952998051385,
+              "station_score": 17.800547370392323
+            }
+          },
+          "passed": true,
+          "paths": {
+            "backbone": "outputs/round1/checkpoints/staeformer_primary/staeformer_shanghai_seed5.pt",
+            "backbone_metrics": "outputs/round1/metrics/staeformer_primary/staeformer_shanghai_seed5.metrics.json",
+            "checkpoint": "outputs/round1/checkpoints/staeformer_primary/mars_flow_staeformer_shanghai_seed5.pt",
+            "config": "configs/staeformer_shanghai.yaml",
+            "dump": "outputs/round1/preds/staeformer_primary/staeformer_shanghai_seed5.npz",
+            "dump_report": "outputs/round1/preds/staeformer_primary/staeformer_shanghai_seed5_dump_report.json",
+            "metrics": "outputs/round1/metrics/staeformer_primary/mars_flow_staeformer_shanghai_seed5.json"
+          },
+          "provenance_dependencies": {
+            "backbone": {
+              "path": "outputs/round1/provenance/backbone_round1_staeformer_shanghai_seed5.json"
+            },
+            "dump": {
+              "path": "outputs/round1/provenance/dump_round1_staeformer_shanghai_seed5.json"
+            },
+            "head": {
+              "path": "outputs/round1/provenance/head_round1_staeformer_shanghai_seed5.json"
+            }
+          },
+          "seed": 5,
+          "source": "round1",
+          "verification": {
+            "backbone": {
+              "checkpoint_metrics_match": true,
+              "checkpoint_reload": true,
+              "dow_buffer_matches_current_data": true,
+              "epochs_ran": 91,
+              "max_epochs": 100,
+              "seed": 5,
+              "steps_per_day": 102,
+              "time_encoding": "within_day",
+              "tod_buffer_matches_current_data": true
+            },
+            "dump": {
+              "dump_report_station_score_abs_delta": 0,
+              "finite": true,
+              "head_metric_max_abs_delta": 2.0767807740185162e-07,
+              "origins_match_expected_test_split": true,
+              "prediction_reconstruction_max_abs_delta": 0,
+              "raw_metric_max_abs_delta": 5.358154453460884e-08,
+              "seed": 5,
+              "shape": [
+                2505,
+                3,
+                302,
+                2
+              ],
+              "window_count": 2505
+            },
+            "head": {
+              "checkpoint_reload": true,
+              "frozen_backbone_tensor_identity": true,
+              "head_protocol_matches_agcrn_base": true,
+              "hidden_dim": 128,
+              "learning_rate": 0.001,
+              "residual_bound": 7.5,
+              "seed": 5,
+              "summary_metrics_match": true,
+              "variant": "base"
+            }
+          }
+        }
+      },
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "verification": {
+    "adapter_and_time_buffers_validated": true,
+    "agcrn_paired_runs": 10,
+    "all_passed": true,
+    "checkpoint_reload_and_frozen_identity": true,
+    "five_seed_coverage": {
+      "hangzhou": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shanghai": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "formal_staeformer_runs": 10,
+    "parity_tolerance": 0.001,
+    "prediction_origins_targets_and_metric_parity": true
+  }
+}

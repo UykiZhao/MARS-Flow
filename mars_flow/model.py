@@ -55,7 +55,7 @@ class MARSFlow(nn.Module):
         self.config = config
         self.backbone = freeze(backbone)
 
-        features = torch.as_tensor(station_features, dtype=torch.float32)
+        features = torch.as_tensor(station_features, dtype=torch.float32).clone()
         expected = (config.num_stations, config.station_feature_dim)
         if tuple(features.shape) != expected:
             raise ValueError(

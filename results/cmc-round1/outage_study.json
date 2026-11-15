@@ -1,0 +1,231 @@
+{
+  "protocol": {
+    "masked_stations": [
+      1,
+      17,
+      18,
+      21,
+      22,
+      23,
+      27,
+      144,
+      146,
+      151,
+      249,
+      253,
+      254,
+      255,
+      258,
+      263,
+      269,
+      271,
+      272,
+      278,
+      279,
+      285,
+      287,
+      293,
+      294,
+      295,
+      296,
+      298,
+      299,
+      300
+    ],
+    "neighbors": 8,
+    "top_k": 30,
+    "training_stop": 8786
+  },
+  "seeds": {
+    "mars_flow_agcrn_shanghai_seed1": {
+      "clean": {
+        "backbone_global": 19.062826507755336,
+        "backbone_masked": 43.54276000660151,
+        "global": 18.824996386272943,
+        "masked": 43.15462163652211
+      },
+      "dow_slot_mean": {
+        "backbone_global": 21.37207564510903,
+        "backbone_masked": 65.00003735007402,
+        "global": 21.042117703407463,
+        "masked": 63.9918912606134
+      },
+      "kriging_dow": {
+        "backbone_global": 20.439275031059466,
+        "backbone_masked": 57.02016868799429,
+        "global": 20.13660491001699,
+        "masked": 56.14013817758327
+      },
+      "kriging_slot": {
+        "backbone_global": 22.794470114588883,
+        "backbone_masked": 75.51540583713961,
+        "global": 22.50185810983976,
+        "masked": 74.80179840652006
+      },
+      "slot_mean": {
+        "backbone_global": 26.221956390664786,
+        "backbone_masked": 100.99478169628827,
+        "global": 25.900190972216375,
+        "masked": 100.17006602756635
+      },
+      "zero": {
+        "backbone_global": 76.10265838114697,
+        "backbone_masked": 505.6998702529836,
+        "global": 76.21714288853588,
+        "masked": 509.5768454141653
+      }
+    },
+    "mars_flow_agcrn_shanghai_seed2": {
+      "clean": {
+        "backbone_global": 18.92999916725629,
+        "backbone_masked": 43.35437076723424,
+        "global": 18.713722023457937,
+        "masked": 42.980110941753864
+      },
+      "dow_slot_mean": {
+        "backbone_global": 21.174042548764696,
+        "backbone_masked": 64.6224643839762,
+        "global": 20.929762552612495,
+        "masked": 63.81294225562462
+      },
+      "kriging_dow": {
+        "backbone_global": 20.319411268697028,
+        "backbone_masked": 56.93640075253816,
+        "global": 20.05730065825831,
+        "masked": 56.1482608887197
+      },
+      "kriging_slot": {
+        "backbone_global": 22.706638233879517,
+        "backbone_masked": 76.11766676607722,
+        "global": 22.492888746453037,
+        "masked": 75.50008094262188
+      },
+      "slot_mean": {
+        "backbone_global": 26.06895249677676,
+        "backbone_masked": 102.38012215794309,
+        "global": 25.90127562367791,
+        "masked": 101.87745563599918
+      },
+      "zero": {
+        "backbone_global": 70.70998004072024,
+        "backbone_masked": 451.19378073063945,
+        "global": 71.36801252007893,
+        "masked": 456.98652390094685
+      }
+    },
+    "mars_flow_agcrn_shanghai_seed3": {
+      "clean": {
+        "backbone_global": 19.053508572737414,
+        "backbone_masked": 43.17070873093832,
+        "global": 18.848321865880994,
+        "masked": 42.805356482178084
+      },
+      "dow_slot_mean": {
+        "backbone_global": 21.448384475741626,
+        "backbone_masked": 65.52705463139544,
+        "global": 21.19280618425742,
+        "masked": 64.69668614934265
+      },
+      "kriging_dow": {
+        "backbone_global": 20.51645629050364,
+        "backbone_masked": 57.515047143397666,
+        "global": 20.270766348017403,
+        "masked": 56.72930516054534
+      },
+      "kriging_slot": {
+        "backbone_global": 22.93362768886672,
+        "backbone_masked": 75.78693033300871,
+        "global": 22.682542599162296,
+        "masked": 75.13652117115467
+      },
+      "slot_mean": {
+        "backbone_global": 26.31468697652658,
+        "backbone_masked": 100.76977504824133,
+        "global": 26.051714942050936,
+        "masked": 100.15408593376465
+      },
+      "zero": {
+        "backbone_global": 72.51256508939888,
+        "backbone_masked": 474.3876476343002,
+        "global": 72.95731788698389,
+        "masked": 479.2666385013847
+      }
+    },
+    "mars_flow_agcrn_shanghai_seed4": {
+      "clean": {
+        "backbone_global": 19.156653913321847,
+        "backbone_masked": 43.521046760594615,
+        "global": 18.89032411900508,
+        "masked": 43.01006176310094
+      },
+      "dow_slot_mean": {
+        "backbone_global": 21.41559871825649,
+        "backbone_masked": 64.15504640269158,
+        "global": 21.172914882237453,
+        "masked": 63.95032632207759
+      },
+      "kriging_dow": {
+        "backbone_global": 20.496452504720708,
+        "backbone_masked": 56.37405262830121,
+        "global": 20.24191356449778,
+        "masked": 56.07662871028981
+      },
+      "kriging_slot": {
+        "backbone_global": 22.992156394021634,
+        "backbone_masked": 75.39158595493137,
+        "global": 22.716721900026133,
+        "masked": 75.0295615448052
+      },
+      "slot_mean": {
+        "backbone_global": 26.49829154428513,
+        "backbone_masked": 100.62979795145021,
+        "global": 26.218921227545614,
+        "masked": 100.30082319398998
+      },
+      "zero": {
+        "backbone_global": 78.943458962058,
+        "backbone_masked": 497.2116958103277,
+        "global": 78.95306187025425,
+        "masked": 501.45777769005093
+      }
+    },
+    "mars_flow_agcrn_shanghai_seed5": {
+      "clean": {
+        "backbone_global": 19.076203662516836,
+        "backbone_masked": 43.2124305505302,
+        "global": 18.866246670334196,
+        "masked": 42.80871632259882
+      },
+      "dow_slot_mean": {
+        "backbone_global": 21.251797630731712,
+        "backbone_masked": 63.73582817723995,
+        "global": 21.055920297991364,
+        "masked": 63.18923344526138
+      },
+      "kriging_dow": {
+        "backbone_global": 20.40561931107186,
+        "backbone_masked": 56.19511984963246,
+        "global": 20.18576749529,
+        "masked": 55.598634855004576
+      },
+      "kriging_slot": {
+        "backbone_global": 22.646518066797952,
+        "backbone_masked": 74.55943451103707,
+        "global": 22.485910312222007,
+        "masked": 74.25798565944856
+      },
+      "slot_mean": {
+        "backbone_global": 25.83812977905545,
+        "backbone_masked": 98.82248750269981,
+        "global": 25.71562088890574,
+        "masked": 98.54862232938359
+      },
+      "zero": {
+        "backbone_global": 73.26447487165535,
+        "backbone_masked": 475.5093254688844,
+        "global": 73.62603300448276,
+        "masked": 480.5024779188884
+      }
+    }
+  }
+}

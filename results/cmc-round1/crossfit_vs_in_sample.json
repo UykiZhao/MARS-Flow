@@ -1,0 +1,576 @@
+{
+  "coverage": {
+    "hangzhou_seeds": [
+      1,
+      2,
+      3
+    ],
+    "shanghai_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "protocol": {
+    "backbone_crossfitted": false,
+    "backbone_frozen": true,
+    "boundary_purge_origins": 14,
+    "context_channels": "5:9 absolute_mean/signed_mean, existing estimator",
+    "difference_sign": "in_sample minus crossfit; positive favors crossfit",
+    "fold_count": 2,
+    "fold_split": "consecutive_half_training_forecast_origins",
+    "folds_are_not_training_seeds": true,
+    "limitation": "Backbone was already trained with the original full-training protocol; only profile/head coupling is cross-fitted.",
+    "paired_reference": "same-seed in-sample AGCRN base and identical test origins",
+    "paper_main_construction_changed": false,
+    "profile_protocol": "crossfit_v1",
+    "residual_bound": 7.5,
+    "training_context": "complementary_purged_fold_profile",
+    "validation_test_context": "checkpoint_full_train_reliability",
+    "variant": "crossfit_profile"
+  },
+  "systems": {
+    "hangzhou": {
+      "overall_direction": "crossfit_worse",
+      "paired_in_sample_minus_crossfit": {
+        "entry": {
+          "block_length": 9,
+          "direction": "crossfit_worse",
+          "mean": -0.008962666606384574,
+          "per_seed": [
+            0.008741182178342171,
+            -0.021434944954998175,
+            -0.014194237042497716
+          ],
+          "sd": 0.015753623681962498
+        },
+        "exit": {
+          "block_length": 9,
+          "direction": "crossfit_better",
+          "mean": 0.007313835150023135,
+          "per_seed": [
+            -0.008004893336485831,
+            0.02482240972216666,
+            0.005123989064388577
+          ],
+          "sd": 0.01652284860232129
+        },
+        "horizon_1": {
+          "block_length": 9,
+          "direction": "crossfit_better",
+          "mean": 0.007546981574847851,
+          "per_seed": [
+            -0.0029735149214742047,
+            0.005729208734373067,
+            0.01988525091164469
+          ],
+          "sd": 0.011537288131446522
+        },
+        "horizon_2": {
+          "block_length": 9,
+          "direction": "crossfit_worse",
+          "mean": -0.0016299120635462072,
+          "per_seed": [
+            0.009989167858980434,
+            -0.011526332420652095,
+            -0.0033525716289669605
+          ],
+          "sd": 0.010860702327863911
+        },
+        "horizon_3": {
+          "block_length": 9,
+          "direction": "crossfit_worse",
+          "mean": -0.008390316695843768,
+          "per_seed": [
+            -0.00591121967472189,
+            0.010878320837031875,
+            -0.03013805124984129
+          ],
+          "sd": 0.020620260335948926
+        },
+        "overall": {
+          "block_length": 9,
+          "direction": "crossfit_worse",
+          "mean": -0.0008244157281807313,
+          "per_seed": [
+            0.00036814442092813354,
+            0.0016937323835842385,
+            -0.004535123989054566
+          ],
+          "sd": 0.003281205984035851
+        }
+      },
+      "runs": {
+        "1": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed1.pt",
+          "crossfit_station_score": 13.996663043637295,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed1.npz",
+          "dump_metric_abs_delta": 2.944883448208202e-09,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 13.996663043637295,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed1.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_hangzhou_seed1.npz",
+          "in_sample_station_score": 13.997031188058223,
+          "independent_evaluate_max_abs_delta": 5.42100941913759e-09,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed1.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            716,
+            3,
+            80,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 13.550768315703287,
+            "backbone_exit_mae": 15.699271715197927,
+            "backbone_mae": 14.625020015450607,
+            "backbone_relative_l1": 0.1334069088263969,
+            "backbone_rmse": 27.468827097527956,
+            "backbone_station_score": 14.625020015450607,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 3.280402660369873,
+            "entry_mae": 12.899278755345382,
+            "exit_mae": 15.094047326039439,
+            "mae": 13.996663040692411,
+            "relative_l1": 0.1276751449345569,
+            "rmse": 27.396946005910735,
+            "station_score": 13.996663040692411
+          }
+        },
+        "2": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed2.pt",
+          "crossfit_station_score": 14.04319857751642,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed2.npz",
+          "dump_metric_abs_delta": 8.688214592211807e-10,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 14.043198577516424,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed2.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_hangzhou_seed2.npz",
+          "in_sample_station_score": 14.044892309900007,
+          "independent_evaluate_max_abs_delta": 1.0266465011454784e-08,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed2.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            716,
+            3,
+            80,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 13.524416794324054,
+            "backbone_exit_mae": 15.772436741654877,
+            "backbone_mae": 14.648426767989466,
+            "backbone_relative_l1": 0.1336204211838894,
+            "backbone_rmse": 27.870963755808628,
+            "backbone_station_score": 14.648426767989466,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 2.9073214530944824,
+            "entry_mae": 12.869585087740694,
+            "exit_mae": 15.216812069029798,
+            "mae": 14.043198578385246,
+            "relative_l1": 0.1280996340790242,
+            "rmse": 27.76830962563475,
+            "station_score": 14.043198578385246
+          }
+        },
+        "3": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed3.pt",
+          "crossfit_station_score": 14.157828750003373,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed3.npz",
+          "dump_metric_abs_delta": 4.009987009112592e-09,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 14.157828750003375,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed3.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_hangzhou_seed3.npz",
+          "in_sample_station_score": 14.15329362601432,
+          "independent_evaluate_max_abs_delta": 1.8116590894123874e-08,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_hangzhou_seed3.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            716,
+            3,
+            80,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 13.645224612473998,
+            "backbone_exit_mae": 15.860953841351487,
+            "backbone_mae": 14.753089226912742,
+            "backbone_relative_l1": 0.13457513407319643,
+            "backbone_rmse": 27.96437170696464,
+            "backbone_station_score": 14.753089226912742,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 3.377488136291504,
+            "entry_mae": 13.034552108371102,
+            "exit_mae": 15.281105399655623,
+            "mae": 14.157828754013362,
+            "relative_l1": 0.12914527076004192,
+            "rmse": 27.837253316413566,
+            "station_score": 14.157828754013362
+          }
+        }
+      },
+      "score_summary": {
+        "crossfit_profile": {
+          "mean": 14.065896790385695,
+          "sd": 0.0829457827602676
+        },
+        "in_sample": {
+          "mean": 14.065072374657516,
+          "sd": 0.08006193626941993
+        }
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "shanghai": {
+      "overall_direction": "crossfit_worse",
+      "paired_in_sample_minus_crossfit": {
+        "entry": {
+          "block_length": 14,
+          "direction": "crossfit_worse",
+          "mean": -0.0015077948129447202,
+          "per_seed": [
+            -0.0023560654949138526,
+            -0.0036783882850070517,
+            0.004042123578448461,
+            -0.001340431367752056,
+            -0.004206212495499102
+          ],
+          "sd": 0.0032993219695219645
+        },
+        "exit": {
+          "block_length": 14,
+          "direction": "crossfit_worse",
+          "mean": -0.0005850461931338226,
+          "per_seed": [
+            -0.00715363782459331,
+            0.008086272595018732,
+            0.0008600980712313591,
+            -0.0039248606163009465,
+            -0.0007931031910249474
+          ],
+          "sd": 0.005736380731503125
+        },
+        "horizon_1": {
+          "block_length": 14,
+          "direction": "crossfit_better",
+          "mean": 0.002413657355686478,
+          "per_seed": [
+            0.0009031389399966192,
+            0.0031364389982523784,
+            0.008429796883837893,
+            -0.002282991240879728,
+            0.0018819031972252289
+          ],
+          "sd": 0.003915970011817715
+        },
+        "horizon_2": {
+          "block_length": 14,
+          "direction": "crossfit_worse",
+          "mean": -0.0023696624261498153,
+          "per_seed": [
+            -0.00880020986236674,
+            -0.0009617370725579234,
+            0.000942548768220214,
+            -0.0011360100892902824,
+            -0.001892903874754345
+          ],
+          "sd": 0.003743465437646004
+        },
+        "horizon_3": {
+          "block_length": 14,
+          "direction": "crossfit_worse",
+          "mean": -0.003183256438654474,
+          "per_seed": [
+            -0.006367484056890658,
+            0.004437124539323101,
+            -0.0020190131775383773,
+            -0.004478936645909598,
+            -0.007487972852256839
+          ],
+          "sd": 0.004737466220099228
+        },
+        "overall": {
+          "block_length": 14,
+          "direction": "crossfit_worse",
+          "mean": -0.0010464205030392914,
+          "per_seed": [
+            -0.0047548516597535955,
+            0.002203942155005835,
+            0.002451110824839906,
+            -0.0026326459920265727,
+            -0.002499657843262029
+          ],
+          "sd": 0.0032085064481519507
+        }
+      },
+      "runs": {
+        "1": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_shanghai_seed1.pt",
+          "crossfit_station_score": 18.829751237932697,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_shanghai_seed1.npz",
+          "dump_metric_abs_delta": 0,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 18.829751237932697,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed1.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_shanghai_seed1.npz",
+          "in_sample_station_score": 18.824996386272943,
+          "independent_evaluate_max_abs_delta": 0,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed1.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            2505,
+            3,
+            302,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 17.817186684470695,
+            "backbone_exit_mae": 20.308466331039977,
+            "backbone_mae": 19.062826507755336,
+            "backbone_relative_l1": 0.09299639660961596,
+            "backbone_rmse": 34.849720686918516,
+            "backbone_station_score": 19.062826507755336,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 2.4588186740875244,
+            "entry_mae": 17.544528249420352,
+            "exit_mae": 20.114974226445046,
+            "mae": 18.829751237932697,
+            "relative_l1": 0.09185935849916047,
+            "rmse": 34.614160659720746,
+            "station_score": 18.829751237932697
+          }
+        },
+        "2": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_shanghai_seed2.pt",
+          "crossfit_station_score": 18.71151808130293,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_shanghai_seed2.npz",
+          "dump_metric_abs_delta": 0,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 18.71151808130293,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed2.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_shanghai_seed2.npz",
+          "in_sample_station_score": 18.713722023457937,
+          "independent_evaluate_max_abs_delta": 0,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed2.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            2505,
+            3,
+            302,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 17.675283748082137,
+            "backbone_exit_mae": 20.184714586430445,
+            "backbone_mae": 18.92999916725629,
+            "backbone_relative_l1": 0.09234840959506571,
+            "backbone_rmse": 34.77544411542367,
+            "backbone_station_score": 18.92999916725629,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 2.3621318340301514,
+            "entry_mae": 17.46481378977045,
+            "exit_mae": 19.95822237283541,
+            "mae": 18.71151808130293,
+            "relative_l1": 0.09128256798376257,
+            "rmse": 34.57723875531977,
+            "station_score": 18.71151808130293
+          }
+        },
+        "3": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_shanghai_seed3.pt",
+          "crossfit_station_score": 18.845870755056154,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_shanghai_seed3.npz",
+          "dump_metric_abs_delta": 0,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 18.845870755056154,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed3.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_shanghai_seed3.npz",
+          "in_sample_station_score": 18.848321865880994,
+          "independent_evaluate_max_abs_delta": 0,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed3.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            2505,
+            3,
+            302,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 17.799548178137684,
+            "backbone_exit_mae": 20.307468967337147,
+            "backbone_mae": 19.053508572737417,
+            "backbone_relative_l1": 0.09295093984693932,
+            "backbone_rmse": 34.64579294882109,
+            "backbone_station_score": 19.053508572737414,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 2.2590553760528564,
+            "entry_mae": 17.56752983047147,
+            "exit_mae": 20.124211679640837,
+            "mae": 18.845870755056154,
+            "relative_l1": 0.09193799620836683,
+            "rmse": 34.46692565751689,
+            "station_score": 18.845870755056154
+          }
+        },
+        "4": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_shanghai_seed4.pt",
+          "crossfit_station_score": 18.892956764997106,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_shanghai_seed4.npz",
+          "dump_metric_abs_delta": 0,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 18.89295676499711,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed4.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_shanghai_seed4.npz",
+          "in_sample_station_score": 18.890324119005083,
+          "independent_evaluate_max_abs_delta": 0,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed4.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            2505,
+            3,
+            302,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 17.928817061096126,
+            "backbone_exit_mae": 20.38449076554757,
+            "backbone_mae": 19.15665391332185,
+            "backbone_relative_l1": 0.09345412572011093,
+            "backbone_rmse": 34.6549907109289,
+            "backbone_station_score": 19.156653913321847,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 2.476733446121216,
+            "entry_mae": 17.62330837494497,
+            "exit_mae": 20.162605155049246,
+            "mae": 18.892956764997106,
+            "relative_l1": 0.0921677013495982,
+            "rmse": 34.409776537273196,
+            "station_score": 18.89295676499711
+          }
+        },
+        "5": {
+          "checkpoint": "outputs/round1/checkpoints/crossfit_profile/crossfit_profile_agcrn_shanghai_seed5.pt",
+          "crossfit_station_score": 18.86874632817746,
+          "dump": "outputs/round1/preds/crossfit_profile/crossfit_profile_agcrn_shanghai_seed5.npz",
+          "dump_metric_abs_delta": 0,
+          "dump_report_abs_delta": 0,
+          "dump_station_score": 18.86874632817746,
+          "evaluation": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed5.evaluate.json",
+          "finite": true,
+          "frozen_backbone_identity_verified": true,
+          "full_train_eval_profile_restored": true,
+          "in_sample_base_dump": "outputs/preds/agcrn_shanghai_seed5.npz",
+          "in_sample_station_score": 18.866246670334196,
+          "independent_evaluate_max_abs_delta": 0,
+          "metrics": "outputs/round1/metrics/crossfit_profile/crossfit_profile_agcrn_shanghai_seed5.json",
+          "origins_match": true,
+          "passed": true,
+          "profile_protocol": "crossfit_v1",
+          "shape": [
+            2505,
+            3,
+            302,
+            2
+          ],
+          "targets_match": true,
+          "test_metrics": {
+            "backbone_entry_mae": 17.740118318907278,
+            "backbone_exit_mae": 20.412289006126393,
+            "backbone_mae": 19.076203662516836,
+            "backbone_relative_l1": 0.09306165593457506,
+            "backbone_rmse": 34.714266518633295,
+            "backbone_station_score": 19.076203662516836,
+            "correction_abs_max": 7.5,
+            "correction_abs_mean": 2.1692609786987305,
+            "entry_mae": 17.51713526859735,
+            "exit_mae": 20.220357387757566,
+            "mae": 18.86874632817746,
+            "relative_l1": 0.0920495927688137,
+            "rmse": 34.51272906259371,
+            "station_score": 18.86874632817746
+          }
+        }
+      },
+      "score_summary": {
+        "crossfit_profile": {
+          "mean": 18.829768633493266,
+          "sd": 0.07027530213487426
+        },
+        "in_sample": {
+          "mean": 18.82872221299023,
+          "sd": 0.068603847367059
+        }
+      },
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "verification": {
+    "all_passed": true,
+    "all_predictions_finite": true,
+    "checkpoint_restore_and_frozen_backbone_verified": true,
+    "dump_parity_tolerance": 0.001,
+    "evaluate_parity_tolerance": 0.001,
+    "formal_run_count": 8,
+    "formal_runs_passed": 8,
+    "paired_origins_and_targets_verified": true,
+    "smoke_dump_metric_abs_delta": 0,
+    "smoke_dump_report_abs_delta": 0,
+    "smoke_evaluate_max_abs_delta": 0,
+    "smoke_shanghai_seed1_passed": true
+  }
+}

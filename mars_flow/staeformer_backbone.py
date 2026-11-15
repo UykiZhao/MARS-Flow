@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import datetime as dt
 import importlib.util
+import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
+import threading
 from typing import Any
 
 import numpy as np
@@ -197,16 +199,24 @@ def save_staeformer(
     *,
     metadata: dict[str, Any] | None = None,
 ) -> None:
+    """Atomically checkpoint the adapter and its repaired time buffers."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(
-        {
-            "type": "staeformer",
-            "config": asdict(model.config),
-            "model_state": model.state_dict(),
-            "metadata": metadata or {},
-        },
-        path,
+    temporary = path.with_name(
+        f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp"
     )
+    try:
+        torch.save(
+            {
+                "type": "staeformer",
+                "config": asdict(model.config),
+                "model_state": model.state_dict(),
+                "metadata": metadata or {},
+            },
+            temporary,
+        )
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def load_staeformer(

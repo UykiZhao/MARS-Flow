@@ -1,0 +1,1226 @@
+{
+  "analysis": {
+    "command": [
+      "python",
+      "scripts/stgcn_bound_control.py",
+      "--output",
+      "outputs/round1/json/stgcn_bound_control_shanghai.json",
+      "--replicates",
+      "10000"
+    ],
+    "generated_at_utc": "2026-11-14T15:58:12.026680+00:00",
+    "runtime_seconds": 7.3157322529878
+  },
+  "arms": {
+    "base": {
+      "per_seed": {
+        "1": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 7.5,
+            "bound_min": 7.5,
+            "bound_scope": "global",
+            "bound_shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "broadcast_semantics": "global scalar B[1,1,1,1] broadcasts over windows, horizons, stations, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.10259591192890158,
+            "hit_element_count": 465689,
+            "hit_station_count": 301,
+            "hit_station_fraction": 0.9966887417218543,
+            "max_correction_to_bound_ratio": 1,
+            "residual_bound": 7.5,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 25.111506529237175,
+            "exit_mae": 27.205290105463437,
+            "horizon": [
+              {
+                "entry_mae": 23.522376148142865,
+                "exit_mae": 26.56586653560633,
+                "mae": 25.044121341874597,
+                "relative_l1": 0.12215508582701341,
+                "rmse": 43.73037770185817,
+                "station_score": 25.044121341874597
+              },
+              {
+                "entry_mae": 24.913224853791053,
+                "exit_mae": 26.897535204097935,
+                "mae": 25.905380028944492,
+                "relative_l1": 0.12637647198151716,
+                "rmse": 45.26196506933388,
+                "station_score": 25.905380028944492
+              },
+              {
+                "entry_mae": 26.898918585777604,
+                "exit_mae": 28.152468576686047,
+                "mae": 27.525693581231824,
+                "relative_l1": 0.13430517510558673,
+                "rmse": 47.795753746751245,
+                "station_score": 27.525693581231828
+              }
+            ],
+            "mae": 26.158398317350304,
+            "relative_l1": 0.12761154719647422,
+            "rmse": 45.62683966009794,
+            "station_score": 26.158398317350304
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 5.93709984286761e-07,
+              "exit_mae": 1.5766021945751163e-06,
+              "station_score": 1.0851560929836523e-06
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed1.pt",
+            "checkpoint": "checkpoints/mars_flow_stgcn_shanghai_seed1.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_seed1.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_base_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/metrics_stgcn_shanghai_seed1.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_base_stgcn_shanghai_seed1.log"
+          },
+          "reused_existing_head": true
+        },
+        "2": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 7.5,
+            "bound_min": 7.5,
+            "bound_scope": "global",
+            "bound_shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "broadcast_semantics": "global scalar B[1,1,1,1] broadcasts over windows, horizons, stations, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.11071807819240106,
+            "hit_element_count": 502556,
+            "hit_station_count": 300,
+            "hit_station_fraction": 0.9933774834437086,
+            "max_correction_to_bound_ratio": 1,
+            "residual_bound": 7.5,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 24.658684623543685,
+            "exit_mae": 26.984342067538023,
+            "horizon": [
+              {
+                "entry_mae": 23.19280286233571,
+                "exit_mae": 26.389599499123506,
+                "mae": 24.791201180729608,
+                "relative_l1": 0.12092144366523432,
+                "rmse": 43.32278035559274,
+                "station_score": 24.791201180729608
+              },
+              {
+                "entry_mae": 24.40744499986153,
+                "exit_mae": 26.64409868127925,
+                "mae": 25.52577184057039,
+                "relative_l1": 0.12452459628896168,
+                "rmse": 44.54689339005475,
+                "station_score": 25.52577184057039
+              },
+              {
+                "entry_mae": 26.37580600843382,
+                "exit_mae": 27.919328022211314,
+                "mae": 27.147567015322565,
+                "relative_l1": 0.13246019508731233,
+                "rmse": 47.23560454891366,
+                "station_score": 27.147567015322565
+              }
+            ],
+            "mae": 25.821513345540854,
+            "relative_l1": 0.12596808218159483,
+            "rmse": 45.064736197109404,
+            "station_score": 25.821513345540854
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 9.784791856759512e-07,
+              "exit_mae": 4.0001433987413293e-07,
+              "station_score": 2.892324211245523e-07
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed2.pt",
+            "checkpoint": "checkpoints/mars_flow_stgcn_shanghai_seed2.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_seed2.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_base_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/metrics_stgcn_shanghai_seed2.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_base_stgcn_shanghai_seed2.log"
+          },
+          "reused_existing_head": true
+        },
+        "3": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 7.5,
+            "bound_min": 7.5,
+            "bound_scope": "global",
+            "bound_shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "broadcast_semantics": "global scalar B[1,1,1,1] broadcasts over windows, horizons, stations, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.10897035950174706,
+            "hit_element_count": 494623,
+            "hit_station_count": 302,
+            "hit_station_fraction": 1,
+            "max_correction_to_bound_ratio": 1,
+            "residual_bound": 7.5,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 25.017746419830015,
+            "exit_mae": 26.954524971650187,
+            "horizon": [
+              {
+                "entry_mae": 23.63205468847054,
+                "exit_mae": 26.32357186584679,
+                "mae": 24.977813277158667,
+                "relative_l1": 0.12183166192941176,
+                "rmse": 43.69728770764947,
+                "station_score": 24.977813277158667
+              },
+              {
+                "entry_mae": 24.724495954596616,
+                "exit_mae": 26.686116403795353,
+                "mae": 25.705306179195986,
+                "relative_l1": 0.125400434292098,
+                "rmse": 45.04775306196295,
+                "station_score": 25.705306179195986
+              },
+              {
+                "entry_mae": 26.696688616422886,
+                "exit_mae": 27.85388664530842,
+                "mae": 27.275287630865652,
+                "relative_l1": 0.13308337791772804,
+                "rmse": 47.568262963227546,
+                "station_score": 27.275287630865655
+              }
+            ],
+            "mae": 25.9861356957401,
+            "relative_l1": 0.12677117847813343,
+            "rmse": 45.46607764870952,
+            "station_score": 25.986135695740103
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 2.450349612104219e-07,
+              "exit_mae": 6.894837589754843e-07,
+              "station_score": 2.2222440065888804e-07
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed3.pt",
+            "checkpoint": "checkpoints/mars_flow_stgcn_shanghai_seed3.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_seed3.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_base_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/metrics_stgcn_shanghai_seed3.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_base_stgcn_shanghai_seed3.log"
+          },
+          "reused_existing_head": true
+        }
+      }
+    },
+    "fixed15": {
+      "per_seed": {
+        "1": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 15,
+            "bound_min": 15,
+            "bound_scope": "global",
+            "bound_shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "broadcast_semantics": "global scalar B[1,1,1,1] broadcasts over windows, horizons, stations, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.02515212400805453,
+            "hit_element_count": 114167,
+            "hit_station_count": 234,
+            "hit_station_fraction": 0.7748344370860927,
+            "max_correction_to_bound_ratio": 1,
+            "residual_bound": 15,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 25.011439198258916,
+            "exit_mae": 27.050237468415776,
+            "horizon": [
+              {
+                "entry_mae": 23.43909489511628,
+                "exit_mae": 26.332267515556303,
+                "mae": 24.88568120533629,
+                "relative_l1": 0.1213822789789281,
+                "rmse": 43.47958701667404,
+                "station_score": 24.88568120533629
+              },
+              {
+                "entry_mae": 24.81542383419011,
+                "exit_mae": 26.76174929796776,
+                "mae": 25.788586566078934,
+                "relative_l1": 0.12580670825788282,
+                "rmse": 45.08856239129189,
+                "station_score": 25.788586566078934
+              },
+              {
+                "entry_mae": 26.77979886547036,
+                "exit_mae": 28.056695591723265,
+                "mae": 27.418247228596815,
+                "relative_l1": 0.13378091579264645,
+                "rmse": 47.65671493202747,
+                "station_score": 27.41824722859681
+              }
+            ],
+            "mae": 26.030838333337346,
+            "relative_l1": 0.12698925653774323,
+            "rmse": 45.440860554375064,
+            "station_score": 26.030838333337346
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 1.9115433502747692e-07,
+              "exit_mae": 1.8783895896490321e-06,
+              "station_score": 1.0347719623382545e-06
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed1.pt",
+            "checkpoint": "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed1.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_seed1.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_fixed15_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed1.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_fixed15_stgcn_shanghai_seed1.log"
+          },
+          "reused_existing_head": false
+        },
+        "2": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 15,
+            "bound_min": 15,
+            "bound_scope": "global",
+            "bound_shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "broadcast_semantics": "global scalar B[1,1,1,1] broadcasts over windows, horizons, stations, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.03128665406493856,
+            "hit_element_count": 142012,
+            "hit_station_count": 263,
+            "hit_station_fraction": 0.8708609271523179,
+            "max_correction_to_bound_ratio": 1,
+            "residual_bound": 15,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 24.5446316011569,
+            "exit_mae": 26.76929600154949,
+            "horizon": [
+              {
+                "entry_mae": 23.074602209256653,
+                "exit_mae": 26.122532169816942,
+                "mae": 24.598567189536798,
+                "relative_l1": 0.11998185303611479,
+                "rmse": 43.04593493998145,
+                "station_score": 24.598567189536798
+              },
+              {
+                "entry_mae": 24.293406735632928,
+                "exit_mae": 26.435026223887693,
+                "mae": 25.364216479760316,
+                "relative_l1": 0.12373646669942984,
+                "rmse": 44.29523834502351,
+                "station_score": 25.36421647976031
+              },
+              {
+                "entry_mae": 26.265885858581125,
+                "exit_mae": 27.750329610943837,
+                "mae": 27.00810773476248,
+                "relative_l1": 0.13177973619022962,
+                "rmse": 47.00559441577449,
+                "station_score": 27.008107734762483
+              }
+            ],
+            "mae": 25.656963801353196,
+            "relative_l1": 0.12516534106306337,
+            "rmse": 44.81274581068742,
+            "station_score": 25.656963801353193
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 6.367426337305915e-07,
+              "exit_mae": 1.6449624595793466e-07,
+              "station_score": 2.3612319566268525e-07
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed2.pt",
+            "checkpoint": "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed2.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_seed2.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_fixed15_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed2.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_fixed15_stgcn_shanghai_seed2.log"
+          },
+          "reused_existing_head": false
+        },
+        "3": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 15,
+            "bound_min": 15,
+            "bound_scope": "global",
+            "bound_shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "broadcast_semantics": "global scalar B[1,1,1,1] broadcasts over windows, horizons, stations, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.031790282569518796,
+            "hit_element_count": 144298,
+            "hit_station_count": 281,
+            "hit_station_fraction": 0.9304635761589404,
+            "max_correction_to_bound_ratio": 1,
+            "residual_bound": 15,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 24.890809602818667,
+            "exit_mae": 26.812961986932844,
+            "horizon": [
+              {
+                "entry_mae": 23.486001080342202,
+                "exit_mae": 26.149763296068183,
+                "mae": 24.817882188205193,
+                "relative_l1": 0.1210515828189958,
+                "rmse": 43.41499917495342,
+                "station_score": 24.817882188205193
+              },
+              {
+                "entry_mae": 24.6128845612875,
+                "exit_mae": 26.548077933242705,
+                "mae": 25.5804812472651,
+                "relative_l1": 0.12479148995331073,
+                "rmse": 44.808894490671605,
+                "station_score": 25.580481247265105
+              },
+              {
+                "entry_mae": 26.573543166826294,
+                "exit_mae": 27.74104473148764,
+                "mae": 27.157293949156966,
+                "relative_l1": 0.13250765538283638,
+                "rmse": 47.33205865005299,
+                "station_score": 27.157293949156966
+              }
+            ],
+            "mae": 25.851885794875756,
+            "relative_l1": 0.12611625162242804,
+            "rmse": 45.21438913623775,
+            "station_score": 25.851885794875756
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 3.838892830287932e-07,
+              "exit_mae": 5.283592621196931e-07,
+              "station_score": 7.223498954544993e-08
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed3.pt",
+            "checkpoint": "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed3.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_seed3.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_fixed15_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed3.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_fixed15_stgcn_shanghai_seed3.log"
+          },
+          "reused_existing_head": false
+        }
+      }
+    },
+    "station_bound": {
+      "per_seed": {
+        "1": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 14.573389053344727,
+            "bound_min": 1.9165565967559814,
+            "bound_scope": "station",
+            "bound_shape": [
+              1,
+              1,
+              302,
+              1
+            ],
+            "broadcast_semantics": "station B[1,1,N,1] broadcasts over windows, horizons, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.09493353249351187,
+            "hit_element_count": 430909,
+            "hit_station_count": 301,
+            "hit_station_fraction": 0.9966887417218543,
+            "max_correction_to_bound_ratio": 1.0000001605029134,
+            "residual_bound": 7.5,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 24.986394985194618,
+            "exit_mae": 27.10740628220936,
+            "horizon": [
+              {
+                "entry_mae": 23.41854406578314,
+                "exit_mae": 26.44676409722853,
+                "mae": 24.932654081505834,
+                "relative_l1": 0.12161139365385336,
+                "rmse": 43.60229417205764,
+                "station_score": 24.932654081505838
+              },
+              {
+                "entry_mae": 24.779556043316575,
+                "exit_mae": 26.81348547278626,
+                "mae": 25.796520758051418,
+                "relative_l1": 0.12584541431772006,
+                "rmse": 45.15351629805381,
+                "station_score": 25.796520758051418
+              },
+              {
+                "entry_mae": 26.76108484648414,
+                "exit_mae": 28.06196927661329,
+                "mae": 27.411527061548714,
+                "relative_l1": 0.1337481263114488,
+                "rmse": 47.678657333017654,
+                "station_score": 27.411527061548718
+              }
+            ],
+            "mae": 26.04690063370199,
+            "relative_l1": 0.12706761511980164,
+            "rmse": 45.50917290768452,
+            "station_score": 26.046900633701988
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 4.1465354172487423e-07,
+              "exit_mae": 2.0042838606570967e-06,
+              "station_score": 1.2094687029673423e-06
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed1.pt",
+            "checkpoint": "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed1.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_seed1.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_station_bound_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed1.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_station_bound_stgcn_shanghai_seed1.log"
+          },
+          "reused_existing_head": false
+        },
+        "2": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 14.464912414550781,
+            "bound_min": 1.5650246143341064,
+            "bound_scope": "station",
+            "bound_shape": [
+              1,
+              1,
+              302,
+              1
+            ],
+            "broadcast_semantics": "station B[1,1,N,1] broadcasts over windows, horizons, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.07924305913559195,
+            "hit_element_count": 359689,
+            "hit_station_count": 299,
+            "hit_station_fraction": 0.9900662251655629,
+            "max_correction_to_bound_ratio": 1.000000153934607,
+            "residual_bound": 7.5,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 24.561486922364402,
+            "exit_mae": 26.833125894592794,
+            "horizon": [
+              {
+                "entry_mae": 23.090170223698724,
+                "exit_mae": 26.1804081551969,
+                "mae": 24.635289189447814,
+                "relative_l1": 0.12016096808629503,
+                "rmse": 43.135456238474724,
+                "station_score": 24.63528918944781
+              },
+              {
+                "entry_mae": 24.300175264055028,
+                "exit_mae": 26.51042829153127,
+                "mae": 25.40530177779315,
+                "relative_l1": 0.12393689668771402,
+                "rmse": 44.3985231154787,
+                "station_score": 25.40530177779315
+              },
+              {
+                "entry_mae": 26.294115279339458,
+                "exit_mae": 27.808541237050214,
+                "mae": 27.051328258194836,
+                "relative_l1": 0.13199062061174682,
+                "rmse": 47.114696134069604,
+                "station_score": 27.051328258194836
+              }
+            ],
+            "mae": 25.6973064084786,
+            "relative_l1": 0.12536214908054039,
+            "rmse": 44.91358751923066,
+            "station_score": 25.697306408478596
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 9.840797154936354e-07,
+              "exit_mae": 4.065628580462999e-07,
+              "station_score": 2.8875842872366775e-07
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed2.pt",
+            "checkpoint": "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed2.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_seed2.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_station_bound_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed2.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_station_bound_stgcn_shanghai_seed2.log"
+          },
+          "reused_existing_head": false
+        },
+        "3": {
+          "cap_binding": {
+            "bound_envelope": 2,
+            "bound_max": 14.551308631896973,
+            "bound_min": 2.9437332153320312,
+            "bound_scope": "station",
+            "bound_shape": [
+              1,
+              1,
+              302,
+              1
+            ],
+            "broadcast_semantics": "station B[1,1,N,1] broadcasts over windows, horizons, and entry/exit",
+            "element_count": 4539060,
+            "element_fraction": 0.08249219001291017,
+            "hit_element_count": 374437,
+            "hit_station_count": 301,
+            "hit_station_fraction": 0.9966887417218543,
+            "max_correction_to_bound_ratio": 1.000000147611008,
+            "residual_bound": 7.5,
+            "station_count": 302,
+            "threshold": 0.999
+          },
+          "metrics": {
+            "entry_mae": 24.87859250306046,
+            "exit_mae": 26.804756298463815,
+            "horizon": [
+              {
+                "entry_mae": 23.50529976766959,
+                "exit_mae": 26.15337757131629,
+                "mae": 24.82933866949294,
+                "relative_l1": 0.12110746289703393,
+                "rmse": 43.49891428142746,
+                "station_score": 24.82933866949294
+              },
+              {
+                "entry_mae": 24.59097544529074,
+                "exit_mae": 26.545969022092947,
+                "mae": 25.568472233691843,
+                "relative_l1": 0.12473290533630566,
+                "rmse": 44.86716409469223,
+                "station_score": 25.568472233691843
+              },
+              {
+                "entry_mae": 26.539502296221052,
+                "exit_mae": 27.7149223019822,
+                "mae": 27.127212299101625,
+                "relative_l1": 0.13236087901673954,
+                "rmse": 47.369691414191266,
+                "station_score": 27.127212299101625
+              }
+            ],
+            "mae": 25.841674400762134,
+            "relative_l1": 0.12606643619466126,
+            "rmse": 45.27363332094711,
+            "station_score": 25.841674400762138
+          },
+          "parity": {
+            "absolute_delta": {
+              "entry_mae": 2.3359102030440226e-07,
+              "exit_mae": 5.505630475965972e-07,
+              "station_score": 1.584860136460975e-07
+            },
+            "historical_backbone_state_reused": true,
+            "passed": true,
+            "test_origins_match": true,
+            "tolerance": 0.001
+          },
+          "paths": {
+            "backbone": "checkpoints/stgcn_shanghai_seed3.pt",
+            "checkpoint": "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed3.pt",
+            "dump": "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_seed3.npz",
+            "dump_log": "outputs/round1/stgcn_bound_control/logs/dump_station_bound_stgcn_shanghai.log",
+            "dump_report": "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_dump_report.json",
+            "metrics": "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed3.json",
+            "training_log": "outputs/round1/stgcn_bound_control/logs/train_station_bound_stgcn_shanghai_seed3.log"
+          },
+          "reused_existing_head": false
+        }
+      }
+    }
+  },
+  "backbone": "stgcn",
+  "dump_runs": [
+    {
+      "arm": "base",
+      "command": [
+        "python",
+        "scripts/dump_test_predictions.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seeds",
+        "1",
+        "2",
+        "3",
+        "--checkpoint-pattern",
+        "checkpoints/mars_flow_stgcn_shanghai_seed{seed}.pt",
+        "--output-dir",
+        "outputs/round1/stgcn_bound_control/preds",
+        "--output-prefix",
+        "base_stgcn_shanghai",
+        "--report-name",
+        "base_stgcn_shanghai_dump_report.json",
+        "--variant",
+        "base"
+      ],
+      "command_shell": "python scripts/dump_test_predictions.py --config configs/stgcn_shanghai.yaml --seeds 1 2 3 --checkpoint-pattern 'checkpoints/mars_flow_stgcn_shanghai_seed{seed}.pt' --output-dir outputs/round1/stgcn_bound_control/preds --output-prefix base_stgcn_shanghai --report-name base_stgcn_shanghai_dump_report.json --variant base",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 0,
+      "log": "outputs/round1/stgcn_bound_control/logs/dump_base_stgcn_shanghai.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_seed1.npz",
+        "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_seed2.npz",
+        "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_seed3.npz",
+        "outputs/round1/stgcn_bound_control/preds/base_stgcn_shanghai_dump_report.json"
+      ],
+      "runtime": {
+        "1": {
+          "backbone_station_score_raw": 26.776205690310483,
+          "inference_seconds": 0.9958140520029701,
+          "peak_mib": 501.7861328125,
+          "reference_station_score": 26.158399402506397,
+          "station_score": 26.158398317350304
+        },
+        "2": {
+          "backbone_station_score_raw": 26.56304583233524,
+          "inference_seconds": 0.7009114579996094,
+          "peak_mib": 501.7861328125,
+          "reference_station_score": 25.821513634773275,
+          "station_score": 25.821513345540854
+        },
+        "3": {
+          "backbone_station_score_raw": 26.648867915292932,
+          "inference_seconds": 0.6986458820174448,
+          "peak_mib": 501.7861328125,
+          "reference_station_score": 25.986135473515702,
+          "station_score": 25.986135695740103
+        }
+      }
+    },
+    {
+      "arm": "fixed15",
+      "command": [
+        "python",
+        "scripts/dump_test_predictions.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seeds",
+        "1",
+        "2",
+        "3",
+        "--checkpoint-pattern",
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed{seed}.pt",
+        "--output-dir",
+        "outputs/round1/stgcn_bound_control/preds",
+        "--output-prefix",
+        "fixed15_stgcn_shanghai",
+        "--report-name",
+        "fixed15_stgcn_shanghai_dump_report.json",
+        "--variant",
+        "base"
+      ],
+      "command_shell": "python scripts/dump_test_predictions.py --config configs/stgcn_shanghai.yaml --seeds 1 2 3 --checkpoint-pattern 'outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed{seed}.pt' --output-dir outputs/round1/stgcn_bound_control/preds --output-prefix fixed15_stgcn_shanghai --report-name fixed15_stgcn_shanghai_dump_report.json --variant base",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 1,
+      "log": "outputs/round1/stgcn_bound_control/logs/dump_fixed15_stgcn_shanghai.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_seed1.npz",
+        "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_seed2.npz",
+        "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_seed3.npz",
+        "outputs/round1/stgcn_bound_control/preds/fixed15_stgcn_shanghai_dump_report.json"
+      ],
+      "runtime": {
+        "1": {
+          "backbone_station_score_raw": 26.776205690310483,
+          "inference_seconds": 0.9847406589833554,
+          "peak_mib": 501.7861328125,
+          "reference_station_score": 26.03083936810931,
+          "station_score": 26.030838333337346
+        },
+        "2": {
+          "backbone_station_score_raw": 26.56304583233524,
+          "inference_seconds": 0.6923951219941955,
+          "peak_mib": 501.7861328125,
+          "reference_station_score": 25.65696403747639,
+          "station_score": 25.656963801353193
+        },
+        "3": {
+          "backbone_station_score_raw": 26.648867915292932,
+          "inference_seconds": 0.6881728949956596,
+          "peak_mib": 501.7861328125,
+          "reference_station_score": 25.851885722640766,
+          "station_score": 25.851885794875756
+        }
+      }
+    },
+    {
+      "arm": "station_bound",
+      "command": [
+        "python",
+        "scripts/dump_test_predictions.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seeds",
+        "1",
+        "2",
+        "3",
+        "--checkpoint-pattern",
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed{seed}.pt",
+        "--output-dir",
+        "outputs/round1/stgcn_bound_control/preds",
+        "--output-prefix",
+        "station_bound_stgcn_shanghai",
+        "--report-name",
+        "station_bound_stgcn_shanghai_dump_report.json",
+        "--variant",
+        "station_bound"
+      ],
+      "command_shell": "python scripts/dump_test_predictions.py --config configs/stgcn_shanghai.yaml --seeds 1 2 3 --checkpoint-pattern 'outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed{seed}.pt' --output-dir outputs/round1/stgcn_bound_control/preds --output-prefix station_bound_stgcn_shanghai --report-name station_bound_stgcn_shanghai_dump_report.json --variant station_bound",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "2",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 2,
+      "log": "outputs/round1/stgcn_bound_control/logs/dump_station_bound_stgcn_shanghai.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_seed1.npz",
+        "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_seed2.npz",
+        "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_seed3.npz",
+        "outputs/round1/stgcn_bound_control/preds/station_bound_stgcn_shanghai_dump_report.json"
+      ],
+      "runtime": {
+        "1": {
+          "backbone_station_score_raw": 26.776205690310483,
+          "inference_seconds": 0.9811291189980693,
+          "peak_mib": 501.7890625,
+          "reference_station_score": 26.04690184317069,
+          "station_score": 26.046900633701988
+        },
+        "2": {
+          "backbone_station_score_raw": 26.56304583233524,
+          "inference_seconds": 0.6907649089989718,
+          "peak_mib": 501.7890625,
+          "reference_station_score": 25.697306697237025,
+          "station_score": 25.697306408478596
+        },
+        "3": {
+          "backbone_station_score_raw": 26.648867915292932,
+          "inference_seconds": 0.6837847360002343,
+          "peak_mib": 501.7890625,
+          "reference_station_score": 25.841674242276124,
+          "station_score": 25.841674400762138
+        }
+      }
+    }
+  ],
+  "new_training_runs": [
+    {
+      "arm": "fixed15",
+      "command": [
+        "python",
+        "train.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seed",
+        "1",
+        "--variant",
+        "base",
+        "--backbone-checkpoint",
+        "checkpoints/stgcn_shanghai_seed1.pt",
+        "--checkpoint",
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed1.pt",
+        "--metrics",
+        "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed1.json",
+        "--od-cache",
+        "outputs/round1/cache/od_prior_metroflow.npz",
+        "--residual-bound",
+        "15"
+      ],
+      "command_shell": "python train.py --config configs/stgcn_shanghai.yaml --seed 1 --variant base --backbone-checkpoint checkpoints/stgcn_shanghai_seed1.pt --checkpoint outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed1.pt --metrics outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed1.json --od-cache outputs/round1/cache/od_prior_metroflow.npz --residual-bound 15",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 0,
+      "log": "outputs/round1/stgcn_bound_control/logs/train_fixed15_stgcn_shanghai_seed1.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed1.pt",
+        "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed1.json"
+      ],
+      "runtime": {
+        "epochs_ran": 23,
+        "inference_seconds": 0.6442808129941113,
+        "train_seconds": 50.60508566498174
+      },
+      "seed": 1
+    },
+    {
+      "arm": "station_bound",
+      "command": [
+        "python",
+        "train.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seed",
+        "1",
+        "--variant",
+        "station_bound",
+        "--backbone-checkpoint",
+        "checkpoints/stgcn_shanghai_seed1.pt",
+        "--checkpoint",
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed1.pt",
+        "--metrics",
+        "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed1.json",
+        "--od-cache",
+        "outputs/round1/cache/od_prior_metroflow.npz"
+      ],
+      "command_shell": "python train.py --config configs/stgcn_shanghai.yaml --seed 1 --variant station_bound --backbone-checkpoint checkpoints/stgcn_shanghai_seed1.pt --checkpoint outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed1.pt --metrics outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed1.json --od-cache outputs/round1/cache/od_prior_metroflow.npz",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 0,
+      "log": "outputs/round1/stgcn_bound_control/logs/train_station_bound_stgcn_shanghai_seed1.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed1.pt",
+        "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed1.json"
+      ],
+      "runtime": {
+        "epochs_ran": 23,
+        "inference_seconds": 0.6314040629949886,
+        "train_seconds": 50.24129484500736
+      },
+      "seed": 1
+    },
+    {
+      "arm": "fixed15",
+      "command": [
+        "python",
+        "train.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seed",
+        "2",
+        "--variant",
+        "base",
+        "--backbone-checkpoint",
+        "checkpoints/stgcn_shanghai_seed2.pt",
+        "--checkpoint",
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed2.pt",
+        "--metrics",
+        "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed2.json",
+        "--od-cache",
+        "outputs/round1/cache/od_prior_metroflow.npz",
+        "--residual-bound",
+        "15"
+      ],
+      "command_shell": "python train.py --config configs/stgcn_shanghai.yaml --seed 2 --variant base --backbone-checkpoint checkpoints/stgcn_shanghai_seed2.pt --checkpoint outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed2.pt --metrics outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed2.json --od-cache outputs/round1/cache/od_prior_metroflow.npz --residual-bound 15",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 1,
+      "log": "outputs/round1/stgcn_bound_control/logs/train_fixed15_stgcn_shanghai_seed2.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed2.pt",
+        "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed2.json"
+      ],
+      "runtime": {
+        "epochs_ran": 23,
+        "inference_seconds": 0.6139841919939499,
+        "train_seconds": 48.936083731008694
+      },
+      "seed": 2
+    },
+    {
+      "arm": "station_bound",
+      "command": [
+        "python",
+        "train.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seed",
+        "2",
+        "--variant",
+        "station_bound",
+        "--backbone-checkpoint",
+        "checkpoints/stgcn_shanghai_seed2.pt",
+        "--checkpoint",
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed2.pt",
+        "--metrics",
+        "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed2.json",
+        "--od-cache",
+        "outputs/round1/cache/od_prior_metroflow.npz"
+      ],
+      "command_shell": "python train.py --config configs/stgcn_shanghai.yaml --seed 2 --variant station_bound --backbone-checkpoint checkpoints/stgcn_shanghai_seed2.pt --checkpoint outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed2.pt --metrics outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed2.json --od-cache outputs/round1/cache/od_prior_metroflow.npz",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 1,
+      "log": "outputs/round1/stgcn_bound_control/logs/train_station_bound_stgcn_shanghai_seed2.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed2.pt",
+        "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed2.json"
+      ],
+      "runtime": {
+        "epochs_ran": 23,
+        "inference_seconds": 0.6889828939747531,
+        "train_seconds": 50.153272019000724
+      },
+      "seed": 2
+    },
+    {
+      "arm": "fixed15",
+      "command": [
+        "python",
+        "train.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seed",
+        "3",
+        "--variant",
+        "base",
+        "--backbone-checkpoint",
+        "checkpoints/stgcn_shanghai_seed3.pt",
+        "--checkpoint",
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed3.pt",
+        "--metrics",
+        "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed3.json",
+        "--od-cache",
+        "outputs/round1/cache/od_prior_metroflow.npz",
+        "--residual-bound",
+        "15"
+      ],
+      "command_shell": "python train.py --config configs/stgcn_shanghai.yaml --seed 3 --variant base --backbone-checkpoint checkpoints/stgcn_shanghai_seed3.pt --checkpoint outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed3.pt --metrics outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed3.json --od-cache outputs/round1/cache/od_prior_metroflow.npz --residual-bound 15",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "2",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 2,
+      "log": "outputs/round1/stgcn_bound_control/logs/train_fixed15_stgcn_shanghai_seed3.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/checkpoints/fixed15_stgcn_shanghai_seed3.pt",
+        "outputs/round1/stgcn_bound_control/metrics/fixed15_stgcn_shanghai_seed3.json"
+      ],
+      "runtime": {
+        "epochs_ran": 23,
+        "inference_seconds": 0.5249672030040529,
+        "train_seconds": 40.86807876700186
+      },
+      "seed": 3
+    },
+    {
+      "arm": "station_bound",
+      "command": [
+        "python",
+        "train.py",
+        "--config",
+        "configs/stgcn_shanghai.yaml",
+        "--seed",
+        "3",
+        "--variant",
+        "station_bound",
+        "--backbone-checkpoint",
+        "checkpoints/stgcn_shanghai_seed3.pt",
+        "--checkpoint",
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed3.pt",
+        "--metrics",
+        "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed3.json",
+        "--od-cache",
+        "outputs/round1/cache/od_prior_metroflow.npz"
+      ],
+      "command_shell": "python train.py --config configs/stgcn_shanghai.yaml --seed 3 --variant station_bound --backbone-checkpoint checkpoints/stgcn_shanghai_seed3.pt --checkpoint outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed3.pt --metrics outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed3.json --od-cache outputs/round1/cache/od_prior_metroflow.npz",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "2",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "gpu": 2,
+      "log": "outputs/round1/stgcn_bound_control/logs/train_station_bound_stgcn_shanghai_seed3.log",
+      "outputs": [
+        "outputs/round1/stgcn_bound_control/checkpoints/station_bound_stgcn_shanghai_seed3.pt",
+        "outputs/round1/stgcn_bound_control/metrics/station_bound_stgcn_shanghai_seed3.json"
+      ],
+      "runtime": {
+        "epochs_ran": 23,
+        "inference_seconds": 0.677224243991077,
+        "train_seconds": 51.691239565989235
+      },
+      "seed": 3
+    }
+  ],
+  "outputs": {
+    "artifact_root": "outputs/round1/stgcn_bound_control",
+    "report": "outputs/round1/json/stgcn_bound_control_shanghai.json"
+  },
+  "paired": {
+    "base_minus_station_bound": {
+      "block_length": 14,
+      "mean": 0.1267219718961782,
+      "per_seed": [
+        0.11149768364831532,
+        0.1242069370622548,
+        0.14446129497796453
+      ],
+      "replicates": 10000,
+      "rng_seed": 20260916,
+      "sd": 0.016625100545107407,
+      "sign": "reference minus station_bound; positive favors station_bound"
+    },
+    "fixed15_minus_station_bound": {
+      "block_length": 14,
+      "mean": -0.01539783779214283,
+      "per_seed": [
+        -0.01606230036464307,
+        -0.040342607125402816,
+        0.010211394113617395
+      ],
+      "replicates": 10000,
+      "rng_seed": 20260916,
+      "sd": 0.025283549853638128,
+      "sign": "reference minus station_bound; positive favors station_bound"
+    }
+  },
+  "protocol": {
+    "agcrn_reference_config": "configs/agcrn_shanghai.yaml",
+    "backbone_checkpoint_reuse": "checkpoints/stgcn_shanghai_seed{seed}.pt",
+    "base_checkpoint_reuse": "checkpoints/mars_flow_stgcn_shanghai_seed{seed}.pt",
+    "cap_binding": {
+      "hit_station": "a station with at least one hit over windows, horizons, and entry/exit",
+      "rule": "|correction|/B >= 0.999",
+      "station_bound_formula": "B = residual_bound * bound_envelope * sigmoid(bound_raw), evaluated by current_bound()"
+    },
+    "comparison_order": [
+      "fixed15_minus_station_bound",
+      "base_minus_station_bound"
+    ],
+    "config": "configs/stgcn_shanghai.yaml",
+    "head_optimizer": "AdamW; existing train.py/fit configuration",
+    "metric_parity_tolerance": 0.001,
+    "new_head_count": 6,
+    "origin_first_last": [
+      10027,
+      12531
+    ],
+    "split": "chronological train/validation/test = 0.7/0.1/0.2",
+    "window_count": 2505
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "system": "shanghai",
+  "verification": {
+    "all_passed": true,
+    "base_and_backbones_reused_not_retrained": true,
+    "cap_threshold_pre_fixed": true,
+    "head_protocol_matches_agcrn": true,
+    "metric_parity": true,
+    "same_window_alignment": true,
+    "six_new_heads_completed": true
+  }
+}

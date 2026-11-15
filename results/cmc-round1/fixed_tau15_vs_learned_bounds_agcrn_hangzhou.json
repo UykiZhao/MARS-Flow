@@ -1,0 +1,176 @@
+{
+  "alignment": {
+    "1": {
+      "config": "configs/agcrn_hangzhou.yaml",
+      "data_batch_size": 64,
+      "fixed_metric_from_dump": 14.035042870814209,
+      "fixed_metric_from_training": 14.035042862751917,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 8.062292167210217e-09,
+      "origin_first_last": [
+        2870,
+        3585
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        716,
+        3,
+        80,
+        2
+      ],
+      "window_count": 716
+    },
+    "2": {
+      "config": "configs/agcrn_hangzhou.yaml",
+      "data_batch_size": 64,
+      "fixed_metric_from_dump": 14.059237668007132,
+      "fixed_metric_from_training": 14.059237668622746,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 6.156142262625508e-10,
+      "origin_first_last": [
+        2870,
+        3585
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        716,
+        3,
+        80,
+        2
+      ],
+      "window_count": 716
+    },
+    "3": {
+      "config": "configs/agcrn_hangzhou.yaml",
+      "data_batch_size": 64,
+      "fixed_metric_from_dump": 14.156464216576932,
+      "fixed_metric_from_training": 14.15646421039662,
+      "learned_window_count_matches": true,
+      "metric_absolute_delta": 6.180311373782388e-09,
+      "origin_first_last": [
+        2870,
+        3585
+      ],
+      "origins_match_expected_test_split": true,
+      "target_shape": [
+        716,
+        3,
+        80,
+        2
+      ],
+      "window_count": 716
+    }
+  },
+  "comparison": "fixed_tau15_vs_learned_2tau_envelope",
+  "difference_sign": "fixed15 minus learned; positive favors learned",
+  "fixed15_scores": {
+    "1": 14.035042870814209,
+    "2": 14.059237668007132,
+    "3": 14.156464216576932
+  },
+  "protocol": {
+    "config": "configs/agcrn_hangzhou.yaml",
+    "data_batch_size": 64,
+    "fixed_dump_and_learned_analysis_use_same_config": true,
+    "metric_parity_tolerance": 0.001
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "system": "hangzhou",
+  "tier": "agcrn",
+  "variants": {
+    "spatial_station_bound": {
+      "paired_difference": {
+        "block_length": 9,
+        "mean": -0.14025939175387434,
+        "per_seed": [
+          -0.11547228585378252,
+          -0.1411701220650056,
+          -0.16413576734283492
+        ],
+        "sd": 0.024344520532011842
+      },
+      "per_seed": {
+        "1": {
+          "fixed15": 14.035042870814209,
+          "learned": 14.150514602661133
+        },
+        "2": {
+          "fixed15": 14.059237668007132,
+          "learned": 14.200407981872559
+        },
+        "3": {
+          "fixed15": 14.156464216576932,
+          "learned": 14.320600509643555
+        }
+      },
+      "score_mean": {
+        "fixed15": 14.083581585132757,
+        "learned": 14.223841031392416
+      }
+    },
+    "station_bound": {
+      "paired_difference": {
+        "block_length": 9,
+        "mean": 0.02193752797526795,
+        "per_seed": [
+          0.03943180526558829,
+          0.013985023678981063,
+          0.012395754981234507
+        ],
+        "sd": 0.015171313297845134
+      },
+      "per_seed": {
+        "1": {
+          "fixed15": 14.035042870814209,
+          "learned": 13.995611190795898
+        },
+        "2": {
+          "fixed15": 14.059237668007132,
+          "learned": 14.04525375366211
+        },
+        "3": {
+          "fixed15": 14.156464216576932,
+          "learned": 14.144067764282227
+        }
+      },
+      "score_mean": {
+        "fixed15": 14.083581585132757,
+        "learned": 14.061644236246744
+      }
+    },
+    "station_horizon_bound": {
+      "paired_difference": {
+        "block_length": 9,
+        "mean": 0.024321105274019015,
+        "per_seed": [
+          0.04563909421866332,
+          0.016424894699648192,
+          0.010899326903745536
+        ],
+        "sd": 0.0186674975384962
+      },
+      "per_seed": {
+        "1": {
+          "fixed15": 14.035042870814209,
+          "learned": 13.98940372467041
+        },
+        "2": {
+          "fixed15": 14.059237668007132,
+          "learned": 14.042813301086426
+        },
+        "3": {
+          "fixed15": 14.156464216576932,
+          "learned": 14.145565032958984
+        }
+      },
+      "score_mean": {
+        "fixed15": 14.083581585132757,
+        "learned": 14.059260686238607
+      }
+    }
+  }
+}

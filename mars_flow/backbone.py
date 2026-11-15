@@ -91,6 +91,30 @@ class StationGRU(nn.Module):
         return {"prediction": F.softplus(prediction)}
 
 
+def build_backbone(
+    config_dict: dict[str, Any],
+    state_dict: dict[str, torch.Tensor],
+    device: torch.device,
+) -> nn.Module:
+    """Rebuild a backbone without importing optional adapters for StationGRU."""
+    station_gru_only = not (
+        "steps_per_day" in config_dict
+        or "propalpha" in config_dict
+        or ("skip_channels" in config_dict and "blocks" in config_dict)
+        or "adjacency_path" in config_dict
+        or "cheb_k" in config_dict
+        or "embed_dim" in config_dict
+    )
+    if station_gru_only:
+        model = StationGRU(StationGRUConfig(**config_dict)).to(device)
+        model.load_state_dict(state_dict)
+        return model
+
+    from .agcrn_backbone import build_backbone as build_adapted_backbone
+
+    return build_adapted_backbone(config_dict, state_dict, device)
+
+
 class StandardizedBackbone(nn.Module):
     """Adapt a backbone trained on standardized flow values to native counts."""
 

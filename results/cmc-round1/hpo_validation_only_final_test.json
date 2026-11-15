@@ -1,0 +1,84 @@
+{
+  "evaluation_finished_at": "2026-11-13T18:40:16.265007+00:00",
+  "evaluation_started_at": "2026-11-13T18:40:01.349132+00:00",
+  "ordering": "selection JSON persisted before any final evaluation command",
+  "runs": [
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau10_seed1.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/final_tau10_seed1.json",
+      "residual_bound": 10,
+      "seed": 1,
+      "test_metrics": {
+        "backbone_entry_mae": 17.817186684470695,
+        "backbone_exit_mae": 20.308466331039977,
+        "backbone_mae": 19.062826507755336,
+        "backbone_relative_l1": 0.09299639660961596,
+        "backbone_rmse": 34.849720686918516,
+        "backbone_station_score": 19.062826507755336,
+        "correction_abs_max": 10,
+        "correction_abs_mean": 2.80969500541687,
+        "entry_mae": 17.53514849587874,
+        "exit_mae": 20.106005081197143,
+        "mae": 18.82057678853794,
+        "relative_l1": 0.09181460171903434,
+        "rmse": 34.577186494244145,
+        "station_score": 18.82057678853794
+      }
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau10_seed2.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/final_tau10_seed2.json",
+      "residual_bound": 10,
+      "seed": 2,
+      "test_metrics": {
+        "backbone_entry_mae": 17.675283748082137,
+        "backbone_exit_mae": 20.184714586430445,
+        "backbone_mae": 18.92999916725629,
+        "backbone_relative_l1": 0.09234840959506571,
+        "backbone_rmse": 34.77544411542367,
+        "backbone_station_score": 18.92999916725629,
+        "correction_abs_max": 10,
+        "correction_abs_mean": 2.4902493953704834,
+        "entry_mae": 17.455196451000226,
+        "exit_mae": 19.952232849302057,
+        "mae": 18.703714650151138,
+        "relative_l1": 0.0912444996008807,
+        "rmse": 34.548739761625534,
+        "station_score": 18.70371465015114
+      }
+    },
+    {
+      "checkpoint": "outputs/round1/checkpoints/hpo_validation_only/candidate_tau10_seed3.pt",
+      "config": "configs/agcrn_shanghai.yaml",
+      "metrics": "outputs/round1/metrics/hpo_validation_only/final_tau10_seed3.json",
+      "residual_bound": 10,
+      "seed": 3,
+      "test_metrics": {
+        "backbone_entry_mae": 17.799548178137684,
+        "backbone_exit_mae": 20.307468967337147,
+        "backbone_mae": 19.053508572737417,
+        "backbone_relative_l1": 0.09295093984693932,
+        "backbone_rmse": 34.64579294882109,
+        "backbone_station_score": 19.053508572737414,
+        "correction_abs_max": 10,
+        "correction_abs_mean": 2.3733649253845215,
+        "entry_mae": 17.568308053240358,
+        "exit_mae": 20.118046609673584,
+        "mae": 18.84317733145697,
+        "relative_l1": 0.09192485656775973,
+        "rmse": 34.43177369516088,
+        "station_score": 18.84317733145697
+      }
+    }
+  ],
+  "selected": {
+    "hidden_dim": 128,
+    "learning_rate": 0.001,
+    "residual_bound": 10
+  },
+  "selection_completed_at": "2026-11-13T18:40:00.400313+00:00",
+  "selection_file": "outputs/round1/json/hpo_validation_only.json",
+  "selection_file_mtime_ns": 1794595200399497000
+}
